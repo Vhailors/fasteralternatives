@@ -5,7 +5,7 @@
   "packageManager": "pnpm@11.28.13",
   "scripts": {
     "dev": "next dev --port 3131",
-    "build": "next build",
+    "build": "node tools/blog-release.ts && next build",
     "start": "next start --port 3131",
     "check-list": "node tools/check-list.ts",
     "import-jobs": "node tools/import/run.ts",

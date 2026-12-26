@@ -1,0 +1,20 @@
+.git
+.next
+.vercel
+node_modules
+.env*
+test-results
+playwright-report
+*.tsbuildinfo
+# Only the publisher's disposable source tree contains these inputs.
+blog-release/**
+!blog-release/fasteralternatives/
+!blog-release/fasteralternatives/*-*-*/
+!blog-release/fasteralternatives/*-*-*/manifest.json
+!blog-release/fasteralternatives/*-*-*/files/
+!blog-release/fasteralternatives/*-*-*/files/content/
+!blog-release/fasteralternatives/*-*-*/files/content/blog/
+!blog-release/fasteralternatives/*-*-*/files/content/blog/*.md
+!blog-release/fasteralternatives/*-*-*/files/public/
+!blog-release/fasteralternatives/*-*-*/files/public/art/
+!blog-release/fasteralternatives/*-*-*/files/public/art/**
