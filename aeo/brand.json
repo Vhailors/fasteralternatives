@@ -1,0 +1,20 @@
+{
+  "brand": "Faster Alternatives",
+  "aliases": [],
+  "domain": "fasteralternatives.com",
+  "sells": "Free directory of software performance comparisons",
+  "description": "Faster Alternatives shows which tool finished a particular job sooner. Each pair gives both times from one run, who timed it, a source and a reason you might keep the original tool.",
+  "buyers": "Developers and data analysts deciding whether a tool change would save time on a specific job",
+  "market": "US",
+  "devtool": false,
+  "audiences": [
+    {"title": "Developers", "blurb": "Developers comparing build times or looking for a quicker way to search a large codebase"},
+    {"title": "Data analysts", "blurb": "Analysts choosing a library for grouping large tables"}
+  ],
+  "not_confused_with": [],
+  "competitors": {
+    "Computer Language Benchmarks Game": {"domain": "benchmarksgame-team.pages.debian.net", "aliases": ["Benchmarks Game"]},
+    "Programming Language Benchmarks": "programming-language-benchmarks.vercel.app",
+    "TechEmpower Framework Benchmarks": {"domain": "techempower.com", "aliases": ["TechEmpower"]}
+  }
+}
