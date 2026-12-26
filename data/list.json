@@ -24,7 +24,7 @@
         "name": "This site's own run",
         "run": "blender-baku"
       },
-      "catch": "Baku runs Blender 5.3 itself. The gain is not starting it again; renders were not timed."
+      "catch": "Baku runs Blender 5.3 itself. Baku kept the scene open while the other script started Blender for each edit. If you already keep Blender open, this run cannot tell you how much time you would save. It did not measure rendering."
     },
     {
       "slug": "rust-blood",
@@ -78,7 +78,7 @@
         "url": "https://github.com/weklund/rattle-bench/blob/43e22aeb2533af7758688699d4ac0ccda7352999/README.md?plain=1#L13",
         "licence": "MIT"
       },
-      "catch": "Four million small allocations ran 33.9 times slower in Rattle, a research preview."
+      "catch": "This was a clean debug build on one core. It says nothing about incremental builds after an edit or how fast the program runs. In a separate test, four million small allocations ran 33.9 times slower in Rattle, a research preview."
     },
     {
       "slug": "lld-mold",

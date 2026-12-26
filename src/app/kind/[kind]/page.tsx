@@ -31,10 +31,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!kind) return {};
 
   const names = pairsOf(kind.kind)
-    .slice(0, 4)
+    .slice(0, 3)
     .map((pair) => `${pair.faster.name} for ${pair.replaces.name}`);
 
-  return pageMetadata({ title: `Faster ${kind.about}`, description: `Faster ${kind.about}, each with both measured times and a link to the run: ${listed(names)}.`, path: `/kind/${kind.kind}` });
+  return pageMetadata({ title: `Faster ${kind.about}`, description: `Faster ${kind.about}, with measured results and a link to each run: ${listed(names)}.`, path: `/kind/${kind.kind}` });
 }
 
 export default async function KindPage({ params }: Props) {

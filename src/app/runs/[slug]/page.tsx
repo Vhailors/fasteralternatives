@@ -23,7 +23,7 @@ const runAt = async (params: Props["params"]) => {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const run = await runAt(params);
 
-  return run ? pageMetadata({ title: run.title, description: `${run.job} Timed on ${day(run.date)}, with the scripts to repeat it.`, path: `/runs/${run.slug}` }) : {};
+  return run ? pageMetadata({ title: run.title, description: `${run.title}. See every time we recorded on ${day(run.date)} and the scripts to repeat the run.`, path: `/runs/${run.slug}` }) : {};
 }
 
 function Times({ label, unit, results }: { label: string } & Pick<Run, "unit" | "results">) {

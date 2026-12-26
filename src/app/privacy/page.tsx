@@ -5,7 +5,7 @@ import { GDPR_URL, OPERATOR, PRIVACY, PRIVACY_UPDATED } from "@/lib/privacy";
 import { CONTACT_EMAIL } from "@/lib/site";
 import { PUBLISHER } from "@/lib/structured-data";
 
-export const metadata = pageMetadata({ title: "Privacy", description: "Who runs this site, what a visit leaves behind and how to ask about your data. No accounts, no ads and no cookies. We count page visits without following anyone.", path: "/privacy" });
+export const metadata = pageMetadata({ title: "Privacy", description: "Who runs this site and how to ask about your data. No accounts, no ads and no cookies. We count page visits without following anyone.", path: "/privacy" });
 
 export default function Privacy() {
   return (

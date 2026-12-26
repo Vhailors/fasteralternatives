@@ -193,6 +193,10 @@ summary {
   word-spacing: 0.14em;
 }
 
+.scope {
+  padding-top: 16px;
+}
+
 /* Look up */
 
 .look {

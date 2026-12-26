@@ -9,7 +9,7 @@ type Page = { title: string; description: string; path: string };
 /** Title, description, canonical address and share card of one page. */
 export function pageMetadata({ title, description, path }: Page): Metadata {
   return {
-    title,
+    title: `${title} | ${SITE_NAME}`.length <= 60 ? title : { absolute: title },
     description,
     alternates: { canonical: path, types: { "application/atom+xml": [{ url: "/feed.xml", title: SITE_NAME }] } },
     openGraph: { title, description, url: path, siteName: SITE_NAME, type: "website", locale: "en", images: [SHARE_IMAGE] },

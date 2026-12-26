@@ -16,7 +16,7 @@ const RUST = jobsThat("rust");
 
 const COUNTS = `In ${BEATEN.length} of ${JOBS.length} jobs something beats the best Rust entry by at least 5%. ${CLOSE.length} are too close to call, and Rust leads ${RUST.length}.`;
 
-export const metadata = pageMetadata({ title: "Which languages and frameworks are faster than Rust?", description: `${WINNERS.length} languages and frameworks beat Rust somewhere. ${COUNTS}`, path: "/languages" });
+export const metadata = pageMetadata({ title: "Which languages and frameworks are faster than Rust?", description: `${COUNTS}`, path: "/languages" });
 
 export default function Languages() {
   return (

@@ -7,8 +7,8 @@ import { Crumbs } from "@/components/crumbs";
 import { DisputeForm } from "@/components/dispute-form";
 import { SisterLink } from "@/components/sister-link";
 import { jobRow } from "@/lib/dispute";
-import { day } from "@/lib/format";
-import { JOBS, NAMES, sourceOf } from "@/lib/list";
+import { day, measured } from "@/lib/format";
+import { JOBS, NAMES, bestOf, sourceOf } from "@/lib/list";
 import { pageMetadata } from "@/lib/page-metadata";
 import { jobSentence } from "@/lib/sentence";
 
@@ -29,7 +29,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!job) return {};
 
-  return pageMetadata({ title: `${job.name}: what is faster than Rust?`, description: jobSentence(job, sourceOf(job)), path: `/languages/jobs/${job.slug}` });
+  const best = bestOf(job);
+  const source = sourceOf(job);
+  const description = `${job.name}: Rust ${measured(job.rust.value, job.unit)}, ${best.name} ${measured(best.value, job.unit)}. Compare all entries in the ${source.name} run of ${day(source.date)}.`;
+
+  return pageMetadata({ title: `${job.name}: what is faster than Rust?`, description, path: `/languages/jobs/${job.slug}` });
 }
 
 export default async function JobPage({ params }: Props) {

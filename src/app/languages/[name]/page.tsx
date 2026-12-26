@@ -32,7 +32,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!contender) return {};
 
-  return pageMetadata({ title: `Is ${contender.name} faster than Rust?`, description: answerFor(contender), path: `/languages/${contender.slug}` });
+  const { name, wins } = contender;
+  const [widest] = wins;
+  const description = `${name} beats the best Rust entry by at least 5% in ${wins.length} of ${JOBS.length} jobs.${widest ? ` Its widest lead is ${times(widest.lead)} at “${widest.job.name}”.` : ""}`;
+
+  return pageMetadata({ title: `Is ${name} faster than Rust?`, description, path: `/languages/${contender.slug}` });
 }
 
 export default async function NamePage({ params }: Props) {

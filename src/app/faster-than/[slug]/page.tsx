@@ -7,12 +7,13 @@ import { Crumbs } from "@/components/crumbs";
 import { DisputeForm } from "@/components/dispute-form";
 import { PairFacts } from "@/components/pair-facts";
 import { PairList } from "@/components/pair-list";
+import { badgeLayout } from "@/lib/badge";
 import { pairRow } from "@/lib/dispute";
-import { listed, slugOf, times } from "@/lib/format";
+import { day, listed, measured, slugOf, times } from "@/lib/format";
 import { PAIRS, TOOLS, type Tool } from "@/lib/list";
 import { pageMetadata } from "@/lib/page-metadata";
 import { leadOf, type Pair } from "@/lib/schema";
-import { pairOrigin, pairSentence } from "@/lib/sentence";
+import { pairSentence } from "@/lib/sentence";
 import { KINDS, SITE_URL, TIMED_BY } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -35,7 +36,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!tool) return {};
   const [first] = tool.pairs;
 
-  return pageMetadata({ title: `Faster alternative to ${tool.name}: ${listed(tool.pairs.map(({ faster }) => faster.name))}`, description: `${pairSentence(first)} ${pairOrigin(first)}`, path: pathOf(tool) });
+  const alternatives = listed(tool.pairs.map(({ faster }) => faster.name));
+  const title = `${tool.name} vs ${alternatives}: benchmark results`;
+  const { job, faster, after, before, unit, date, dateOf } = first;
+  const description = `${job}: ${faster.name} ${measured(after, unit)}, ${tool.name} ${measured(before, unit)}. ${dateOf === "run" ? "Timed" : "Published"} on ${day(date)}. See the run and its limits.`;
+
+  return pageMetadata({ title, description, path: pathOf(tool) });
 }
 
 function PairSection({ pair, path }: { pair: Pair; path: string }) {
@@ -75,7 +81,7 @@ function PairSection({ pair, path }: { pair: Pair; path: string }) {
       <details className="dispute">
         <summary>Show this lead in a README</summary>
         <div className="form">
-          <img src={`/badge/${pair.slug}.svg`} alt={`Badge: ${times(leadOf(pair))} as fast as ${replaces.name}`} height={20} />
+          <img src={`/badge/${pair.slug}.svg`} alt={`Badge: ${times(leadOf(pair))} as fast as ${replaces.name}`} width={badgeLayout(pair).width} height={20} />
           <code className="copy">{badge}</code>
         </div>
       </details>

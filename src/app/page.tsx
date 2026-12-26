@@ -45,6 +45,7 @@ export default function Home() {
           <p>{TOOLS.length} tools you may use today, and what outruns each one</p>
         </div>
       </div>
+      <p className="wrap scope">Each lead applies to one job. If your work differs, check the run before switching tools. A faster build, for example, says nothing about how fast the program runs.</p>
       <Directory pairs={PAIRS} names={NAMES.map(({ slug, name, wins }) => ({ slug, name, wins: wins.length }))} />
     </>
   );
