@@ -1,0 +1,27 @@
+name: Dispute a row
+description: Say what is wrong with a number on the list.
+title: "Dispute: "
+labels: [dispute]
+body:
+  - type: textarea
+    id: row
+    attributes:
+      label: The row
+      description: The Dispute button on the site fills this in. Without it, write the name of the pair or the job.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong with it
+      placeholder: The two sides did not do the same work, because…
+    validations:
+      required: true
+  - type: input
+    id: evidence
+    attributes:
+      label: Link to a run that shows it
+      placeholder: https://
+  - type: markdown
+    attributes:
+      value: The row says it is in dispute until this entry is settled.

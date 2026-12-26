@@ -1,0 +1,74 @@
+{
+  "title": "grep against ripgrep: search the Linux kernel",
+  "date": "2026-12-25",
+  "machine": "Rented virtual computer, Intel Xeon, 8 cores, Ubuntu 26.04.1 LTS in a container",
+  "job": "Every C file and header of the Linux kernel, for words that end in _SUSPEND, with line numbers.",
+  "unit": "ms",
+  "results": [
+    {
+      "tool": "grep",
+      "version": "3.12",
+      "how": "with word boundaries",
+      "median": 1021,
+      "lowest": 978.1,
+      "highest": 1070,
+      "all": [
+        978.071,
+        1031.192,
+        986.288,
+        1070.435,
+        1023.531,
+        1052.251,
+        1014.237,
+        988.148,
+        1030.112,
+        1027.455,
+        979.31,
+        1059.974,
+        994.572,
+        1049.418,
+        1016.441,
+        979.235,
+        993.055,
+        1033.367,
+        1019.051,
+        1041.509
+      ]
+    },
+    {
+      "tool": "ripgrep",
+      "version": "16.0.0",
+      "how": "the same files and pattern",
+      "median": 87.25,
+      "lowest": 81.9,
+      "highest": 98.17,
+      "all": [
+        86.804,
+        84.452,
+        88.388,
+        83.633,
+        83.52,
+        86.362,
+        88.725,
+        95.797,
+        98.172,
+        94.385,
+        88.349,
+        81.905,
+        95.93,
+        94.605,
+        89.248,
+        87.495,
+        86.999,
+        84.782,
+        84.666,
+        86.068
+      ]
+    }
+  ],
+  "notes": [
+    "The two ran in turn, on a rented virtual computer that did nothing else. The first rounds only warmed the disk and are not counted.",
+    "Both printed the same 450 lines.",
+    "The kernel was not compiled first."
+  ]
+}

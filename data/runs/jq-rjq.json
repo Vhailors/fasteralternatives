@@ -1,0 +1,53 @@
+{
+  "title": "jq against rjq: pretty-print a JSON file",
+  "date": "2026-12-25",
+  "machine": "Rented virtual computer, Intel Xeon, 8 cores, Ubuntu 26.04.1 LTS in a container",
+  "job": "One JSON file of 35 MB, made by rjq’s own test, printed with every value on its own line.",
+  "unit": "ms",
+  "results": [
+    {
+      "tool": "jq",
+      "version": "1.8.1",
+      "how": "as it comes",
+      "median": 1193,
+      "lowest": 1147,
+      "highest": 1376,
+      "all": [
+        1325.479,
+        1203.292,
+        1147.208,
+        1375.645,
+        1181.929,
+        1242.786,
+        1156.576,
+        1182.392,
+        1165.212,
+        1248.543
+      ]
+    },
+    {
+      "tool": "rjq",
+      "version": "commit a248455",
+      "how": "as it comes",
+      "median": 225.5,
+      "lowest": 215.5,
+      "highest": 281.9,
+      "all": [
+        221.623,
+        215.515,
+        217.181,
+        281.852,
+        268.309,
+        222.901,
+        228.155,
+        220.436,
+        241.436,
+        234.146
+      ]
+    }
+  ],
+  "notes": [
+    "The two ran in turn, on a rented virtual computer that did nothing else. The first rounds only warmed the disk and are not counted.",
+    "Both printed the same text."
+  ]
+}

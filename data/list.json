@@ -1,0 +1,4238 @@
+{
+  "updated": "2026-12-25",
+  "pairs": [
+    {
+      "slug": "blender-baku",
+      "kind": "3d",
+      "replaces": {
+        "name": "Blender",
+        "version": "5.2.5, started for each change"
+      },
+      "faster": {
+        "name": "Baku",
+        "version": "0.7.5, kept running"
+      },
+      "job": "Change one object in a scene of 400 and save it",
+      "unit": "ms",
+      "before": 719.5,
+      "after": 52.88,
+      "timedBy": "us",
+      "machine": "Rented virtual computer, Intel Xeon, 8 cores",
+      "date": "2026-12-25",
+      "dateOf": "run",
+      "source": {
+        "name": "This site's own run",
+        "run": "blender-baku"
+      },
+      "catch": "Baku runs Blender 5.3 itself. The gain is not starting it again; renders were not timed."
+    },
+    {
+      "slug": "rust-blood",
+      "kind": "languages",
+      "replaces": {
+        "name": "Rust",
+        "version": "1.100.1"
+      },
+      "faster": {
+        "name": "Blood",
+        "version": "0.0.19",
+        "madeWith": "Blood"
+      },
+      "job": "Match related posts, on all cores",
+      "unit": "ms",
+      "before": 453.18,
+      "after": 364.86,
+      "timedBy": "independent",
+      "machine": "OVHcloud, 8 virtual cores, Ubuntu 26.04",
+      "date": "2026-12-23",
+      "dateOf": "published",
+      "source": {
+        "name": "zupat/related_post_gen",
+        "url": "https://github.com/zupat/related_post_gen/blob/9adcb94fa4c50756446108e24d6a4a26cfe9995a/readme.md?plain=1#L134",
+        "licence": "MIT"
+      },
+      "catch": "On one core Rust is just ahead: 1.43 s against 1.44 s."
+    },
+    {
+      "slug": "cargo-build-rattle",
+      "kind": "languages",
+      "replaces": {
+        "name": "cargo build",
+        "version": "rustc 1.98.0"
+      },
+      "faster": {
+        "name": "Rattle",
+        "version": "commit 3237c14",
+        "madeWith": "Rattle"
+      },
+      "job": "Build 100,000 lines for debugging, from nothing",
+      "unit": "ms",
+      "before": 4086.4,
+      "after": 564.7,
+      "timedBy": "independent",
+      "machine": "One core, model not stated",
+      "date": "2026-12-19",
+      "dateOf": "published",
+      "source": {
+        "name": "weklund/rattle-bench",
+        "url": "https://github.com/weklund/rattle-bench/blob/43e22aeb2533af7758688699d4ac0ccda7352999/README.md?plain=1#L13",
+        "licence": "MIT"
+      },
+      "catch": "Four million small allocations ran 33.9 times slower in Rattle, a research preview."
+    },
+    {
+      "slug": "lld-mold",
+      "kind": "languages",
+      "replaces": {
+        "name": "lld",
+        "version": "built from source, 28 Aug 2026"
+      },
+      "faster": {
+        "name": "mold",
+        "version": "built from source, 28 Aug 2026"
+      },
+      "job": "Link Chromium 145",
+      "unit": "ms",
+      "before": 16640,
+      "after": 1650,
+      "timedBy": "maker",
+      "machine": "Threadripper 7980X, 64 cores",
+      "date": "2026-08-28",
+      "dateOf": "run",
+      "source": {
+        "name": "rui314/mold",
+        "url": "https://github.com/rui314/mold/blob/acfb64d468e62d5bf5a27c24887fb6e4bd67c8e3/README.md?plain=1#L58",
+        "licence": "MIT"
+      },
+      "catch": "On an Apple M1 Ultra, wild links Clang 21 faster than mold."
+    },
+    {
+      "slug": "eslint-oxlint",
+      "kind": "javascript",
+      "replaces": {
+        "name": "ESLint",
+        "version": "10.17.0"
+      },
+      "faster": {
+        "name": "Oxlint",
+        "version": "1.99.0"
+      },
+      "job": "Check 766 files of three.js against 20 rules",
+      "unit": "ms",
+      "before": 2853,
+      "after": 62.95,
+      "timedBy": "us",
+      "machine": "Rented virtual computer, Intel Xeon, 8 cores",
+      "date": "2026-12-25",
+      "dateOf": "run",
+      "source": {
+        "name": "This site's own run",
+        "run": "javascript-tools"
+      },
+      "catch": "A small project: starting up is part of both times."
+    },
+    {
+      "slug": "prettier-oxfmt",
+      "kind": "javascript",
+      "replaces": {
+        "name": "Prettier",
+        "version": "3.10.3"
+      },
+      "faster": {
+        "name": "Oxfmt",
+        "version": "0.84.0"
+      },
+      "job": "Check the format of 766 files of three.js",
+      "unit": "ms",
+      "before": 5508,
+      "after": 80.33,
+      "timedBy": "us",
+      "machine": "Rented virtual computer, Intel Xeon, 8 cores",
+      "date": "2026-12-25",
+      "dateOf": "run",
+      "source": {
+        "name": "This site's own run",
+        "run": "javascript-tools"
+      },
+      "catch": "The two do not print exactly the same code."
+    },
+    {
+      "slug": "webpack-vite",
+      "kind": "javascript",
+      "replaces": {
+        "name": "webpack",
+        "version": "5.114.0"
+      },
+      "faster": {
+        "name": "Vite",
+        "version": "8.4.4"
+      },
+      "job": "Build a dashboard of 60 pages, from nothing",
+      "unit": "ms",
+      "before": 35419,
+      "after": 4601,
+      "timedBy": "independent",
+      "machine": "GitHub Actions, macOS",
+      "date": "2026-12-23",
+      "dateOf": "run",
+      "source": {
+        "name": "rstackjs/build-tools-performance",
+        "url": "https://github.com/rstackjs/build-tools-performance/blob/b1e197416d660a85f1e5a5f5531b8c643384f65a/README.md?plain=1#L51",
+        "licence": "MIT"
+      },
+      "catch": "Rsbuild starts its dev server sooner: 1.6 s against 8.9 s for Vite. The makers of Rsbuild ran this test."
+    },
+    {
+      "slug": "svgo-fleam",
+      "kind": "javascript",
+      "replaces": {
+        "name": "SVGO",
+        "version": "commit 8b555c5, on Node.js 26"
+      },
+      "faster": {
+        "name": "fleam",
+        "version": "0.1.0",
+        "madeWith": "Blood"
+      },
+      "job": "Shrink 1,166 SVG files, on one thread",
+      "unit": "ms",
+      "before": 18500,
+      "after": 1040,
+      "timedBy": "us",
+      "machine": "Rented virtual computer, Intel Xeon, 8 cores",
+      "date": "2026-12-25",
+      "dateOf": "run",
+      "source": {
+        "name": "This site's own run",
+        "run": "svgo-fleam"
+      },
+      "claim": {
+        "name": "regueiroangel/fleam",
+        "url": "https://github.com/regueiroangel/fleam/blob/4f9f3934e5c5cfdafb8add768856b4294eab84e7/docs/benchmarks.md?plain=1#L9",
+        "licence": "MIT",
+        "before": 12770,
+        "after": 800
+      },
+      "catch": "Its maker counted 218 pictures that change visibly, as many as with SVGO."
+    },
+    {
+      "slug": "react-solid",
+      "kind": "browser",
+      "replaces": {
+        "name": "React",
+        "version": "19.2.0"
+      },
+      "faster": {
+        "name": "Solid",
+        "version": "1.9.3"
+      },
+      "job": "Create 1,000 rows of a table in Chrome",
+      "unit": "ms",
+      "before": 80.9,
+      "after": 68.1,
+      "timedBy": "us",
+      "machine": "Rented virtual computer, Intel Xeon, 8 cores",
+      "date": "2026-12-25",
+      "dateOf": "run",
+      "source": {
+        "name": "This site's own run",
+        "run": "browser-frameworks"
+      },
+      "catch": "It does not win at one of the nine jobs in this run: add 1,000 rows to 1,000."
+    },
+    {
+      "slug": "react-glory",
+      "kind": "browser",
+      "replaces": {
+        "name": "React",
+        "version": "19.2.0"
+      },
+      "faster": {
+        "name": "Glory",
+        "version": "0.6.1-c988506d"
+      },
+      "job": "Create 1,000 rows of a table in Chrome",
+      "unit": "ms",
+      "before": 80.9,
+      "after": 73.3,
+      "timedBy": "us",
+      "machine": "Rented virtual computer, Intel Xeon, 8 cores",
+      "date": "2026-12-25",
+      "dateOf": "run",
+      "source": {
+        "name": "This site's own run",
+        "run": "browser-frameworks"
+      },
+      "catch": "It does not win at 2 of the nine jobs in this run: change every 10th of 1,000 rows, add 1,000 rows to 1,000."
+    },
+    {
+      "slug": "vue-solid",
+      "kind": "browser",
+      "replaces": {
+        "name": "Vue",
+        "version": "3.5.39"
+      },
+      "faster": {
+        "name": "Solid",
+        "version": "1.9.3"
+      },
+      "job": "Create 1,000 rows of a table in Chrome",
+      "unit": "ms",
+      "before": 80.8,
+      "after": 68.1,
+      "timedBy": "us",
+      "machine": "Rented virtual computer, Intel Xeon, 8 cores",
+      "date": "2026-12-25",
+      "dateOf": "run",
+      "source": {
+        "name": "This site's own run",
+        "run": "browser-frameworks"
+      },
+      "catch": "It does not win at 3 of the nine jobs in this run: mark one row, add 1,000 rows to 1,000, clear 1,000 rows."
+    },
+    {
+      "slug": "vue-glory",
+      "kind": "browser",
+      "replaces": {
+        "name": "Vue",
+        "version": "3.5.39"
+      },
+      "faster": {
+        "name": "Glory",
+        "version": "0.6.1-c988506d"
+      },
+      "job": "Create 1,000 rows of a table in Chrome",
+      "unit": "ms",
+      "before": 80.8,
+      "after": 73.3,
+      "timedBy": "us",
+      "machine": "Rented virtual computer, Intel Xeon, 8 cores",
+      "date": "2026-12-25",
+      "dateOf": "run",
+      "source": {
+        "name": "This site's own run",
+        "run": "browser-frameworks"
+      },
+      "catch": "It does not win at 5 of the nine jobs in this run: change every 10th of 1,000 rows, mark one row, create 10,000 rows, add 1,000 rows to 1,000, clear 1,000 rows."
+    },
+    {
+      "slug": "svelte-solid",
+      "kind": "browser",
+      "replaces": {
+        "name": "Svelte",
+        "version": "5.42.1"
+      },
+      "faster": {
+        "name": "Solid",
+        "version": "1.9.3"
+      },
+      "job": "Create 1,000 rows of a table in Chrome",
+      "unit": "ms",
+      "before": 74.2,
+      "after": 68.1,
+      "timedBy": "us",
+      "machine": "Rented virtual computer, Intel Xeon, 8 cores",
+      "date": "2026-12-25",
+      "dateOf": "run",
+      "source": {
+        "name": "This site's own run",
+        "run": "browser-frameworks"
+      },
+      "catch": "It does not win at 3 of the nine jobs in this run: change every 10th of 1,000 rows, add 1,000 rows to 1,000, clear 1,000 rows."
+    },
+    {
+      "slug": "pip-uv",
+      "kind": "python",
+      "replaces": {
+        "name": "pip",
+        "version": "26.1.2"
+      },
+      "faster": {
+        "name": "uv",
+        "version": "0.14.0"
+      },
+      "job": "Install 29 packages again, from the cache",
+      "unit": "ms",
+      "before": 1605,
+      "after": 151,
+      "timedBy": "independent",
+      "machine": "Apple M1 Pro",
+      "date": "2026-12-23",
+      "dateOf": "published",
+      "source": {
+        "name": "tryalan-ai/bpip",
+        "url": "https://github.com/tryalan-ai/bpip/blob/2c30c4bdbd46b87ab9ab783a5b34944530ccbc42/README.md?plain=1#L74",
+        "licence": "MIT"
+      },
+      "catch": "With bytecode the lead falls to 6.5 times. The maker of bpip ran this test."
+    },
+    {
+      "slug": "uv-bpip",
+      "kind": "python",
+      "replaces": {
+        "name": "uv",
+        "version": "0.14.0"
+      },
+      "faster": {
+        "name": "bpip",
+        "version": "commit 2c30c4b",
+        "madeWith": "Blood"
+      },
+      "job": "Install 29 packages again, from the cache",
+      "unit": "ms",
+      "before": 132.8,
+      "after": 67.34,
+      "timedBy": "us",
+      "machine": "Rented virtual computer, Intel Xeon, 8 cores",
+      "date": "2026-12-25",
+      "dateOf": "run",
+      "source": {
+        "name": "This site's own run",
+        "run": "uv-bpip"
+      },
+      "claim": {
+        "name": "tryalan-ai/bpip",
+        "url": "https://github.com/tryalan-ai/bpip/blob/2c30c4bdbd46b87ab9ab783a5b34944530ccbc42/README.md?plain=1#L74",
+        "licence": "MIT",
+        "before": 151,
+        "after": 67.9
+      },
+      "catch": "By its maker’s numbers uv wins the first install on GitHub’s Linux computers: 0.53 s against 0.60 s."
+    },
+    {
+      "slug": "pandas-polars",
+      "kind": "python",
+      "replaces": {
+        "name": "pandas",
+        "version": "2.2.3"
+      },
+      "faster": {
+        "name": "Polars",
+        "version": "1.22.0"
+      },
+      "job": "Answer ten group-by questions on 100 million rows",
+      "unit": "ms",
+      "before": 152030,
+      "after": 22440,
+      "timedBy": "independent",
+      "machine": "AWS c6id.metal",
+      "date": "2025-02-10",
+      "dateOf": "run",
+      "source": {
+        "name": "duckdblabs/db-benchmark",
+        "url": "https://github.com/duckdblabs/db-benchmark/blob/8bcbaa3bd952a14a236b2fe42dc3c3aea486c6fd/time.csv",
+        "licence": "MPL-2.0"
+      },
+      "catch": "pandas has not run there since this day. The makers of DuckDB run the benchmark."
+    },
+    {
+      "slug": "polars-duckdb",
+      "kind": "python",
+      "replaces": {
+        "name": "Polars",
+        "version": "2.1.0"
+      },
+      "faster": {
+        "name": "DuckDB",
+        "version": "2.0.0"
+      },
+      "job": "Answer ten group-by questions on 100 million rows",
+      "unit": "ms",
+      "before": 23510,
+      "after": 9787,
+      "timedBy": "us",
+      "machine": "Rented virtual computer, Intel Xeon, 8 cores",
+      "date": "2026-12-25",
+      "dateOf": "run",
+      "source": {
+        "name": "This site's own run",
+        "run": "polars-duckdb"
+      },
+      "claim": {
+        "name": "duckdblabs/db-benchmark",
+        "url": "https://github.com/duckdblabs/db-benchmark/blob/8bcbaa3bd952a14a236b2fe42dc3c3aea486c6fd/time.csv",
+        "licence": "MPL-2.0",
+        "before": 7740,
+        "after": 2120
+      },
+      "catch": "Reading the file first is not counted. The test comes from the makers of DuckDB."
+    },
+    {
+      "slug": "nodejs-bun",
+      "kind": "servers",
+      "replaces": {
+        "name": "Node.js",
+        "version": "26"
+      },
+      "faster": {
+        "name": "Bun",
+        "version": "1.5.0"
+      },
+      "job": "Answer plain web requests",
+      "unit": "requests/s",
+      "before": 890397,
+      "after": 2190017,
+      "timedBy": "independent",
+      "machine": "Threadripper PRO 3995WX, 64 cores",
+      "date": "2026-12-23",
+      "dateOf": "published",
+      "source": {
+        "name": "http-arena/HttpArena",
+        "url": "https://github.com/http-arena/HttpArena/blob/cc45c09a9ef7313c7db405a27626ebf35eca0088/site/data/results/bun.json",
+        "also": "https://github.com/http-arena/HttpArena/blob/cc45c09a9ef7313c7db405a27626ebf35eca0088/site/data/results/node.json",
+        "licence": "MIT"
+      },
+      "catch": "At a steady 10,000 requests a second both keep up."
+    },
+    {
+      "slug": "express-fastify",
+      "kind": "servers",
+      "replaces": {
+        "name": "Express",
+        "version": "5.x, on Node.js 26"
+      },
+      "faster": {
+        "name": "Fastify",
+        "version": "5.x, on Node.js 26"
+      },
+      "job": "Answer plain web requests",
+      "unit": "requests/s",
+      "before": 525879,
+      "after": 737611,
+      "timedBy": "independent",
+      "machine": "Threadripper PRO 3995WX, 64 cores",
+      "date": "2026-12-23",
+      "dateOf": "published",
+      "source": {
+        "name": "http-arena/HttpArena",
+        "url": "https://github.com/http-arena/HttpArena/blob/cc45c09a9ef7313c7db405a27626ebf35eca0088/site/data/results/fastify.json",
+        "also": "https://github.com/http-arena/HttpArena/blob/cc45c09a9ef7313c7db405a27626ebf35eca0088/site/data/results/express.json",
+        "licence": "MIT"
+      },
+      "catch": "With compressed JSON Express is ahead: 51,498 against 49,030 a second."
+    },
+    {
+      "slug": "flask-fastapi",
+      "kind": "servers",
+      "replaces": {
+        "name": "Flask",
+        "version": "3.1.3, on Python 3.13"
+      },
+      "faster": {
+        "name": "FastAPI",
+        "version": "0.136.0, on Python 3.13"
+      },
+      "job": "Answer plain web requests",
+      "unit": "requests/s",
+      "before": 77319,
+      "after": 298664,
+      "timedBy": "independent",
+      "machine": "Threadripper PRO 3995WX, 64 cores",
+      "date": "2026-12-23",
+      "dateOf": "published",
+      "source": {
+        "name": "http-arena/HttpArena",
+        "url": "https://github.com/http-arena/HttpArena/blob/cc45c09a9ef7313c7db405a27626ebf35eca0088/site/data/results/fastapi.json",
+        "also": "https://github.com/http-arena/HttpArena/blob/cc45c09a9ef7313c7db405a27626ebf35eca0088/site/data/results/flask.json",
+        "licence": "MIT"
+      },
+      "catch": "With compressed JSON the lead falls to 1.5 times."
+    },
+    {
+      "slug": "spring-boot-quarkus",
+      "kind": "servers",
+      "replaces": {
+        "name": "Spring Boot",
+        "version": "4.0.5, on Java 25"
+      },
+      "faster": {
+        "name": "Quarkus",
+        "version": "4.0.1, on Java 25"
+      },
+      "job": "Answer plain web requests",
+      "unit": "requests/s",
+      "before": 259473,
+      "after": 1823824,
+      "timedBy": "independent",
+      "machine": "Threadripper PRO 3995WX, 64 cores",
+      "date": "2026-12-23",
+      "dateOf": "published",
+      "source": {
+        "name": "http-arena/HttpArena",
+        "url": "https://github.com/http-arena/HttpArena/blob/cc45c09a9ef7313c7db405a27626ebf35eca0088/site/data/results/quarkus-jvm.json",
+        "also": "https://github.com/http-arena/HttpArena/blob/cc45c09a9ef7313c7db405a27626ebf35eca0088/site/data/results/spring-boot.json",
+        "licence": "MIT"
+      },
+      "catch": "With compressed JSON the lead falls to 1.7 times."
+    },
+    {
+      "slug": "grep-ripgrep",
+      "kind": "command-line",
+      "replaces": {
+        "name": "grep",
+        "version": "3.12"
+      },
+      "faster": {
+        "name": "ripgrep",
+        "version": "16.0.0"
+      },
+      "job": "Search the C files of the Linux kernel for a word",
+      "unit": "ms",
+      "before": 1021,
+      "after": 87.25,
+      "timedBy": "us",
+      "machine": "Rented virtual computer, Intel Xeon, 8 cores",
+      "date": "2026-12-25",
+      "dateOf": "run",
+      "source": {
+        "name": "This site's own run",
+        "run": "grep-ripgrep"
+      },
+      "claim": {
+        "name": "BurntSushi/ripgrep",
+        "url": "https://github.com/BurntSushi/ripgrep/blob/ec5b085980a704c78b66e2bee88bd943c51db6c7/README.md?plain=1#L69-L71",
+        "licence": "Unlicense or MIT",
+        "before": 674,
+        "after": 63
+      },
+      "catch": "By its maker’s numbers the lead falls to 2.1 times with a pattern that has no fixed text."
+    },
+    {
+      "slug": "find-fd",
+      "kind": "command-line",
+      "replaces": {
+        "name": "find",
+        "version": "4.10.0"
+      },
+      "faster": {
+        "name": "fd",
+        "version": "10.5.2"
+      },
+      "job": "Find 546 pictures among 4 million files",
+      "unit": "ms",
+      "before": 8107,
+      "after": 3551,
+      "timedBy": "us",
+      "machine": "Rented virtual computer, Intel Xeon, 8 cores",
+      "date": "2026-12-25",
+      "dateOf": "run",
+      "source": {
+        "name": "This site's own run",
+        "run": "find-fd"
+      },
+      "claim": {
+        "name": "sharkdp/fd",
+        "url": "https://github.com/sharkdp/fd/blob/5c8c8050820e7d52294023dacbf1b93b8be119ca/README.md?plain=1#L367-L377",
+        "licence": "MIT or Apache-2.0",
+        "before": 11226,
+        "after": 854.8
+      },
+      "catch": "fd spreads the search over all cores, and find uses one."
+    },
+    {
+      "slug": "jq-rjq",
+      "kind": "command-line",
+      "replaces": {
+        "name": "jq",
+        "version": "1.8.1"
+      },
+      "faster": {
+        "name": "rjq",
+        "version": "commit a248455",
+        "madeWith": "Rattle"
+      },
+      "job": "Pretty-print a JSON file of 35 MB",
+      "unit": "ms",
+      "before": 1193,
+      "after": 225.5,
+      "timedBy": "us",
+      "machine": "Rented virtual computer, Intel Xeon, 8 cores",
+      "date": "2026-12-25",
+      "dateOf": "run",
+      "source": {
+        "name": "This site's own run",
+        "run": "jq-rjq"
+      },
+      "claim": {
+        "name": "AnshulDesai/rjq",
+        "url": "https://github.com/AnshulDesai/rjq/blob/a248455f8abeb69638139f10387354e9dd29180a/README.md?plain=1#L150",
+        "licence": "MIT",
+        "before": 1257,
+        "after": 162
+      },
+      "catch": "By its maker’s numbers the lead falls to 2.9 times when picking lines with select."
+    },
+    {
+      "slug": "gitleaks-gitleaks-blood",
+      "kind": "command-line",
+      "replaces": {
+        "name": "gitleaks",
+        "version": "8.30.1"
+      },
+      "faster": {
+        "name": "gitleaks-blood",
+        "version": "port of 8.30.1",
+        "madeWith": "Blood"
+      },
+      "job": "Scan the 26,237 files of Kubernetes for secrets",
+      "unit": "ms",
+      "before": 5138,
+      "after": 167,
+      "timedBy": "us",
+      "machine": "Rented virtual computer, Intel Xeon, 8 cores",
+      "date": "2026-12-25",
+      "dateOf": "run",
+      "source": {
+        "name": "This site's own run",
+        "run": "gitleaks-blood"
+      },
+      "claim": {
+        "name": "Siemko/gitleaks-blood",
+        "url": "https://github.com/Siemko/gitleaks-blood/blob/5f44f1dea1e26999182e77935ce80d4ac3ac7ae9/README.md?plain=1#L140",
+        "licence": "MIT",
+        "before": 6068,
+        "after": 206
+      },
+      "catch": "By its maker’s numbers it is only 3 times as fast at scanning a git history."
+    },
+    {
+      "slug": "detect-secrets-bloody-secrets",
+      "kind": "command-line",
+      "replaces": {
+        "name": "detect-secrets",
+        "version": "commit 5e14193, on Python 3.12.3"
+      },
+      "faster": {
+        "name": "bloody-secrets",
+        "version": "commit 7f97ee4, Blood 0.0.19",
+        "madeWith": "Blood"
+      },
+      "job": "Scan Django for secrets, with one worker",
+      "unit": "ms",
+      "before": 157500,
+      "after": 69.72,
+      "timedBy": "us",
+      "machine": "Rented virtual computer, Intel Xeon, 8 cores",
+      "date": "2026-12-25",
+      "dateOf": "run",
+      "source": {
+        "name": "This site's own run",
+        "run": "detect-secrets"
+      },
+      "claim": {
+        "name": "FuturixAI-and-Quantum-Works/bloody-secrets",
+        "url": "https://github.com/FuturixAI-and-Quantum-Works/bloody-secrets/blob/7f97ee48fc3f02f6b6bda26f0f32fa763be6ad0a/README.md?plain=1#L70",
+        "licence": "MIT",
+        "before": 111600,
+        "after": 50
+      },
+      "catch": "Tested on Linux only."
+    },
+    {
+      "slug": "libdeflate-rattle-zlib",
+      "kind": "files-and-data",
+      "replaces": {
+        "name": "libdeflate",
+        "version": "1.26"
+      },
+      "faster": {
+        "name": "Rattle zlib",
+        "version": "commit 3237c14",
+        "madeWith": "Rattle"
+      },
+      "job": "Unpack a file of 121 MiB",
+      "unit": "MiB/s",
+      "before": 1378,
+      "after": 1915,
+      "timedBy": "independent",
+      "machine": "One core, model not stated",
+      "date": "2026-12-19",
+      "dateOf": "published",
+      "source": {
+        "name": "weklund/rattle-bench",
+        "url": "https://github.com/weklund/rattle-bench/blob/43e22aeb2533af7758688699d4ac0ccda7352999/README.md?plain=1#L14",
+        "licence": "MIT"
+      },
+      "catch": "This speed needs a processor with AVX-512."
+    },
+    {
+      "slug": "gzip-gz",
+      "kind": "files-and-data",
+      "replaces": {
+        "name": "gzip",
+        "version": "GNU 1.14"
+      },
+      "faster": {
+        "name": "gz",
+        "version": "commit 4b127cf",
+        "madeWith": "Rattle"
+      },
+      "job": "Unpack a file of 212 MB",
+      "unit": "ms",
+      "before": 863.5,
+      "after": 615.5,
+      "timedBy": "us",
+      "machine": "Rented virtual computer, Intel Xeon, 8 cores",
+      "date": "2026-12-25",
+      "dateOf": "run",
+      "source": {
+        "name": "This site's own run",
+        "run": "gzip-gz"
+      },
+      "claim": {
+        "name": "babang1da/rattle-gz",
+        "url": "https://github.com/babang1da/rattle-gz/blob/4b127cf4c39483db863986807f01e09c52ed793c/README.md?plain=1#L80",
+        "licence": "MIT",
+        "before": 1433,
+        "after": 642
+      },
+      "catch": "By its maker’s numbers libdeflate unpacks a JSON file 19% faster."
+    },
+    {
+      "slug": "zlib-zstd",
+      "kind": "files-and-data",
+      "replaces": {
+        "name": "zlib",
+        "version": "1.3.2"
+      },
+      "faster": {
+        "name": "zstd",
+        "version": "1.5.7"
+      },
+      "job": "Compress mixed files, at level 1",
+      "unit": "MB/s",
+      "before": 90.7,
+      "after": 427.1,
+      "timedBy": "us",
+      "machine": "Rented virtual computer, Intel Xeon, 8 cores",
+      "date": "2026-12-25",
+      "dateOf": "run",
+      "source": {
+        "name": "This site's own run",
+        "run": "zlib-zstd"
+      },
+      "claim": {
+        "name": "facebook/zstd",
+        "url": "https://github.com/facebook/zstd/blob/c9d3af9ed0fa28b674270616c17e732e2ffcd8eb/README.md?plain=1#L44-L46",
+        "licence": "BSD or GPL-2.0",
+        "before": 105,
+        "after": 510
+      },
+      "catch": "LZ4 is faster still, but its files are larger."
+    },
+    {
+      "slug": "md5-xxh3",
+      "kind": "files-and-data",
+      "replaces": {
+        "name": "MD5",
+        "version": "OpenSSL, from Ubuntu 26.04"
+      },
+      "faster": {
+        "name": "XXH3",
+        "version": "commit c1662de, with AVX2"
+      },
+      "job": "Fingerprint data in memory",
+      "unit": "GB/s",
+      "before": 0.7653,
+      "after": 43.16,
+      "timedBy": "us",
+      "machine": "Rented virtual computer, Intel Xeon, 8 cores",
+      "date": "2026-12-25",
+      "dateOf": "run",
+      "source": {
+        "name": "This site's own run",
+        "run": "md5-xxh3"
+      },
+      "claim": {
+        "name": "Cyan4973/xxHash",
+        "url": "https://github.com/Cyan4973/xxHash/blob/c1662dea71f54061666d806767b5a7556fbfa20b/README.md?plain=1#L30-L48",
+        "licence": "BSD-2-Clause",
+        "before": 0.6,
+        "after": 59.4
+      },
+      "catch": "Not for passwords or signatures: XXH3 is not cryptographic."
+    },
+    {
+      "slug": "rapidjson-simdjson",
+      "kind": "files-and-data",
+      "replaces": {
+        "name": "RapidJSON",
+        "version": "as pinned by simdjson’s test"
+      },
+      "faster": {
+        "name": "simdjson",
+        "version": "commit d809a72"
+      },
+      "job": "Read JSON into C++ types",
+      "unit": "GB/s",
+      "before": 0.5778,
+      "after": 4.529,
+      "timedBy": "us",
+      "machine": "Rented virtual computer, Intel Xeon, 8 cores",
+      "date": "2026-12-25",
+      "dateOf": "run",
+      "source": {
+        "name": "This site's own run",
+        "run": "rapidjson-simdjson"
+      },
+      "claim": {
+        "name": "simdjson/simdjson",
+        "url": "https://github.com/simdjson/simdjson/blob/d809a72c15b21f1bea31da08134e5c7f66abf836/README.md?plain=1#L154",
+        "licence": "Apache-2.0 or MIT",
+        "before": 0.85,
+        "after": 5.11
+      },
+      "catch": "By its maker’s numbers the lead over Rust’s Serde is 2.8 times."
+    }
+  ],
+  "languages": {
+    "sources": [
+      {
+        "slug": "langarena",
+        "name": "LangArena",
+        "repository": "https://github.com/kostya/LangArena",
+        "commit": "f13d7cb57bae4e082a3d10ac84d9aac27459fad1",
+        "path": "results/2026-11-28-kostya-ms7c37.js",
+        "url": "https://github.com/kostya/LangArena/blob/f13d7cb57bae4e082a3d10ac84d9aac27459fad1/results/2026-11-28-kostya-ms7c37.js",
+        "date": "2026-11-28",
+        "machine": "AMD Ryzen 7 3800X, Linux",
+        "licence": "MIT",
+        "note": "One person's project, run on one machine. It gives 50 of the jobs here."
+      },
+      {
+        "slug": "httparena",
+        "name": "HttpArena",
+        "repository": "https://github.com/http-arena/HttpArena",
+        "commit": "cc45c09a9ef7313c7db405a27626ebf35eca0088",
+        "path": "site/data/results",
+        "url": "https://github.com/http-arena/HttpArena/tree/cc45c09a9ef7313c7db405a27626ebf35eca0088/site/data/results",
+        "date": "2026-12-23",
+        "machine": "Threadripper PRO 3995WX, 64 cores, Ubuntu 24.04",
+        "licence": "MIT",
+        "note": "HttpArena shares its owner account with ioxide, a part some of the fastest entries are built on."
+      },
+      {
+        "slug": "benchmarks-game",
+        "name": "The Benchmarks Game",
+        "repository": "https://salsa.debian.org/benchmarksgame-team/benchmarksgame",
+        "commit": "28fe5cdc7e00df1702654a5a8aea6027bb3ce5f5",
+        "path": "public/data/data.csv",
+        "url": "https://benchmarksgame-team.pages.debian.net/benchmarksgame/",
+        "date": "2025-03-05",
+        "machine": "Intel i5-3330, 4 cores, Ubuntu 24.04",
+        "licence": "BSD 3-clause",
+        "note": "People send in the programs, so a job compares the best program someone wrote, not only the language."
+      },
+      {
+        "slug": "speed-comparison",
+        "name": "speed-comparison",
+        "repository": "https://github.com/niklas-heer/speed-comparison",
+        "commit": "825e87ad49a24031e7cffa7306c86bd9f729bcd3",
+        "path": "docs/history/2026-12-21T045227",
+        "url": "https://github.com/niklas-heer/speed-comparison/tree/825e87ad49a24031e7cffa7306c86bd9f729bcd3/docs/history/2026-12-21T045227",
+        "date": "2026-12-21",
+        "machine": "AMD EPYC virtual machine, 4 cores",
+        "licence": "MIT"
+      },
+      {
+        "slug": "related-posts",
+        "name": "related_post_gen",
+        "repository": "https://github.com/zupat/related_post_gen",
+        "commit": "9adcb94fa4c50756446108e24d6a4a26cfe9995a",
+        "path": "readme.md",
+        "url": "https://github.com/zupat/related_post_gen/blob/9adcb94fa4c50756446108e24d6a4a26cfe9995a/readme.md",
+        "date": "2026-12-24",
+        "machine": "OVHcloud, 8 virtual cores, Ubuntu 26.04",
+        "licence": "MIT"
+      }
+    ],
+    "names": [
+      {
+        "slug": "blood",
+        "name": "Blood",
+        "kind": "language",
+        "language": "Blood"
+      },
+      {
+        "slug": "c",
+        "name": "C",
+        "kind": "language",
+        "language": "C"
+      },
+      {
+        "slug": "c-sharp",
+        "name": "C#",
+        "kind": "language",
+        "language": "C#"
+      },
+      {
+        "slug": "cpp",
+        "name": "C++",
+        "kind": "language",
+        "language": "C++"
+      },
+      {
+        "slug": "c3",
+        "name": "C3",
+        "kind": "language",
+        "language": "C3"
+      },
+      {
+        "slug": "crystal",
+        "name": "Crystal",
+        "kind": "language",
+        "language": "Crystal"
+      },
+      {
+        "slug": "d",
+        "name": "D",
+        "kind": "language",
+        "language": "D"
+      },
+      {
+        "slug": "dart",
+        "name": "Dart",
+        "kind": "language",
+        "language": "Dart"
+      },
+      {
+        "slug": "f-sharp",
+        "name": "F#",
+        "kind": "language",
+        "language": "F#"
+      },
+      {
+        "slug": "fortran",
+        "name": "Fortran",
+        "kind": "language",
+        "language": "Fortran"
+      },
+      {
+        "slug": "go",
+        "name": "Go",
+        "kind": "language",
+        "language": "Go"
+      },
+      {
+        "slug": "goose",
+        "name": "Goose",
+        "kind": "language",
+        "language": "Goose"
+      },
+      {
+        "slug": "gossamer",
+        "name": "Gossamer",
+        "kind": "language",
+        "language": "Gossamer"
+      },
+      {
+        "slug": "java",
+        "name": "Java",
+        "kind": "language",
+        "language": "Java"
+      },
+      {
+        "slug": "julia",
+        "name": "Julia",
+        "kind": "language",
+        "language": "Julia"
+      },
+      {
+        "slug": "kotlin",
+        "name": "Kotlin",
+        "kind": "language",
+        "language": "Kotlin"
+      },
+      {
+        "slug": "mojo",
+        "name": "Mojo",
+        "kind": "language",
+        "language": "Mojo"
+      },
+      {
+        "slug": "nim",
+        "name": "Nim",
+        "kind": "language",
+        "language": "Nim"
+      },
+      {
+        "slug": "odin",
+        "name": "Odin",
+        "kind": "language",
+        "language": "Odin"
+      },
+      {
+        "slug": "python",
+        "name": "Python",
+        "kind": "language",
+        "language": "Python"
+      },
+      {
+        "slug": "ruby",
+        "name": "Ruby",
+        "kind": "language",
+        "language": "Ruby"
+      },
+      {
+        "slug": "scala",
+        "name": "Scala",
+        "kind": "language",
+        "language": "Scala"
+      },
+      {
+        "slug": "swift",
+        "name": "Swift",
+        "kind": "language",
+        "language": "Swift"
+      },
+      {
+        "slug": "typescript",
+        "name": "TypeScript",
+        "kind": "language",
+        "language": "TypeScript"
+      },
+      {
+        "slug": "v",
+        "name": "V",
+        "kind": "language",
+        "language": "V"
+      },
+      {
+        "slug": "zig",
+        "name": "Zig",
+        "kind": "language",
+        "language": "Zig"
+      },
+      {
+        "slug": "araara",
+        "name": "araara",
+        "kind": "framework",
+        "language": "OCaml"
+      },
+      {
+        "slug": "asp-net-core",
+        "name": "ASP.NET Core",
+        "kind": "framework",
+        "language": "C#"
+      },
+      {
+        "slug": "bun-server",
+        "name": "Bun server",
+        "kind": "framework",
+        "language": "TypeScript"
+      },
+      {
+        "slug": "dusty",
+        "name": "dusty",
+        "kind": "framework",
+        "language": "Zig"
+      },
+      {
+        "slug": "flare",
+        "name": "Flare",
+        "kind": "framework",
+        "language": "Mojo"
+      },
+      {
+        "slug": "fulmine-js",
+        "name": "fulmine.js",
+        "kind": "framework",
+        "language": "JavaScript"
+      },
+      {
+        "slug": "genhttp",
+        "name": "GenHTTP",
+        "kind": "framework",
+        "language": "C#"
+      },
+      {
+        "slug": "genhttp-on-boring",
+        "name": "GenHTTP on boring",
+        "kind": "framework",
+        "language": "C#"
+      },
+      {
+        "slug": "genhttp-on-ioxide",
+        "name": "GenHTTP on ioxide",
+        "kind": "framework",
+        "language": "C#"
+      },
+      {
+        "slug": "genhttp-on-kestrel",
+        "name": "GenHTTP on Kestrel",
+        "kind": "framework",
+        "language": "C#"
+      },
+      {
+        "slug": "libuvcpp",
+        "name": "libuvcpp",
+        "kind": "framework",
+        "language": "C++"
+      },
+      {
+        "slug": "morojs",
+        "name": "MoroJS",
+        "kind": "framework",
+        "language": "JavaScript"
+      },
+      {
+        "slug": "paozhu",
+        "name": "paozhu",
+        "kind": "framework",
+        "language": "C++"
+      },
+      {
+        "slug": "php-fpm",
+        "name": "PHP-FPM",
+        "kind": "framework",
+        "language": "PHP"
+      },
+      {
+        "slug": "roadrunner",
+        "name": "Roadrunner",
+        "kind": "framework",
+        "language": "Erlang"
+      }
+    ],
+    "jobs": [
+      {
+        "slug": "binary-trees-object-by-object",
+        "name": "Binary trees, object by object",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 2617
+        },
+        "results": [
+          {
+            "name": "Goose",
+            "version": "2026.4-87",
+            "value": 220
+          },
+          {
+            "name": "Java",
+            "version": "OpenJDK 27.0.1.1",
+            "value": 476
+          },
+          {
+            "name": "Scala",
+            "version": "3.10.1",
+            "value": 478
+          },
+          {
+            "name": "Kotlin",
+            "version": "2.4.21",
+            "value": 483
+          },
+          {
+            "name": "Gossamer",
+            "version": "0.85.0",
+            "value": 737
+          },
+          {
+            "name": "C3",
+            "version": "0.8.6",
+            "value": 805
+          },
+          {
+            "name": "V",
+            "version": "0.5.1",
+            "value": 811
+          },
+          {
+            "name": "TypeScript",
+            "version": "Bun 1.4.5",
+            "value": 1019
+          },
+          {
+            "name": "Crystal",
+            "version": "1.22.3",
+            "value": 1175
+          },
+          {
+            "name": "Go",
+            "version": "1.27.4",
+            "value": 1309
+          },
+          {
+            "name": "Zig",
+            "version": "0.17.1",
+            "value": 1415
+          },
+          {
+            "name": "Nim",
+            "version": "2.4.2",
+            "value": 1523
+          },
+          {
+            "name": "Odin",
+            "version": "dev-2026-12",
+            "value": 1748
+          },
+          {
+            "name": "D",
+            "version": "LDC 1.43.0",
+            "value": 1897
+          },
+          {
+            "name": "C++",
+            "version": "GCC 16.0.1",
+            "value": 1950
+          },
+          {
+            "name": "Julia",
+            "version": "1.13.4",
+            "value": 2176
+          },
+          {
+            "name": "C",
+            "version": "GCC 16.0.1",
+            "value": 2356
+          },
+          {
+            "name": "Dart",
+            "version": "3.14.1",
+            "value": 2585
+          }
+        ]
+      },
+      {
+        "slug": "binary-trees-in-an-arena",
+        "name": "Binary trees in an arena",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 301
+        },
+        "results": [
+          {
+            "name": "Goose",
+            "version": "2026.4-87",
+            "value": 239
+          },
+          {
+            "name": "C",
+            "version": "GCC 16.0.1",
+            "value": 292
+          }
+        ]
+      },
+      {
+        "slug": "brainfuck-interpreter-array",
+        "name": "Brainfuck interpreter, array",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 1514
+        },
+        "results": [
+          {
+            "name": "D",
+            "version": "LDC 1.43.0",
+            "value": 1125
+          },
+          {
+            "name": "C",
+            "version": "Clang 23.1.6",
+            "value": 1160
+          },
+          {
+            "name": "C3",
+            "version": "0.8.6",
+            "value": 1352
+          },
+          {
+            "name": "V",
+            "version": "0.5.1",
+            "value": 1359
+          },
+          {
+            "name": "Scala",
+            "version": "3.10.1",
+            "value": 1379
+          },
+          {
+            "name": "Kotlin",
+            "version": "2.4.21",
+            "value": 1430
+          },
+          {
+            "name": "Goose",
+            "version": "2026.4-87",
+            "value": 1434
+          },
+          {
+            "name": "Java",
+            "version": "OpenJDK 27.0.1.1",
+            "value": 1476
+          },
+          {
+            "name": "F#",
+            "version": ".NET 11.0.100",
+            "value": 1483
+          },
+          {
+            "name": "Zig",
+            "version": "0.17.1",
+            "value": 1495
+          },
+          {
+            "name": "Gossamer",
+            "version": "0.85.0",
+            "value": 1503
+          },
+          {
+            "name": "Odin",
+            "version": "dev-2026-12",
+            "value": 1508
+          }
+        ]
+      },
+      {
+        "slug": "brainfuck-interpreter-recursive",
+        "name": "Brainfuck interpreter, recursive",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 1523
+        },
+        "results": [
+          {
+            "name": "Nim",
+            "version": "2.4.2",
+            "value": 1242
+          },
+          {
+            "name": "C",
+            "version": "GCC 16.0.1",
+            "value": 1344
+          },
+          {
+            "name": "Java",
+            "version": "GraalVM 25.0.5.1",
+            "value": 1407
+          },
+          {
+            "name": "Goose",
+            "version": "2026.4-87",
+            "value": 1435
+          },
+          {
+            "name": "C++",
+            "version": "GCC 16.0.1",
+            "value": 1440
+          }
+        ]
+      },
+      {
+        "slug": "matrix-multiply-1-thread",
+        "name": "Matrix multiply, 1 thread",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 5112
+        },
+        "results": [
+          {
+            "name": "Java",
+            "version": "OpenJDK 27.0.1.1",
+            "value": 4895
+          },
+          {
+            "name": "Scala",
+            "version": "3.10.1",
+            "value": 4911
+          },
+          {
+            "name": "Kotlin",
+            "version": "2.4.21",
+            "value": 4931
+          },
+          {
+            "name": "C++",
+            "version": "Clang 23.1.6",
+            "value": 4932
+          },
+          {
+            "name": "D",
+            "version": "LDC 1.43.0",
+            "value": 4938
+          },
+          {
+            "name": "C",
+            "version": "Clang 23.1.6",
+            "value": 4939
+          },
+          {
+            "name": "Ruby",
+            "version": "Spinel 2026.10.25",
+            "value": 4954
+          },
+          {
+            "name": "Goose",
+            "version": "2026.4-87",
+            "value": 4962
+          },
+          {
+            "name": "Swift",
+            "version": "6.4.3",
+            "value": 4986
+          },
+          {
+            "name": "C#",
+            "version": ".NET 11.0.100",
+            "value": 5004
+          },
+          {
+            "name": "Odin",
+            "version": "dev-2026-12",
+            "value": 5017
+          },
+          {
+            "name": "Go",
+            "version": "1.27.4",
+            "value": 5021
+          },
+          {
+            "name": "C3",
+            "version": "0.8.6",
+            "value": 5031
+          },
+          {
+            "name": "Crystal",
+            "version": "1.22.3",
+            "value": 5051
+          },
+          {
+            "name": "F#",
+            "version": ".NET 11.0.100",
+            "value": 5058
+          },
+          {
+            "name": "TypeScript",
+            "version": "Node 26.13.1",
+            "value": 5070
+          },
+          {
+            "name": "V",
+            "version": "0.5.1",
+            "value": 5089
+          }
+        ]
+      },
+      {
+        "slug": "matrix-multiply-4-threads",
+        "name": "Matrix multiply, 4 threads",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 1335
+        },
+        "results": [
+          {
+            "name": "D",
+            "version": "LDC 1.43.0",
+            "value": 1071
+          },
+          {
+            "name": "Java",
+            "version": "OpenJDK 27.0.1.1",
+            "value": 1254
+          },
+          {
+            "name": "Kotlin",
+            "version": "2.4.21",
+            "value": 1267
+          },
+          {
+            "name": "Swift",
+            "version": "6.4.3",
+            "value": 1282
+          },
+          {
+            "name": "Goose",
+            "version": "2026.4-87",
+            "value": 1285
+          },
+          {
+            "name": "C++",
+            "version": "Clang 23.1.6",
+            "value": 1289
+          },
+          {
+            "name": "C",
+            "version": "Clang 23.1.6",
+            "value": 1294
+          },
+          {
+            "name": "Ruby",
+            "version": "Spinel 2026.10.25",
+            "value": 1298
+          },
+          {
+            "name": "Go",
+            "version": "1.27.4",
+            "value": 1302
+          },
+          {
+            "name": "F#",
+            "version": ".NET 11.0.100",
+            "value": 1306
+          },
+          {
+            "name": "Scala",
+            "version": "3.10.1",
+            "value": 1317
+          },
+          {
+            "name": "Odin",
+            "version": "dev-2026-12",
+            "value": 1324
+          },
+          {
+            "name": "C#",
+            "version": ".NET 11.0.100",
+            "value": 1328
+          },
+          {
+            "name": "C3",
+            "version": "0.8.6",
+            "value": 1330
+          }
+        ]
+      },
+      {
+        "slug": "matrix-multiply-8-threads",
+        "name": "Matrix multiply, 8 threads",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 698
+        },
+        "results": [
+          {
+            "name": "Kotlin",
+            "version": "2.4.21",
+            "value": 668
+          },
+          {
+            "name": "Java",
+            "version": "GraalVM 25.0.5.1",
+            "value": 670
+          },
+          {
+            "name": "Swift",
+            "version": "6.4.3",
+            "value": 680
+          },
+          {
+            "name": "C",
+            "version": "Clang 23.1.6",
+            "value": 681
+          },
+          {
+            "name": "C++",
+            "version": "Clang 23.1.6",
+            "value": 681
+          },
+          {
+            "name": "Ruby",
+            "version": "Spinel 2026.10.25",
+            "value": 689
+          },
+          {
+            "name": "Go",
+            "version": "1.27.4",
+            "value": 693
+          }
+        ]
+      },
+      {
+        "slug": "matrix-multiply-16-threads",
+        "name": "Matrix multiply, 16 threads",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 527
+        },
+        "results": [
+          {
+            "name": "C",
+            "version": "Clang 23.1.6",
+            "value": 345
+          },
+          {
+            "name": "Kotlin",
+            "version": "2.4.21",
+            "value": 371
+          },
+          {
+            "name": "Java",
+            "version": "OpenJDK 27.0.1.1",
+            "value": 388
+          },
+          {
+            "name": "C++",
+            "version": "Clang 23.1.6",
+            "value": 395
+          },
+          {
+            "name": "Ruby",
+            "version": "Spinel 2026.10.25",
+            "value": 454
+          },
+          {
+            "name": "Goose",
+            "version": "2026.4-87",
+            "value": 474
+          },
+          {
+            "name": "Swift",
+            "version": "6.4.3",
+            "value": 484
+          },
+          {
+            "name": "Scala",
+            "version": "3.10.1",
+            "value": 484
+          },
+          {
+            "name": "Go",
+            "version": "1.27.4",
+            "value": 488
+          },
+          {
+            "name": "Odin",
+            "version": "dev-2026-12",
+            "value": 516
+          },
+          {
+            "name": "V",
+            "version": "0.5.1",
+            "value": 518
+          },
+          {
+            "name": "C3",
+            "version": "0.8.6",
+            "value": 526
+          }
+        ]
+      },
+      {
+        "slug": "base64-encode",
+        "name": "Base64 encode",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 298
+        },
+        "results": [
+          {
+            "name": "C",
+            "version": "Clang 23.1.6",
+            "value": 102
+          },
+          {
+            "name": "C++",
+            "version": "Clang 23.1.6",
+            "value": 138
+          },
+          {
+            "name": "Mojo",
+            "version": "1.2.0",
+            "value": 208
+          },
+          {
+            "name": "Goose",
+            "version": "2026.4-87",
+            "value": 242
+          },
+          {
+            "name": "TypeScript",
+            "version": "Bun 1.4.5",
+            "value": 255
+          }
+        ]
+      },
+      {
+        "slug": "base64-decode",
+        "name": "Base64 decode",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 324
+        },
+        "results": [
+          {
+            "name": "C",
+            "version": "GCC 16.0.1",
+            "value": 117
+          },
+          {
+            "name": "C++",
+            "version": "GCC 16.0.1",
+            "value": 141
+          },
+          {
+            "name": "TypeScript",
+            "version": "Bun 1.4.5",
+            "value": 219
+          },
+          {
+            "name": "Gossamer",
+            "version": "0.85.0",
+            "value": 323
+          }
+        ]
+      },
+      {
+        "slug": "json-write",
+        "name": "JSON write",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 265
+        },
+        "results": [
+          {
+            "name": "C++",
+            "version": "GCC 16.0.1",
+            "value": 253
+          }
+        ]
+      },
+      {
+        "slug": "json-parse-to-a-tree",
+        "name": "JSON parse to a tree",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 1643
+        },
+        "results": [
+          {
+            "name": "C",
+            "version": "GCC 16.0.1",
+            "value": 77
+          },
+          {
+            "name": "C++",
+            "version": "Clang 23.1.6",
+            "value": 98
+          },
+          {
+            "name": "Goose",
+            "version": "2026.4-87",
+            "value": 138
+          },
+          {
+            "name": "D",
+            "version": "LDC 1.43.0",
+            "value": 324
+          },
+          {
+            "name": "TypeScript",
+            "version": "Bun 1.4.5",
+            "value": 369
+          },
+          {
+            "name": "Kotlin",
+            "version": "2.4.21",
+            "value": 417
+          },
+          {
+            "name": "Java",
+            "version": "OpenJDK 27.0.1.1",
+            "value": 421
+          },
+          {
+            "name": "Scala",
+            "version": "3.10.1",
+            "value": 446
+          },
+          {
+            "name": "Crystal",
+            "version": "1.22.3",
+            "value": 501
+          },
+          {
+            "name": "Gossamer",
+            "version": "0.85.0",
+            "value": 521
+          },
+          {
+            "name": "Mojo",
+            "version": "1.2.0",
+            "value": 701
+          },
+          {
+            "name": "Python",
+            "version": "PyPy 7.3.20",
+            "value": 768
+          },
+          {
+            "name": "Julia",
+            "version": "1.13.4",
+            "value": 910
+          },
+          {
+            "name": "Dart",
+            "version": "3.14.1",
+            "value": 927
+          },
+          {
+            "name": "C#",
+            "version": ".NET 11.0.100",
+            "value": 1127
+          },
+          {
+            "name": "Ruby",
+            "version": "Spinel 2026.10.25",
+            "value": 1258
+          },
+          {
+            "name": "F#",
+            "version": ".NET 11.0.100",
+            "value": 1419
+          },
+          {
+            "name": "Nim",
+            "version": "2.4.2",
+            "value": 1549
+          },
+          {
+            "name": "Go",
+            "version": "1.27.4",
+            "value": 1576
+          }
+        ],
+        "note": "C uses the yyjson library here and Rust uses serde_json, so the row compares two libraries, not only two languages."
+      },
+      {
+        "slug": "json-parse-to-types",
+        "name": "JSON parse to types",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 440
+        },
+        "results": [
+          {
+            "name": "C++",
+            "version": "GCC 16.0.1",
+            "value": 171
+          },
+          {
+            "name": "C",
+            "version": "GCC 16.0.1",
+            "value": 195
+          },
+          {
+            "name": "Goose",
+            "version": "2026.4-87",
+            "value": 265
+          }
+        ]
+      },
+      {
+        "slug": "csv-parse",
+        "name": "CSV parse",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 881
+        },
+        "results": [
+          {
+            "name": "Goose",
+            "version": "2026.4-87",
+            "value": 473
+          }
+        ]
+      },
+      {
+        "slug": "prime-sieve",
+        "name": "Prime sieve",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 1120
+        },
+        "results": [
+          {
+            "name": "C++",
+            "version": "Clang 23.1.6",
+            "value": 820
+          },
+          {
+            "name": "C3",
+            "version": "0.8.6",
+            "value": 820
+          },
+          {
+            "name": "C",
+            "version": "mycc 0.13.0",
+            "value": 838
+          },
+          {
+            "name": "D",
+            "version": "LDC 1.43.0",
+            "value": 855
+          },
+          {
+            "name": "Goose",
+            "version": "2026.4-87",
+            "value": 913
+          },
+          {
+            "name": "Gossamer",
+            "version": "0.85.0",
+            "value": 939
+          },
+          {
+            "name": "Odin",
+            "version": "dev-2026-12",
+            "value": 941
+          },
+          {
+            "name": "Go",
+            "version": "1.27.4",
+            "value": 1052
+          },
+          {
+            "name": "V",
+            "version": "0.5.1",
+            "value": 1065
+          }
+        ]
+      },
+      {
+        "slug": "text-ray-tracer",
+        "name": "Text ray tracer",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 1062
+        },
+        "results": [
+          {
+            "name": "Goose",
+            "version": "2026.4-87",
+            "value": 1022
+          },
+          {
+            "name": "Mojo",
+            "version": "1.2.0",
+            "value": 1048
+          }
+        ]
+      },
+      {
+        "slug": "small-neural-net",
+        "name": "Small neural net",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 1180
+        },
+        "results": [
+          {
+            "name": "C++",
+            "version": "Clang 23.1.6",
+            "value": 937
+          },
+          {
+            "name": "C",
+            "version": "Clang 23.1.6",
+            "value": 1053
+          },
+          {
+            "name": "Goose",
+            "version": "2026.4-87",
+            "value": 1114
+          }
+        ]
+      },
+      {
+        "slug": "cache-simulation",
+        "name": "Cache simulation",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 845
+        },
+        "results": [
+          {
+            "name": "Java",
+            "version": "OpenJDK 27.0.1.1",
+            "value": 608
+          },
+          {
+            "name": "Kotlin",
+            "version": "2.4.21",
+            "value": 621
+          },
+          {
+            "name": "Mojo",
+            "version": "1.2.0",
+            "value": 765
+          },
+          {
+            "name": "C",
+            "version": "GCC 16.0.1",
+            "value": 797
+          }
+        ]
+      },
+      {
+        "slug": "game-of-life",
+        "name": "Game of life",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 1658
+        },
+        "results": [
+          {
+            "name": "Goose",
+            "version": "2026.4-87",
+            "value": 513
+          },
+          {
+            "name": "C++",
+            "version": "GCC 16.0.1",
+            "value": 823
+          },
+          {
+            "name": "Go",
+            "version": "1.27.4",
+            "value": 864
+          },
+          {
+            "name": "Mojo",
+            "version": "1.2.0",
+            "value": 876
+          },
+          {
+            "name": "Kotlin",
+            "version": "2.4.21",
+            "value": 1011
+          },
+          {
+            "name": "Zig",
+            "version": "0.17.1",
+            "value": 1060
+          },
+          {
+            "name": "Java",
+            "version": "GraalVM 25.0.5.1",
+            "value": 1270
+          },
+          {
+            "name": "D",
+            "version": "LDC 1.43.0",
+            "value": 1407
+          },
+          {
+            "name": "Odin",
+            "version": "dev-2026-12",
+            "value": 1410
+          },
+          {
+            "name": "Scala",
+            "version": "3.10.1",
+            "value": 1551
+          },
+          {
+            "name": "V",
+            "version": "0.5.1",
+            "value": 1609
+          }
+        ]
+      },
+      {
+        "slug": "word-counting",
+        "name": "Word counting",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 1022
+        },
+        "results": [
+          {
+            "name": "Goose",
+            "version": "2026.4-87",
+            "value": 516
+          },
+          {
+            "name": "Gossamer",
+            "version": "0.85.0",
+            "value": 607
+          },
+          {
+            "name": "Zig",
+            "version": "0.17.1",
+            "value": 906
+          },
+          {
+            "name": "Crystal",
+            "version": "1.22.3",
+            "value": 948
+          }
+        ]
+      },
+      {
+        "slug": "log-parsing",
+        "name": "Log parsing",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 305
+        },
+        "results": [
+          {
+            "name": "Goose",
+            "version": "2026.4-87",
+            "value": 205
+          },
+          {
+            "name": "Gossamer",
+            "version": "0.85.0",
+            "value": 216
+          },
+          {
+            "name": "Mojo",
+            "version": "1.2.0",
+            "value": 262
+          }
+        ]
+      },
+      {
+        "slug": "template-filling-with-regex",
+        "name": "Template filling with regex",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 3715
+        },
+        "results": [
+          {
+            "name": "Odin",
+            "version": "dev-2026-12",
+            "value": 970
+          },
+          {
+            "name": "Zig",
+            "version": "0.17.1",
+            "value": 1005
+          },
+          {
+            "name": "Goose",
+            "version": "2026.4-87",
+            "value": 1063
+          },
+          {
+            "name": "C3",
+            "version": "0.8.6",
+            "value": 1094
+          },
+          {
+            "name": "C",
+            "version": "Clang 23.1.6",
+            "value": 1142
+          },
+          {
+            "name": "Mojo",
+            "version": "1.2.0",
+            "value": 1223
+          },
+          {
+            "name": "Java",
+            "version": "GraalVM 25.0.5.1",
+            "value": 1662
+          },
+          {
+            "name": "Crystal",
+            "version": "1.22.3",
+            "value": 1664
+          },
+          {
+            "name": "Gossamer",
+            "version": "0.85.0",
+            "value": 2175
+          },
+          {
+            "name": "Python",
+            "version": "PyPy 7.3.20",
+            "value": 2382
+          },
+          {
+            "name": "Scala",
+            "version": "3.10.1",
+            "value": 2479
+          },
+          {
+            "name": "Kotlin",
+            "version": "2.4.21",
+            "value": 2585
+          },
+          {
+            "name": "TypeScript",
+            "version": "Node 26.13.1",
+            "value": 2646
+          },
+          {
+            "name": "Julia",
+            "version": "1.13.4",
+            "value": 3069
+          }
+        ]
+      },
+      {
+        "slug": "template-filling-with-a-parser",
+        "name": "Template filling with a parser",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 923
+        },
+        "results": [
+          {
+            "name": "Goose",
+            "version": "2026.4-87",
+            "value": 635
+          },
+          {
+            "name": "Go",
+            "version": "1.27.4",
+            "value": 748
+          },
+          {
+            "name": "Odin",
+            "version": "dev-2026-12",
+            "value": 814
+          },
+          {
+            "name": "Zig",
+            "version": "0.17.1",
+            "value": 837
+          },
+          {
+            "name": "C",
+            "version": "GCC 16.0.1",
+            "value": 900
+          }
+        ]
+      },
+      {
+        "slug": "quicksort",
+        "name": "Quicksort",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 1176
+        },
+        "results": [
+          {
+            "name": "C",
+            "version": "mycc 0.13.0",
+            "value": 1134
+          },
+          {
+            "name": "C++",
+            "version": "GCC 16.0.1",
+            "value": 1174
+          }
+        ]
+      },
+      {
+        "slug": "merge-sort",
+        "name": "Merge sort",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 1453
+        },
+        "results": [
+          {
+            "name": "Goose",
+            "version": "2026.4-87",
+            "value": 1026
+          },
+          {
+            "name": "C",
+            "version": "mycc 0.13.0",
+            "value": 1077
+          },
+          {
+            "name": "D",
+            "version": "LDC 1.43.0",
+            "value": 1136
+          },
+          {
+            "name": "C++",
+            "version": "Clang 23.1.6",
+            "value": 1196
+          }
+        ]
+      },
+      {
+        "slug": "library-sort",
+        "name": "Library sort",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 407
+        },
+        "results": [
+          {
+            "name": "Julia",
+            "version": "1.13.4",
+            "value": 122
+          },
+          {
+            "name": "Scala",
+            "version": "3.10.1",
+            "value": 185
+          },
+          {
+            "name": "Java",
+            "version": "OpenJDK 27.0.1.1",
+            "value": 186
+          },
+          {
+            "name": "Kotlin",
+            "version": "2.4.21",
+            "value": 188
+          },
+          {
+            "name": "Odin",
+            "version": "dev-2026-12",
+            "value": 238
+          },
+          {
+            "name": "Gossamer",
+            "version": "0.85.0",
+            "value": 313
+          },
+          {
+            "name": "Goose",
+            "version": "2026.4-87",
+            "value": 342
+          }
+        ]
+      },
+      {
+        "slug": "graph-breadth-first-search",
+        "name": "Graph breadth-first search",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 1384
+        },
+        "results": [
+          {
+            "name": "Goose",
+            "version": "2026.4-87",
+            "value": 937
+          },
+          {
+            "name": "C",
+            "version": "GCC 16.0.1",
+            "value": 1230
+          },
+          {
+            "name": "C++",
+            "version": "Clang 23.1.6",
+            "value": 1349
+          }
+        ]
+      },
+      {
+        "slug": "graph-depth-first-search",
+        "name": "Graph depth-first search",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 1105
+        },
+        "results": [
+          {
+            "name": "C",
+            "version": "GCC 16.0.1",
+            "value": 909
+          },
+          {
+            "name": "Goose",
+            "version": "2026.4-87",
+            "value": 936
+          },
+          {
+            "name": "D",
+            "version": "LDC 1.43.0",
+            "value": 1066
+          }
+        ]
+      },
+      {
+        "slug": "a-star-path-search",
+        "name": "A* path search",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 1983
+        },
+        "results": [
+          {
+            "name": "Goose",
+            "version": "2026.4-87",
+            "value": 408
+          },
+          {
+            "name": "Gossamer",
+            "version": "0.85.0",
+            "value": 711
+          },
+          {
+            "name": "Mojo",
+            "version": "1.2.0",
+            "value": 884
+          },
+          {
+            "name": "Julia",
+            "version": "1.13.4",
+            "value": 1062
+          },
+          {
+            "name": "Java",
+            "version": "GraalVM 25.0.5.1",
+            "value": 1123
+          },
+          {
+            "name": "Nim",
+            "version": "2.4.2",
+            "value": 1191
+          },
+          {
+            "name": "C#",
+            "version": ".NET 11.0.100",
+            "value": 1360
+          },
+          {
+            "name": "F#",
+            "version": ".NET 11.0.100",
+            "value": 1371
+          },
+          {
+            "name": "Kotlin",
+            "version": "2.4.21",
+            "value": 1443
+          },
+          {
+            "name": "D",
+            "version": "LDC 1.43.0",
+            "value": 1459
+          },
+          {
+            "name": "Crystal",
+            "version": "1.22.3",
+            "value": 1480
+          },
+          {
+            "name": "Zig",
+            "version": "0.17.1",
+            "value": 1688
+          },
+          {
+            "name": "C",
+            "version": "Clang 23.1.6",
+            "value": 1773
+          },
+          {
+            "name": "Scala",
+            "version": "3.10.1",
+            "value": 1882
+          }
+        ]
+      },
+      {
+        "slug": "sha-256-hash",
+        "name": "SHA-256 hash",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 999
+        },
+        "results": [
+          {
+            "name": "Goose",
+            "version": "2026.4-87",
+            "value": 268
+          },
+          {
+            "name": "Swift",
+            "version": "6.4.3",
+            "value": 961
+          },
+          {
+            "name": "Mojo",
+            "version": "1.2.0",
+            "value": 986
+          }
+        ]
+      },
+      {
+        "slug": "crc-32-checksum",
+        "name": "CRC-32 checksum",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 223
+        },
+        "results": [
+          {
+            "name": "C",
+            "version": "mycc 0.13.0",
+            "value": 217
+          },
+          {
+            "name": "Mojo",
+            "version": "1.2.0",
+            "value": 218
+          },
+          {
+            "name": "Zig",
+            "version": "0.17.1",
+            "value": 218
+          },
+          {
+            "name": "C3",
+            "version": "0.8.6",
+            "value": 221
+          }
+        ]
+      },
+      {
+        "slug": "calculator-parse-to-a-tree",
+        "name": "Calculator, parse to a tree",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 607
+        },
+        "results": [
+          {
+            "name": "Goose",
+            "version": "2026.4-87",
+            "value": 134
+          },
+          {
+            "name": "Java",
+            "version": "GraalVM 25.0.5.1",
+            "value": 294
+          },
+          {
+            "name": "C3",
+            "version": "0.8.6",
+            "value": 301
+          },
+          {
+            "name": "TypeScript",
+            "version": "Bun 1.4.5",
+            "value": 333
+          },
+          {
+            "name": "Kotlin",
+            "version": "2.4.21",
+            "value": 404
+          },
+          {
+            "name": "Julia",
+            "version": "1.13.4",
+            "value": 433
+          },
+          {
+            "name": "Dart",
+            "version": "3.14.1",
+            "value": 503
+          },
+          {
+            "name": "Crystal",
+            "version": "1.22.3",
+            "value": 557
+          },
+          {
+            "name": "C++",
+            "version": "GCC 16.0.1",
+            "value": 572
+          },
+          {
+            "name": "Go",
+            "version": "1.27.4",
+            "value": 593
+          },
+          {
+            "name": "V",
+            "version": "0.5.1",
+            "value": 595
+          },
+          {
+            "name": "Zig",
+            "version": "0.17.1",
+            "value": 602
+          }
+        ]
+      },
+      {
+        "slug": "calculator-run-the-tree",
+        "name": "Calculator, run the tree",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 778
+        },
+        "results": [
+          {
+            "name": "Goose",
+            "version": "2026.4-87",
+            "value": 477
+          },
+          {
+            "name": "Java",
+            "version": "OpenJDK 27.0.1.1",
+            "value": 532
+          },
+          {
+            "name": "Kotlin",
+            "version": "2.4.21",
+            "value": 541
+          },
+          {
+            "name": "Gossamer",
+            "version": "0.85.0",
+            "value": 545
+          },
+          {
+            "name": "Scala",
+            "version": "3.10.1",
+            "value": 559
+          },
+          {
+            "name": "F#",
+            "version": ".NET 11.0.100",
+            "value": 566
+          },
+          {
+            "name": "Go",
+            "version": "1.27.4",
+            "value": 643
+          },
+          {
+            "name": "C#",
+            "version": ".NET 11.0.100",
+            "value": 646
+          },
+          {
+            "name": "Odin",
+            "version": "dev-2026-12",
+            "value": 664
+          },
+          {
+            "name": "C++",
+            "version": "GCC 16.0.1",
+            "value": 708
+          },
+          {
+            "name": "Mojo",
+            "version": "1.2.0",
+            "value": 766
+          }
+        ]
+      },
+      {
+        "slug": "maze-generator",
+        "name": "Maze generator",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 866
+        },
+        "results": [
+          {
+            "name": "Goose",
+            "version": "2026.4-87",
+            "value": 305
+          },
+          {
+            "name": "C",
+            "version": "Clang 23.1.6",
+            "value": 442
+          },
+          {
+            "name": "Zig",
+            "version": "0.17.1",
+            "value": 464
+          },
+          {
+            "name": "C3",
+            "version": "0.8.6",
+            "value": 588
+          },
+          {
+            "name": "C++",
+            "version": "GCC 16.0.1",
+            "value": 693
+          },
+          {
+            "name": "Java",
+            "version": "OpenJDK 27.0.1.1",
+            "value": 797
+          },
+          {
+            "name": "Kotlin",
+            "version": "2.4.21",
+            "value": 858
+          }
+        ]
+      },
+      {
+        "slug": "maze-breadth-first-search",
+        "name": "Maze breadth-first search",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 855
+        },
+        "results": [
+          {
+            "name": "Goose",
+            "version": "2026.4-87",
+            "value": 320
+          },
+          {
+            "name": "C3",
+            "version": "0.8.6",
+            "value": 440
+          },
+          {
+            "name": "C",
+            "version": "GCC 16.0.1",
+            "value": 441
+          },
+          {
+            "name": "Zig",
+            "version": "0.17.1",
+            "value": 822
+          },
+          {
+            "name": "C++",
+            "version": "Clang 23.1.6",
+            "value": 834
+          }
+        ]
+      },
+      {
+        "slug": "maze-a-star-search",
+        "name": "Maze A* search",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 1077
+        },
+        "results": [
+          {
+            "name": "Goose",
+            "version": "2026.4-87",
+            "value": 754
+          },
+          {
+            "name": "C",
+            "version": "mycc 0.13.0",
+            "value": 918
+          }
+        ]
+      },
+      {
+        "slug": "fannkuch-permutations",
+        "name": "Fannkuch permutations",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 1009
+        },
+        "results": [
+          {
+            "name": "V",
+            "version": "0.5.1",
+            "value": 888
+          },
+          {
+            "name": "Java",
+            "version": "GraalVM 25.0.5.1",
+            "value": 944
+          },
+          {
+            "name": "Gossamer",
+            "version": "0.85.0",
+            "value": 945
+          },
+          {
+            "name": "Nim",
+            "version": "2.4.2",
+            "value": 958
+          },
+          {
+            "name": "Zig",
+            "version": "0.17.1",
+            "value": 990
+          }
+        ]
+      },
+      {
+        "slug": "mandelbrot",
+        "name": "Mandelbrot",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 951
+        },
+        "results": [
+          {
+            "name": "C",
+            "version": "GCC 16.0.1",
+            "value": 887
+          },
+          {
+            "name": "Julia",
+            "version": "1.13.4",
+            "value": 888
+          },
+          {
+            "name": "Mojo",
+            "version": "1.2.0",
+            "value": 890
+          },
+          {
+            "name": "C++",
+            "version": "GCC 16.0.1",
+            "value": 896
+          },
+          {
+            "name": "Zig",
+            "version": "0.17.1",
+            "value": 904
+          },
+          {
+            "name": "V",
+            "version": "0.5.1",
+            "value": 906
+          },
+          {
+            "name": "Java",
+            "version": "OpenJDK 27.0.1.1",
+            "value": 912
+          },
+          {
+            "name": "D",
+            "version": "LDC 1.43.0",
+            "value": 914
+          },
+          {
+            "name": "Odin",
+            "version": "dev-2026-12",
+            "value": 914
+          },
+          {
+            "name": "C3",
+            "version": "0.8.6",
+            "value": 914
+          },
+          {
+            "name": "Kotlin",
+            "version": "2.4.21",
+            "value": 914
+          },
+          {
+            "name": "Ruby",
+            "version": "Spinel 2026.10.25",
+            "value": 914
+          },
+          {
+            "name": "Goose",
+            "version": "2026.4-87",
+            "value": 916
+          },
+          {
+            "name": "Gossamer",
+            "version": "0.85.0",
+            "value": 916
+          },
+          {
+            "name": "TypeScript",
+            "version": "Node 26.13.1",
+            "value": 917
+          },
+          {
+            "name": "Go",
+            "version": "1.27.4",
+            "value": 918
+          },
+          {
+            "name": "Nim",
+            "version": "2.4.2",
+            "value": 920
+          },
+          {
+            "name": "Crystal",
+            "version": "1.22.3",
+            "value": 921
+          },
+          {
+            "name": "Scala",
+            "version": "3.10.1",
+            "value": 921
+          },
+          {
+            "name": "Dart",
+            "version": "3.14.1",
+            "value": 941
+          },
+          {
+            "name": "Swift",
+            "version": "6.4.3",
+            "value": 944
+          },
+          {
+            "name": "C#",
+            "version": ".NET 11.0.100",
+            "value": 947
+          }
+        ]
+      },
+      {
+        "slug": "n-body-orbits",
+        "name": "N-body orbits",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 1384
+        },
+        "results": [
+          {
+            "name": "Mojo",
+            "version": "1.2.0",
+            "value": 1148
+          },
+          {
+            "name": "Julia",
+            "version": "1.13.4",
+            "value": 1369
+          }
+        ]
+      },
+      {
+        "slug": "spectral-norm",
+        "name": "Spectral norm",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 923
+        },
+        "results": [
+          {
+            "name": "C++",
+            "version": "GCC 16.0.1",
+            "value": 703
+          },
+          {
+            "name": "V",
+            "version": "0.5.1",
+            "value": 852
+          },
+          {
+            "name": "Go",
+            "version": "1.27.4",
+            "value": 876
+          },
+          {
+            "name": "TypeScript",
+            "version": "Node 26.13.1",
+            "value": 883
+          },
+          {
+            "name": "Kotlin",
+            "version": "2.4.21",
+            "value": 905
+          },
+          {
+            "name": "Java",
+            "version": "OpenJDK 27.0.1.1",
+            "value": 913
+          },
+          {
+            "name": "Scala",
+            "version": "3.10.1",
+            "value": 913
+          },
+          {
+            "name": "Goose",
+            "version": "2026.4-87",
+            "value": 917
+          }
+        ]
+      },
+      {
+        "slug": "bwt-encode",
+        "name": "BWT encode",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 418
+        },
+        "results": [
+          {
+            "name": "Goose",
+            "version": "2026.4-87",
+            "value": 446
+          }
+        ]
+      },
+      {
+        "slug": "bwt-decode",
+        "name": "BWT decode",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 884
+        },
+        "results": [
+          {
+            "name": "C",
+            "version": "GCC 16.0.1",
+            "value": 868
+          },
+          {
+            "name": "D",
+            "version": "LDC 1.43.0",
+            "value": 879
+          }
+        ]
+      },
+      {
+        "slug": "huffman-encode",
+        "name": "Huffman encode",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 620
+        },
+        "results": [
+          {
+            "name": "Goose",
+            "version": "2026.4-87",
+            "value": 621
+          }
+        ]
+      },
+      {
+        "slug": "huffman-decode",
+        "name": "Huffman decode",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 750
+        },
+        "results": [
+          {
+            "name": "C++",
+            "version": "Clang 23.1.6",
+            "value": 400
+          },
+          {
+            "name": "D",
+            "version": "LDC 1.43.0",
+            "value": 422
+          },
+          {
+            "name": "Odin",
+            "version": "dev-2026-12",
+            "value": 463
+          },
+          {
+            "name": "C",
+            "version": "Clang 23.1.6",
+            "value": 464
+          },
+          {
+            "name": "C3",
+            "version": "0.8.6",
+            "value": 480
+          },
+          {
+            "name": "V",
+            "version": "0.5.1",
+            "value": 506
+          }
+        ]
+      },
+      {
+        "slug": "arithmetic-encode",
+        "name": "Arithmetic encode",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 1152
+        },
+        "results": [
+          {
+            "name": "Goose",
+            "version": "2026.4-87",
+            "value": 923
+          }
+        ]
+      },
+      {
+        "slug": "arithmetic-decode",
+        "name": "Arithmetic decode",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 1476
+        },
+        "results": [
+          {
+            "name": "Goose",
+            "version": "2026.4-87",
+            "value": 814
+          },
+          {
+            "name": "Odin",
+            "version": "dev-2026-12",
+            "value": 963
+          },
+          {
+            "name": "C",
+            "version": "Clang 23.1.6",
+            "value": 984
+          },
+          {
+            "name": "V",
+            "version": "0.5.1",
+            "value": 984
+          },
+          {
+            "name": "Java",
+            "version": "GraalVM 25.0.5.1",
+            "value": 989
+          },
+          {
+            "name": "C++",
+            "version": "GCC 16.0.1",
+            "value": 993
+          },
+          {
+            "name": "Swift",
+            "version": "6.4.3",
+            "value": 1055
+          },
+          {
+            "name": "Kotlin",
+            "version": "2.4.21",
+            "value": 1077
+          },
+          {
+            "name": "TypeScript",
+            "version": "Node 26.13.1",
+            "value": 1081
+          },
+          {
+            "name": "Gossamer",
+            "version": "0.85.0",
+            "value": 1084
+          },
+          {
+            "name": "D",
+            "version": "LDC 1.43.0",
+            "value": 1087
+          },
+          {
+            "name": "Go",
+            "version": "1.27.4",
+            "value": 1106
+          },
+          {
+            "name": "Julia",
+            "version": "1.13.4",
+            "value": 1109
+          },
+          {
+            "name": "Dart",
+            "version": "3.14.1",
+            "value": 1157
+          },
+          {
+            "name": "Crystal",
+            "version": "1.22.3",
+            "value": 1164
+          },
+          {
+            "name": "Mojo",
+            "version": "1.2.0",
+            "value": 1196
+          },
+          {
+            "name": "C#",
+            "version": ".NET 11.0.100",
+            "value": 1223
+          },
+          {
+            "name": "F#",
+            "version": ".NET 11.0.100",
+            "value": 1226
+          },
+          {
+            "name": "Scala",
+            "version": "3.10.1",
+            "value": 1270
+          },
+          {
+            "name": "Nim",
+            "version": "2.4.2",
+            "value": 1326
+          },
+          {
+            "name": "Ruby",
+            "version": "Spinel 2026.10.25",
+            "value": 1349
+          }
+        ]
+      },
+      {
+        "slug": "lzw-encode",
+        "name": "LZW encode",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 673
+        },
+        "results": [
+          {
+            "name": "Goose",
+            "version": "2026.4-87",
+            "value": 507
+          },
+          {
+            "name": "Odin",
+            "version": "dev-2026-12",
+            "value": 527
+          }
+        ]
+      },
+      {
+        "slug": "lzw-decode",
+        "name": "LZW decode",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 586
+        },
+        "results": [
+          {
+            "name": "Goose",
+            "version": "2026.4-87",
+            "value": 115
+          },
+          {
+            "name": "C",
+            "version": "GCC 16.0.1",
+            "value": 505
+          },
+          {
+            "name": "D",
+            "version": "LDC 1.43.0",
+            "value": 582
+          }
+        ]
+      },
+      {
+        "slug": "jaro-text-distance",
+        "name": "Jaro text distance",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 965
+        },
+        "results": [
+          {
+            "name": "C",
+            "version": "Clang 23.1.6",
+            "value": 879
+          },
+          {
+            "name": "Go",
+            "version": "1.27.4",
+            "value": 931
+          },
+          {
+            "name": "V",
+            "version": "0.5.1",
+            "value": 935
+          },
+          {
+            "name": "D",
+            "version": "LDC 1.43.0",
+            "value": 937
+          },
+          {
+            "name": "Goose",
+            "version": "2026.4-87",
+            "value": 952
+          }
+        ]
+      },
+      {
+        "slug": "n-gram-text-distance",
+        "name": "N-gram text distance",
+        "source": "langarena",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 533
+        },
+        "results": [
+          {
+            "name": "Goose",
+            "version": "2026.4-87",
+            "value": 265
+          },
+          {
+            "name": "Gossamer",
+            "version": "0.85.0",
+            "value": 448
+          },
+          {
+            "name": "C#",
+            "version": ".NET 11.0.100",
+            "value": 514
+          },
+          {
+            "name": "Zig",
+            "version": "0.17.1",
+            "value": 516
+          }
+        ]
+      },
+      {
+        "slug": "html-page-from-a-database",
+        "name": "HTML page from a database",
+        "source": "httparena",
+        "unit": "requests/s",
+        "rust": {
+          "version": "ntex 4.13",
+          "value": 206555,
+          "entries": 4
+        },
+        "results": [
+          {
+            "name": "dusty",
+            "version": "Zig 0.17.0",
+            "value": 210860
+          }
+        ]
+      },
+      {
+        "slug": "static-files-over-tls",
+        "name": "Static files over TLS",
+        "source": "httparena",
+        "unit": "requests/s",
+        "rust": {
+          "version": "ntex 4.13",
+          "value": 853375,
+          "entries": 6
+        },
+        "results": [
+          {
+            "name": "GenHTTP on ioxide",
+            "version": ".NET 11, ioxide 0.37.764",
+            "value": 972529
+          },
+          {
+            "name": "MoroJS",
+            "version": "1.9, Node 26.13",
+            "value": 900184
+          }
+        ]
+      },
+      {
+        "slug": "uneven-load-64-000-connections",
+        "name": "Uneven load, 64,000 connections",
+        "source": "httparena",
+        "unit": "requests/s",
+        "rust": {
+          "version": "mq-bridge 2.1.0",
+          "value": 1229451,
+          "entries": 5
+        },
+        "results": [
+          {
+            "name": "GenHTTP on ioxide",
+            "version": ".NET 11, ioxide 0.37.764",
+            "value": 3578682
+          },
+          {
+            "name": "MoroJS",
+            "version": "1.9, Node 26.13",
+            "value": 3132457
+          },
+          {
+            "name": "GenHTTP on boring",
+            "version": ".NET 11",
+            "value": 2881647
+          },
+          {
+            "name": "GenHTTP",
+            "version": "11.3.0, .NET 11",
+            "value": 2356981
+          },
+          {
+            "name": "ASP.NET Core",
+            "version": ".NET 11",
+            "value": 1588546
+          },
+          {
+            "name": "GenHTTP on Kestrel",
+            "version": ".NET 11",
+            "value": 1433422
+          }
+        ]
+      },
+      {
+        "slug": "http-3-requests",
+        "name": "HTTP/3 requests",
+        "source": "httparena",
+        "unit": "requests/s",
+        "rust": {
+          "version": "rama 0.5",
+          "value": 2012749,
+          "entries": 3
+        },
+        "results": [
+          {
+            "name": "Flare",
+            "version": "0.13.0",
+            "value": 5040889
+          },
+          {
+            "name": "Bun server",
+            "version": "Bun 1.5.0",
+            "value": 3846083
+          },
+          {
+            "name": "GenHTTP on ioxide",
+            "version": ".NET 11, ioxide 0.37.764",
+            "value": 3292306
+          },
+          {
+            "name": "libuvcpp",
+            "version": "1.15.0",
+            "value": 3208910
+          }
+        ]
+      },
+      {
+        "slug": "gateway-over-http-2",
+        "name": "Gateway over HTTP/2",
+        "source": "httparena",
+        "unit": "requests/s",
+        "rust": {
+          "version": "tako 2.7.1",
+          "value": 70030,
+          "entries": 3
+        },
+        "results": [
+          {
+            "name": "ASP.NET Core",
+            "version": ".NET 11, behind nginx",
+            "value": 298657
+          },
+          {
+            "name": "MoroJS",
+            "version": "1.9, Node 26.13",
+            "value": 292509
+          },
+          {
+            "name": "libuvcpp",
+            "version": "1.15.0",
+            "value": 265313
+          },
+          {
+            "name": "fulmine.js",
+            "version": "5.34, Node 26",
+            "value": 248402
+          },
+          {
+            "name": "Roadrunner",
+            "version": "0.16.2, Erlang 29",
+            "value": 151935
+          }
+        ]
+      },
+      {
+        "slug": "gateway-over-http-3",
+        "name": "Gateway over HTTP/3",
+        "source": "httparena",
+        "unit": "requests/s",
+        "rust": {
+          "version": "trillium 1",
+          "value": 58576,
+          "entries": 3
+        },
+        "results": [
+          {
+            "name": "MoroJS",
+            "version": "1.9, Node 26.13",
+            "value": 195081
+          },
+          {
+            "name": "fulmine.js",
+            "version": "5.34, Node 26",
+            "value": 192519
+          },
+          {
+            "name": "libuvcpp",
+            "version": "1.15.0",
+            "value": 61193
+          }
+        ]
+      },
+      {
+        "slug": "production-stack",
+        "name": "Production stack",
+        "source": "httparena",
+        "unit": "requests/s",
+        "rust": {
+          "version": "tako 2.7.1",
+          "value": 47003,
+          "entries": 3
+        },
+        "results": [
+          {
+            "name": "libuvcpp",
+            "version": "1.15.0",
+            "value": 215900
+          },
+          {
+            "name": "ASP.NET Core",
+            "version": ".NET 11, behind nginx",
+            "value": 195233
+          },
+          {
+            "name": "Roadrunner",
+            "version": "0.16.2, Erlang 29",
+            "value": 191735
+          },
+          {
+            "name": "MoroJS",
+            "version": "1.9, Node 26.13",
+            "value": 109045
+          },
+          {
+            "name": "fulmine.js",
+            "version": "5.34, Node 26",
+            "value": 104821
+          }
+        ]
+      },
+      {
+        "slug": "static-files-over-http-3",
+        "name": "Static files over HTTP/3",
+        "source": "httparena",
+        "unit": "requests/s",
+        "rust": {
+          "version": "trillium 1",
+          "value": 220372,
+          "entries": 3
+        },
+        "results": [
+          {
+            "name": "GenHTTP on ioxide",
+            "version": ".NET 11, ioxide 0.37.764",
+            "value": 457073
+          },
+          {
+            "name": "Bun server",
+            "version": "Bun 1.5.0",
+            "value": 286253
+          },
+          {
+            "name": "PHP-FPM",
+            "version": "PHP 8.5, behind nginx 1.31.4",
+            "value": 252236
+          },
+          {
+            "name": "libuvcpp",
+            "version": "1.15.0",
+            "value": 227242
+          }
+        ]
+      },
+      {
+        "slug": "slow-replies-32-000-connections",
+        "name": "Slow replies, 32,000 connections",
+        "source": "httparena",
+        "unit": "requests/s",
+        "rust": {
+          "version": "ntex 4.13",
+          "value": 2656442,
+          "entries": 9
+        },
+        "results": [
+          {
+            "name": "MoroJS",
+            "version": "1.9, Node 26.13",
+            "value": 2466437
+          }
+        ]
+      },
+      {
+        "slug": "database-queries",
+        "name": "Database queries",
+        "source": "httparena",
+        "unit": "requests/s",
+        "rust": {
+          "version": "ntex 4.13",
+          "value": 344379,
+          "entries": 4
+        },
+        "results": [
+          {
+            "name": "paozhu",
+            "version": "commit 2c0384f",
+            "value": 337493
+          }
+        ]
+      },
+      {
+        "slug": "http-1-1-requests",
+        "name": "HTTP/1.1 requests",
+        "source": "httparena",
+        "unit": "requests/s",
+        "rust": {
+          "version": "ntex 4.13",
+          "value": 3802264,
+          "entries": 9
+        },
+        "results": [
+          {
+            "name": "GenHTTP on ioxide",
+            "version": ".NET 11, ioxide 0.37.764",
+            "value": 3553848
+          }
+        ]
+      },
+      {
+        "slug": "http-2-requests-over-tls",
+        "name": "HTTP/2 requests over TLS",
+        "source": "httparena",
+        "unit": "requests/s",
+        "rust": {
+          "version": "ntex 4.13",
+          "value": 13261897,
+          "entries": 7
+        },
+        "results": [
+          {
+            "name": "MoroJS",
+            "version": "1.9, Node 26.13",
+            "value": 12442950
+          }
+        ]
+      },
+      {
+        "slug": "http-2-requests-no-tls",
+        "name": "HTTP/2 requests, no TLS",
+        "source": "httparena",
+        "unit": "requests/s",
+        "rust": {
+          "version": "ntex 4.13",
+          "value": 13171827,
+          "entries": 7
+        },
+        "results": [
+          {
+            "name": "MoroJS",
+            "version": "1.9, Node 26.13",
+            "value": 12136764
+          }
+        ]
+      },
+      {
+        "slug": "json-over-http",
+        "name": "JSON over HTTP",
+        "source": "httparena",
+        "unit": "requests/s",
+        "rust": {
+          "version": "ntex 4.13",
+          "value": 273033,
+          "entries": 3
+        },
+        "results": [
+          {
+            "name": "paozhu",
+            "version": "commit 2c0384f",
+            "value": 178549
+          }
+        ]
+      },
+      {
+        "slug": "compressed-json",
+        "name": "Compressed JSON",
+        "source": "httparena",
+        "unit": "requests/s",
+        "rust": {
+          "version": "ntex 4.13",
+          "value": 937678,
+          "entries": 9
+        },
+        "results": [
+          {
+            "name": "Bun server",
+            "version": "Bun 1.5.0",
+            "value": 755811
+          }
+        ]
+      },
+      {
+        "slug": "json-over-http-2-no-tls",
+        "name": "JSON over HTTP/2, no TLS",
+        "source": "httparena",
+        "unit": "requests/s",
+        "rust": {
+          "version": "ntex 4.13",
+          "value": 3611371,
+          "entries": 7
+        },
+        "results": [
+          {
+            "name": "MoroJS",
+            "version": "1.9, Node 26.13",
+            "value": 2962839
+          }
+        ]
+      },
+      {
+        "slug": "json-over-tls",
+        "name": "JSON over TLS",
+        "source": "httparena",
+        "unit": "requests/s",
+        "rust": {
+          "version": "ntex 4.13",
+          "value": 1783809,
+          "entries": 9
+        },
+        "results": [
+          {
+            "name": "MoroJS",
+            "version": "1.9, Node 26.13",
+            "value": 1356468
+          }
+        ]
+      },
+      {
+        "slug": "static-files-over-http-2",
+        "name": "Static files over HTTP/2",
+        "source": "httparena",
+        "unit": "requests/s",
+        "rust": {
+          "version": "ntex 4.13",
+          "value": 951632,
+          "entries": 6
+        },
+        "results": [
+          {
+            "name": "MoroJS",
+            "version": "1.9, Node 26.13",
+            "value": 933733
+          }
+        ]
+      },
+      {
+        "slug": "websocket-echo",
+        "name": "WebSocket echo",
+        "source": "httparena",
+        "unit": "requests/s",
+        "rust": {
+          "version": "ntex 4.13",
+          "value": 4026809,
+          "entries": 7
+        },
+        "results": [
+          {
+            "name": "Flare",
+            "version": "0.13.0",
+            "value": 3950042
+          }
+        ]
+      },
+      {
+        "slug": "websocket-echo-pipelined",
+        "name": "WebSocket echo, pipelined",
+        "source": "httparena",
+        "unit": "requests/s",
+        "rust": {
+          "version": "ntex 4.13",
+          "value": 58320454,
+          "entries": 7
+        },
+        "results": [
+          {
+            "name": "dusty",
+            "version": "Zig 0.17.0",
+            "value": 45840752
+          }
+        ]
+      },
+      {
+        "slug": "grpc-calls",
+        "name": "gRPC calls",
+        "source": "httparena",
+        "unit": "requests/s",
+        "rust": {
+          "version": "ntex 4.13",
+          "value": 7090099,
+          "entries": 6
+        },
+        "results": [
+          {
+            "name": "araara",
+            "version": "hcs 0.35.1, OCaml 5.4",
+            "value": 6447707
+          }
+        ]
+      },
+      {
+        "slug": "grpc-calls-over-tls",
+        "name": "gRPC calls over TLS",
+        "source": "httparena",
+        "unit": "requests/s",
+        "rust": {
+          "version": "ntex 4.13",
+          "value": 6947154,
+          "entries": 6
+        },
+        "results": [
+          {
+            "name": "araara",
+            "version": "hcs 0.35.1, OCaml 5.4",
+            "value": 6164011
+          }
+        ]
+      },
+      {
+        "slug": "binary-trees",
+        "name": "Binary trees",
+        "source": "benchmarks-game",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.84.1, program 5",
+          "value": 1065
+        },
+        "results": [
+          {
+            "name": "C++",
+            "version": "GCC 14.2.0, program 7",
+            "value": 1007
+          }
+        ]
+      },
+      {
+        "slug": "fannkuch-benchmarks-game",
+        "name": "Fannkuch, Benchmarks Game",
+        "source": "benchmarks-game",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.84.1, program 6",
+          "value": 3807
+        },
+        "results": [
+          {
+            "name": "C",
+            "version": "GCC 14.2.0, program 6",
+            "value": 2137
+          },
+          {
+            "name": "C#",
+            "version": ".NET 9.0.100, compiled ahead, program 5",
+            "value": 2164
+          },
+          {
+            "name": "C++",
+            "version": "GCC 14.2.0, program 6",
+            "value": 3327
+          }
+        ]
+      },
+      {
+        "slug": "dna-sequence-counting",
+        "name": "DNA sequence counting",
+        "source": "benchmarks-game",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.84.1, program 7",
+          "value": 2568
+        },
+        "results": [
+          {
+            "name": "C++",
+            "version": "GCC 14.2.0, program 2",
+            "value": 2020
+          }
+        ]
+      },
+      {
+        "slug": "mandelbrot-benchmarks-game",
+        "name": "Mandelbrot, Benchmarks Game",
+        "source": "benchmarks-game",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.84.1, program 4",
+          "value": 954
+        },
+        "results": [
+          {
+            "name": "C++",
+            "version": "GCC 14.2.0, program 4",
+            "value": 893
+          }
+        ]
+      },
+      {
+        "slug": "n-body-benchmarks-game",
+        "name": "N-body, Benchmarks Game",
+        "source": "benchmarks-game",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.84.1, program 9",
+          "value": 2192
+        },
+        "results": [
+          {
+            "name": "C",
+            "version": "Intel icx, number not stated, program 9",
+            "value": 2037
+          },
+          {
+            "name": "C++",
+            "version": "GCC 14.2.0, program 0",
+            "value": 2151
+          }
+        ]
+      },
+      {
+        "slug": "dna-reverse-complement",
+        "name": "DNA reverse complement",
+        "source": "benchmarks-game",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.84.1, program 1",
+          "value": 549
+        },
+        "results": [
+          {
+            "name": "C",
+            "version": "GCC 14.2.0, program 7",
+            "value": 440
+          }
+        ]
+      },
+      {
+        "slug": "spectral-norm-benchmarks-game",
+        "name": "Spectral norm, Benchmarks Game",
+        "source": "benchmarks-game",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.84.1, program 6",
+          "value": 718
+        },
+        "results": [
+          {
+            "name": "C",
+            "version": "Clang 19.1.1, program 6",
+            "value": 391
+          }
+        ]
+      },
+      {
+        "slug": "dna-sequence-writing",
+        "name": "DNA sequence writing",
+        "source": "benchmarks-game",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.84.1, program 7",
+          "value": 778
+        },
+        "results": [
+          {
+            "name": "C++",
+            "version": "GCC 14.2.0, program 9",
+            "value": 784
+          }
+        ]
+      },
+      {
+        "slug": "digits-of-pi",
+        "name": "Digits of pi",
+        "source": "benchmarks-game",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.84.1, program 4",
+          "value": 714
+        },
+        "results": [
+          {
+            "name": "C++",
+            "version": "GCC 14.2.0, program 4",
+            "value": 718
+          }
+        ]
+      },
+      {
+        "slug": "dna-regex-matching",
+        "name": "DNA regex matching",
+        "source": "benchmarks-game",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.84.1, program 7",
+          "value": 784
+        },
+        "results": [
+          {
+            "name": "C",
+            "version": "GCC 14.2.0, program 5",
+            "value": 813
+          }
+        ]
+      },
+      {
+        "slug": "digits-of-pi-by-series",
+        "name": "Digits of pi by series",
+        "source": "speed-comparison",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.103.0 nightly, SIMD",
+          "value": 140.78
+        },
+        "results": [
+          {
+            "name": "C#",
+            "version": ".NET SDK 10.0.401, with AVX-512",
+            "value": 127.72
+          },
+          {
+            "name": "Zig",
+            "version": "0.16.0",
+            "value": 140.3
+          },
+          {
+            "name": "C",
+            "version": "22.1.8",
+            "value": 140.68
+          }
+        ]
+      },
+      {
+        "slug": "related-posts-one-core",
+        "name": "Related posts, one core",
+        "source": "related-posts",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 1430
+        },
+        "results": [
+          {
+            "name": "D",
+            "version": "LDC 1.43.0",
+            "value": 1360
+          },
+          {
+            "name": "Fortran",
+            "version": "GFortran, number not stated",
+            "value": 1390
+          }
+        ]
+      },
+      {
+        "slug": "related-posts-all-cores",
+        "name": "Related posts, all cores",
+        "source": "related-posts",
+        "unit": "ms",
+        "rust": {
+          "version": "rustc 1.100.1",
+          "value": 453.18
+        },
+        "results": [
+          {
+            "name": "Blood",
+            "version": "0.0.19",
+            "value": 364.86
+          },
+          {
+            "name": "C#",
+            "version": ".NET SDK 10.0.405",
+            "value": 412.09
+          }
+        ]
+      }
+    ]
+  }
+}

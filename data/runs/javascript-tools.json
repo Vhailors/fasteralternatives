@@ -1,0 +1,95 @@
+{
+  "title": "ESLint against Oxlint, and Prettier against Oxfmt",
+  "date": "2026-12-25",
+  "machine": "Rented virtual computer, Intel Xeon, 8 cores, Ubuntu 26.04.1 LTS in a container",
+  "job": "The 766 JavaScript files in the src folder of the three.js package, version 0.188.0. The linters check the same 20 rules. The formatters check the format, with lines of up to 100 characters, and change nothing.",
+  "unit": "ms",
+  "results": [
+    {
+      "tool": "ESLint",
+      "version": "10.17.0",
+      "how": "20 rules",
+      "median": 2853,
+      "lowest": 2490,
+      "highest": 3525,
+      "all": [
+        3121.134,
+        3130.582,
+        2625.392,
+        3109.414,
+        2657.332,
+        2489.714,
+        2801.763,
+        2904.019,
+        3525.153,
+        2757.31
+      ]
+    },
+    {
+      "tool": "Oxlint",
+      "version": "1.99.0",
+      "how": "the same 20 rules",
+      "median": 62.95,
+      "lowest": 55.4,
+      "highest": 76.46,
+      "all": [
+        62.5,
+        65.319,
+        63.395,
+        60.842,
+        65.838,
+        60.9,
+        74.999,
+        60.734,
+        76.461,
+        55.404
+      ]
+    },
+    {
+      "tool": "Prettier",
+      "version": "3.10.3",
+      "how": "check only",
+      "median": 5508,
+      "lowest": 5118,
+      "highest": 6008,
+      "all": [
+        5541.683,
+        6008.193,
+        5443.193,
+        5423.222,
+        5785.352,
+        5542.567,
+        5900.783,
+        5473.636,
+        5117.799,
+        5286.782
+      ]
+    },
+    {
+      "tool": "Oxfmt",
+      "version": "0.84.0",
+      "how": "check only",
+      "median": 80.33,
+      "lowest": 69.21,
+      "highest": 97.03,
+      "all": [
+        80.267,
+        77.407,
+        97.031,
+        83.014,
+        69.213,
+        80.4,
+        79.244,
+        91.504,
+        88.51,
+        77.163
+      ]
+    }
+  ],
+  "notes": [
+    "The four tools ran in turn, on a rented virtual computer that did nothing else. The first rounds only warmed the disk and are not counted.",
+    "This is a small project, so starting up is a part of every time. On a larger one the lead can differ.",
+    "Oxlint and Oxfmt use all cores. ESLint and Prettier ran as they come, on one.",
+    "Oxfmt and Prettier do not print exactly the same code, so changing over changes some lines once."
+  ]
+}

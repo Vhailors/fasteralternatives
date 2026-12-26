@@ -1,0 +1,43 @@
+{
+  "title": "Polars against DuckDB: ten group-by questions",
+  "date": "2026-12-25",
+  "machine": "Rented virtual computer, Intel Xeon, 8 cores, Ubuntu 26.04.1 LTS in a container",
+  "job": "The ten group-by questions of db-benchmark on 100 million rows. One number is the ten first tries, added up.",
+  "unit": "ms",
+  "results": [
+    {
+      "tool": "Polars",
+      "version": "2.1.0",
+      "how": "the benchmark’s own script",
+      "median": 23510,
+      "lowest": 22240,
+      "highest": 25020,
+      "all": [
+        23709.0,
+        23271.0,
+        25023.0,
+        23513.0,
+        22245.0
+      ]
+    },
+    {
+      "tool": "DuckDB",
+      "version": "2.0.0",
+      "how": "the benchmark’s own script",
+      "median": 9787,
+      "lowest": 8706,
+      "highest": 9802,
+      "all": [
+        8706.0,
+        9795.0,
+        9802.0,
+        9787.0,
+        9627.0
+      ]
+    }
+  ],
+  "notes": [
+    "The two ran in turn, on a rented virtual computer that did nothing else.",
+    "The scripts and the data maker come from db-benchmark, which the makers of DuckDB run."
+  ]
+}

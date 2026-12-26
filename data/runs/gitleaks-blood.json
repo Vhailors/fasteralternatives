@@ -1,0 +1,53 @@
+{
+  "title": "gitleaks against gitleaks-blood: scan Kubernetes",
+  "date": "2026-12-25",
+  "machine": "Rented virtual computer, Intel Xeon, 8 cores, Ubuntu 26.04.1 LTS in a container",
+  "job": "The 26,237 files of Kubernetes 1.32.0, on all cores.",
+  "unit": "ms",
+  "results": [
+    {
+      "tool": "gitleaks",
+      "version": "8.30.1",
+      "how": "folder scan",
+      "median": 5138,
+      "lowest": 4986,
+      "highest": 5269,
+      "all": [
+        5176.743,
+        5245.668,
+        5053.739,
+        5136.217,
+        5030.695,
+        5139.679,
+        5166.456,
+        4986.235,
+        5269.436,
+        5072.842
+      ]
+    },
+    {
+      "tool": "gitleaks-blood",
+      "version": "port of 8.30.1, commit 5f44f1d",
+      "how": "folder scan",
+      "median": 167,
+      "lowest": 162.1,
+      "highest": 171.3,
+      "all": [
+        170.073,
+        170.318,
+        163.062,
+        163.672,
+        162.064,
+        166.541,
+        167.486,
+        163.126,
+        169.217,
+        171.285
+      ]
+    }
+  ],
+  "notes": [
+    "The two ran in turn, on a rented virtual computer that did nothing else. The first rounds only warmed the disk and are not counted.",
+    "Both found the same 328 places."
+  ]
+}

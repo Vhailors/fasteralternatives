@@ -1,0 +1,63 @@
+{
+  "title": "gzip against gz: unpack a file",
+  "date": "2026-12-25",
+  "machine": "Rented virtual computer, Intel Xeon, 8 cores, Ubuntu 26.04.1 LTS in a container",
+  "job": "One archive that unpacks to 212 MB, on one thread each.",
+  "unit": "ms",
+  "results": [
+    {
+      "tool": "gzip",
+      "version": "GNU 1.14",
+      "how": "to a pipe",
+      "median": 863.5,
+      "lowest": 835.1,
+      "highest": 923.6,
+      "all": [
+        863.861,
+        854.453,
+        878.243,
+        852.118,
+        835.083,
+        846.988,
+        868.422,
+        859.522,
+        892.944,
+        853.576,
+        863.48,
+        866.137,
+        872.321,
+        923.558,
+        849.9
+      ]
+    },
+    {
+      "tool": "gz",
+      "version": "commit 4b127cf",
+      "how": "to a pipe, one thread",
+      "median": 615.5,
+      "lowest": 588.8,
+      "highest": 703.9,
+      "all": [
+        593.817,
+        657.278,
+        691.027,
+        610.493,
+        590.781,
+        602.68,
+        615.47,
+        597.326,
+        703.913,
+        588.811,
+        701.439,
+        601.436,
+        644.189,
+        624.357,
+        648.011
+      ]
+    }
+  ],
+  "notes": [
+    "The two ran in turn, on a rented virtual computer that did nothing else. The first rounds only warmed the disk and are not counted.",
+    "Both gave the original file back."
+  ]
+}

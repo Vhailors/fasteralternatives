@@ -1,0 +1,125 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+
+import { Bars, better } from "@/components/bars";
+import { Crumbs } from "@/components/crumbs";
+import { DisputeForm } from "@/components/dispute-form";
+import { PairFacts } from "@/components/pair-facts";
+import { PairList } from "@/components/pair-list";
+import { pairRow } from "@/lib/dispute";
+import { listed, slugOf, times } from "@/lib/format";
+import { PAIRS, TOOLS, type Tool } from "@/lib/list";
+import { pageMetadata } from "@/lib/page-metadata";
+import { leadOf, type Pair } from "@/lib/schema";
+import { pairOrigin, pairSentence } from "@/lib/sentence";
+import { KINDS, SITE_URL, TIMED_BY } from "@/lib/site";
+
+export const dynamicParams = false;
+
+export const generateStaticParams = () => TOOLS.map(({ slug }) => ({ slug }));
+
+type Props = { params: Promise<{ slug: string }> };
+
+const toolAt = async (params: Props["params"]) => {
+  const { slug } = await params;
+
+  return TOOLS.find((tool) => tool.slug === slug);
+};
+
+const pathOf = (tool: Tool) => `/faster-than/${tool.slug}`;
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const tool = await toolAt(params);
+
+  if (!tool) return {};
+  const [first] = tool.pairs;
+
+  return pageMetadata({ title: `Faster alternative to ${tool.name}: ${listed(tool.pairs.map(({ faster }) => faster.name))}`, description: `${pairSentence(first)} ${pairOrigin(first)}`, path: pathOf(tool) });
+}
+
+function PairSection({ pair, path }: { pair: Pair; path: string }) {
+  const { replaces, faster, unit } = pair;
+  const badge = `[![${faster.name}: ${times(leadOf(pair))} as fast as ${replaces.name}](${SITE_URL}/badge/${pair.slug}.svg)](${SITE_URL}${path})`;
+
+  return (
+    <section className="pair" aria-labelledby={pair.slug}>
+      <h2 id={pair.slug} className="pair-name">
+        <span>{faster.name}</span> <em>{times(leadOf(pair))}</em>
+      </h2>
+      {pair.dispute ? (
+        <p className="in-dispute">
+          Somebody disputes this row. <a href={pair.dispute}>Read the dispute</a>
+        </p>
+      ) : null}
+      <div className="pair-in">
+        <div>
+          <p className="answer">{pairSentence(pair)}</p>
+          <Bars
+            unit={unit}
+            bars={[
+              { label: replaces.name, value: pair.before },
+              { label: faster.name, value: pair.after },
+            ]}
+          />
+          <p>{better(unit)}</p>
+          <h3>Where it does not win</h3>
+          <p>{pair.catch}</p>
+        </div>
+        <div>
+          <PairFacts pair={pair} />
+          <p className="who">{TIMED_BY[pair.timedBy].long}</p>
+        </div>
+      </div>
+      <DisputeForm id={`dispute-${pair.slug}`} about={`${replaces.name} to ${faster.name}`} row={pairRow(pair)} />
+      <details className="dispute">
+        <summary>Show this lead in a README</summary>
+        <div className="form">
+          <img src={`/badge/${pair.slug}.svg`} alt={`Badge: ${times(leadOf(pair))} as fast as ${replaces.name}`} height={20} />
+          <code className="copy">{badge}</code>
+        </div>
+      </details>
+    </section>
+  );
+}
+
+export default async function ToolPage({ params }: Props) {
+  const tool = await toolAt(params);
+
+  if (!tool) notFound();
+  const kind = KINDS.find((candidate) => candidate.kind === tool.kind);
+  const others = PAIRS.filter((pair) => pair.kind === tool.kind && pair.replaces.name !== tool.name);
+  const outrun = PAIRS.filter((pair) => pair.faster.name === tool.name);
+  const next = PAIRS.filter((pair) => tool.pairs.some(({ faster }) => faster.name === pair.replaces.name));
+
+  return (
+    <article className="page wrap">
+      <Crumbs trail={[...(kind ? [{ name: kind.name, path: `/kind/${kind.kind}` }] : []), { name: tool.name, path: pathOf(tool) }]} />
+      <h1>Faster alternative to {tool.name}</h1>
+      {tool.pairs.map((pair) => (
+        <PairSection key={pair.slug} pair={pair} path={pathOf(tool)} />
+      ))}
+      {next.map((pair) => (
+        <p key={pair.slug} className="chain">
+          Something outruns {pair.replaces.name} too: <Link href={`/faster-than/${slugOf(pair.replaces.name)}`}>{pair.faster.name}, {times(leadOf(pair))}</Link>.
+        </p>
+      ))}
+      {outrun.map((pair) => (
+        <p key={pair.slug} className="chain">
+          {tool.name} itself outruns <Link href={`/faster-than/${slugOf(pair.replaces.name)}`}>{pair.replaces.name}, {times(leadOf(pair))}</Link>.
+        </p>
+      ))}
+      {tool.kind === "languages" ? (
+        <p className="chain">
+          Languages and frameworks timed job by job: <Link href="/languages">is it faster than Rust?</Link>
+        </p>
+      ) : null}
+      {kind && others.length > 0 ? (
+        <section>
+          <h2 className="bar-title">More faster {kind.about}</h2>
+          <PairList pairs={others} />
+        </section>
+      ) : null}
+    </article>
+  );
+}

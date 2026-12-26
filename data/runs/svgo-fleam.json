@@ -1,0 +1,43 @@
+{
+  "title": "SVGO against fleam: shrink a folder of pictures",
+  "date": "2026-12-25",
+  "machine": "Rented virtual computer, Intel Xeon, 8 cores, Ubuntu 26.04.1 LTS in a container",
+  "job": "The 1166 SVG files of fleam’s own test, on one thread each.",
+  "unit": "ms",
+  "results": [
+    {
+      "tool": "SVGO",
+      "version": "commit 8b555c5, on Node.js 26.15.1",
+      "how": "one call for the folder",
+      "median": 18500,
+      "lowest": 17610,
+      "highest": 19060,
+      "all": [
+        17608.442,
+        18068.336,
+        19064.383,
+        18497.619,
+        18588.168
+      ]
+    },
+    {
+      "tool": "fleam",
+      "version": "0.1.0",
+      "how": "one call for the folder, one thread",
+      "median": 1040,
+      "lowest": 989.6,
+      "highest": 1085,
+      "all": [
+        989.58,
+        1084.547,
+        1013.332,
+        1050.97,
+        1039.986
+      ]
+    }
+  ],
+  "notes": [
+    "The two ran in turn, on a rented virtual computer that did nothing else. The first rounds only warmed the disk and are not counted.",
+    "The files are the set fleam’s maker chose, without the few pictures it takes live from Wikimedia or from a GNOME desktop."
+  ]
+}

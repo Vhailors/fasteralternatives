@@ -1,0 +1,54 @@
+{
+  "title": "find against fd: pictures among 4 million files",
+  "date": "2026-12-25",
+  "machine": "Rented virtual computer, Intel Xeon, 8 cores, Ubuntu 26.04.1 LTS in a container",
+  "job": "A made tree of 4 million files. Find the 546 pictures whose name ends in a digit and .jpg.",
+  "unit": "ms",
+  "results": [
+    {
+      "tool": "find",
+      "version": "4.10.0",
+      "how": "with a name pattern",
+      "median": 8107,
+      "lowest": 7894,
+      "highest": 8906,
+      "all": [
+        8023.501,
+        8119.999,
+        8905.598,
+        8032.53,
+        8094.991,
+        8381.483,
+        8000.966,
+        8551.694,
+        8692.527,
+        7894.499
+      ]
+    },
+    {
+      "tool": "fd",
+      "version": "10.5.2",
+      "how": "with a regular expression, nothing skipped",
+      "median": 3551,
+      "lowest": 3285,
+      "highest": 3999,
+      "all": [
+        3556.353,
+        3544.82,
+        3999.433,
+        3660.625,
+        3537.404,
+        3506.545,
+        3421.844,
+        3576.284,
+        3888.049,
+        3284.511
+      ]
+    }
+  ],
+  "notes": [
+    "The two ran in turn, on a rented virtual computer that did nothing else. The first rounds only warmed the disk and are not counted.",
+    "fd uses all cores, find one.",
+    "The files are empty and made by our script; the maker of fd searched a home folder."
+  ]
+}

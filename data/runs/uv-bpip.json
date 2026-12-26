@@ -1,0 +1,74 @@
+{
+  "title": "uv against bpip: install packages again",
+  "date": "2026-12-25",
+  "machine": "Rented virtual computer, Intel Xeon, 8 cores, Ubuntu 26.04.1 LTS in a container",
+  "job": "The 29 packages locked in bpip’s own test, from a filled cache into a new, empty environment.",
+  "unit": "ms",
+  "results": [
+    {
+      "tool": "uv",
+      "version": "0.14.0",
+      "how": "from its cache",
+      "median": 132.8,
+      "lowest": 116.8,
+      "highest": 162.6,
+      "all": [
+        133.875,
+        148.361,
+        131.733,
+        162.607,
+        142.861,
+        130.225,
+        126.375,
+        118.683,
+        135.963,
+        136.732,
+        128.311,
+        120.399,
+        123.791,
+        116.846,
+        144.995,
+        134.412,
+        143.876,
+        125.754,
+        134.044,
+        129.948
+      ]
+    },
+    {
+      "tool": "bpip",
+      "version": "commit 2c30c4b",
+      "how": "from its cache",
+      "median": 67.34,
+      "lowest": 56.54,
+      "highest": 91.15,
+      "all": [
+        58.974,
+        71.87,
+        69.709,
+        73.28,
+        64.794,
+        74.612,
+        80.651,
+        67.104,
+        91.147,
+        62.595,
+        61.569,
+        74.973,
+        67.57,
+        61.41,
+        66.816,
+        67.905,
+        71.803,
+        64.782,
+        56.536,
+        67.032
+      ]
+    }
+  ],
+  "notes": [
+    "The two ran in turn, on a rented virtual computer that did nothing else. The first rounds only warmed the disk and are not counted.",
+    "The cache and the environment were on one disk, so uv could link files instead of copying them.",
+    "Neither compiled the packages’ Python files."
+  ]
+}

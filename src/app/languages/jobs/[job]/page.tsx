@@ -1,0 +1,122 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+
+import { Bars, better } from "@/components/bars";
+import { Crumbs } from "@/components/crumbs";
+import { DisputeForm } from "@/components/dispute-form";
+import { SisterLink } from "@/components/sister-link";
+import { jobRow } from "@/lib/dispute";
+import { day } from "@/lib/format";
+import { JOBS, NAMES, sourceOf } from "@/lib/list";
+import { pageMetadata } from "@/lib/page-metadata";
+import { jobSentence } from "@/lib/sentence";
+
+export const dynamicParams = false;
+
+export const generateStaticParams = () => JOBS.map(({ slug }) => ({ job: slug }));
+
+type Props = { params: Promise<{ job: string }> };
+
+const jobAt = async (params: Props["params"]) => {
+  const { job } = await params;
+
+  return JOBS.find(({ slug }) => slug === job);
+};
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const job = await jobAt(params);
+
+  if (!job) return {};
+
+  return pageMetadata({ title: `${job.name}: what is faster than Rust?`, description: jobSentence(job, sourceOf(job)), path: `/languages/jobs/${job.slug}` });
+}
+
+export default async function JobPage({ params }: Props) {
+  const job = await jobAt(params);
+
+  if (!job) notFound();
+  const { rust, results, unit } = job;
+  const source = sourceOf(job);
+  const entries = [...results, { name: "Rust", ...rust }].toSorted((a, b) => (unit === "ms" ? a.value - b.value : b.value - a.value));
+
+  return (
+    <article className="page wrap">
+      <Crumbs
+        trail={[
+          { name: "Languages", path: "/languages" },
+          { name: job.name, path: `/languages/jobs/${job.slug}` },
+        ]}
+      />
+      <h1>{job.name}</h1>
+      <p className="answer">{jobSentence(job, source)}</p>
+      <div className="pair-in">
+        <div>
+          <Bars unit={unit} bars={entries.map(({ name, value }) => ({ label: name, value }))} />
+          <p>
+            {better(unit)} {results.length > 1 ? "Everything ahead of Rust is here; what is slower is left out." : "Only the best entry beside Rust is here."}
+          </p>
+          {job.note ? <p className="answer">{job.note}</p> : null}
+        </div>
+        <dl className="facts">
+          <div>
+            <dt>Timed by</dt>
+            <dd>
+              <a href={source.url}>{source.name}</a>
+            </dd>
+          </div>
+          <div>
+            <dt>Date</dt>
+            <dd>
+              <time dateTime={source.date}>{day(source.date)}</time>
+            </dd>
+          </div>
+          <div>
+            <dt>Machine</dt>
+            <dd>{source.machine}</dd>
+          </div>
+          <div>
+            <dt>Terms of the source</dt>
+            <dd>
+              {source.licence}, commit {source.commit.slice(0, 7)}
+            </dd>
+          </div>
+          <div className="wide">
+            <dt>Versions</dt>
+            <dd>
+              {entries.map(({ name, version }) => (
+                <span key={name} className="version">
+                  {name}: {version}
+                </span>
+              ))}
+            </dd>
+          </div>
+          {rust.entries ? (
+            <div className="wide">
+              <dt>Rust entries</dt>
+              <dd>{rust.entries === 1 ? "The only one in this job" : `The best of ${rust.entries}`}</dd>
+            </div>
+          ) : null}
+          {results.some(({ name }) => name === "Blood") ? (
+            <div className="wide">
+              <dt>Made with Blood</dt>
+              <dd>
+                <SisterLink to="Blood" />
+              </dd>
+            </div>
+          ) : null}
+        </dl>
+      </div>
+      {source.note ? <p>{source.note}</p> : null}
+      <DisputeForm id="dispute" about={job.name} row={jobRow(job, source)} />
+      <nav className="kinds" aria-label="Names in this job">
+        {NAMES.filter(({ name }) => results.some((result) => result.name === name)).map(({ slug, name }) => (
+          <Link key={slug} href={`/languages/${slug}`}>
+            Is {name} faster than Rust?
+          </Link>
+        ))}
+        <Link href="/languages">All {JOBS.length} jobs</Link>
+      </nav>
+    </article>
+  );
+}

@@ -1,0 +1,73 @@
+{
+  "title": "MD5 against XXH3: fingerprint data in memory",
+  "date": "2026-12-25",
+  "machine": "Rented virtual computer, Intel Xeon, 8 cores, Ubuntu 26.04.1 LTS in a container",
+  "job": "One small block of memory, fingerprinted over and over on one core.",
+  "unit": "GB/s",
+  "results": [
+    {
+      "tool": "MD5",
+      "version": "OpenSSL, from Ubuntu 26.04",
+      "how": "as it comes",
+      "median": 0.7653,
+      "lowest": 0.7256,
+      "highest": 0.7702,
+      "all": [
+        0.77,
+        0.756,
+        0.769,
+        0.743,
+        0.77,
+        0.764,
+        0.759,
+        0.769,
+        0.767,
+        0.754,
+        0.76,
+        0.767,
+        0.768,
+        0.752,
+        0.769,
+        0.77,
+        0.769,
+        0.755,
+        0.726,
+        0.757
+      ]
+    },
+    {
+      "tool": "XXH3",
+      "version": "commit c1662de, with AVX2",
+      "how": "64-bit",
+      "median": 43.16,
+      "lowest": 28.11,
+      "highest": 43.63,
+      "all": [
+        43.615,
+        40.672,
+        43.425,
+        40.574,
+        43.246,
+        43.422,
+        43.088,
+        43.298,
+        43.343,
+        40.418,
+        43.129,
+        40.345,
+        39.496,
+        41.636,
+        43.632,
+        43.189,
+        43.56,
+        43.36,
+        28.111,
+        32.669
+      ]
+    }
+  ],
+  "notes": [
+    "The two ran in turn, on a rented virtual computer that did nothing else.",
+    "XXH3 is not made for passwords or signatures."
+  ]
+}

@@ -1,0 +1,79 @@
+name: Add a pair
+description: Something is faster than a tool people use, and there is a run that shows it.
+title: "New pair: "
+labels: [new pair]
+body:
+  - type: input
+    id: replaces
+    attributes:
+      label: What people use now
+      placeholder: Blender
+    validations:
+      required: true
+  - type: input
+    id: faster
+    attributes:
+      label: The faster one
+      placeholder: Baku
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Link to the timed run
+      description: Both numbers must come from the same run, on the same machine.
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: job
+    attributes:
+      label: The job both tools did
+      placeholder: Change one object in a scene of 400 and save it
+    validations:
+      required: true
+  - type: input
+    id: before
+    attributes:
+      label: Number of the tool people use now, with its unit
+      placeholder: 1348 ms
+    validations:
+      required: true
+  - type: input
+    id: after
+    attributes:
+      label: Number of the faster one, with its unit
+      description: The lead must be at least 5%.
+      placeholder: 159.4 ms
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Both versions
+      description: Write "not stated" for one the run does not name.
+    validations:
+      required: true
+  - type: input
+    id: machine
+    attributes:
+      label: Machine and date of the run
+    validations:
+      required: true
+  - type: dropdown
+    id: timed-by
+    attributes:
+      label: Who timed it
+      options:
+        - People who make neither tool
+        - The maker of the faster tool
+        - I did
+    validations:
+      required: true
+  - type: textarea
+    id: catch
+    attributes:
+      label: Where it does not win
+      description: A job where the lead shrinks, or what you give up.
+    validations:
+      required: true

@@ -1,0 +1,90 @@
+{
+  "title": "Blender against Baku: change one object and save",
+  "date": "2026-12-25",
+  "machine": "Rented virtual computer, Intel Xeon, 8 cores, Ubuntu 26.04.1 LTS in a container",
+  "job": "One scene of 400 spheres. Move one of them, make it larger and save the file, from the command line, the way a script or an AI agent works.",
+  "unit": "ms",
+  "results": [
+    {
+      "tool": "Blender",
+      "version": "5.2.5",
+      "how": "started for each change",
+      "median": 719.5,
+      "lowest": 683.2,
+      "highest": 889.6,
+      "all": [
+        705.258,
+        776.763,
+        819.617,
+        685.413,
+        694.206,
+        683.171,
+        694.506,
+        741.957,
+        691.142,
+        695.122,
+        701.263,
+        752.234,
+        821.176,
+        759.962,
+        727.785,
+        889.631,
+        746.791,
+        737.443,
+        711.015,
+        711.167
+      ]
+    },
+    {
+      "tool": "Baku",
+      "version": "0.7.5",
+      "how": "kept running, scene already open",
+      "median": 52.88,
+      "lowest": 49.76,
+      "highest": 67.61,
+      "all": [
+        52.153,
+        53.734,
+        51.317,
+        53.084,
+        51.587,
+        50.478,
+        51.278,
+        54.03,
+        56.876,
+        49.761,
+        58.574,
+        61.609,
+        63.101,
+        54.943,
+        54.1,
+        67.61,
+        51.814,
+        51.622,
+        52.681,
+        51.86
+      ]
+    },
+    {
+      "tool": "Baku, opening the scene",
+      "version": "0.7.5",
+      "how": "once, before the first change",
+      "median": 60.46,
+      "lowest": 58.1,
+      "highest": 64.4,
+      "all": [
+        64.403,
+        60.46,
+        58.104,
+        60.903,
+        59.801
+      ]
+    }
+  ],
+  "notes": [
+    "The two ran in turn, on a rented virtual computer that did nothing else. The first rounds only warmed the disk and are not counted.",
+    "Baku runs Blender 5.3 itself and leaves it open. The time it saves is Blender starting up and reading the file again.",
+    "The first change of a session also waits for the scene to open.",
+    "Renders were not timed."
+  ]
+}

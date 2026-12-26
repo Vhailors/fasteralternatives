@@ -1,0 +1,28 @@
+{
+  "plugins": [],
+  "categories": {
+    "correctness": "off"
+  },
+  "rules": {
+    "no-unused-vars": "error",
+    "no-undef": "warn",
+    "no-empty": "warn",
+    "no-dupe-keys": "warn",
+    "no-const-assign": "warn",
+    "no-cond-assign": "warn",
+    "no-constant-condition": "warn",
+    "no-debugger": "warn",
+    "no-fallthrough": "warn",
+    "no-redeclare": "warn",
+    "no-self-assign": "warn",
+    "no-unreachable": "warn",
+    "no-unsafe-finally": "warn",
+    "no-useless-escape": "warn",
+    "use-isnan": "warn",
+    "valid-typeof": "warn",
+    "eqeqeq": "warn",
+    "prefer-const": "warn",
+    "no-var": "warn",
+    "no-shadow": "warn"
+  }
+}
