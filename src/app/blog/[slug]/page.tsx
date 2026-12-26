@@ -62,7 +62,7 @@ export default async function ArticlePage({ params }: Props) {
       <h1>{article.title}</h1>
       <p className="answer">{article.answer}</p>
       <p>
-        By <a href={PUBLISHER.url}>Raijuna</a>, written with AI help. <time dateTime={article.published}>{day(article.published)}</time>
+        By <a href={PUBLISHER.url}>Raijuna</a>. Written with AI help. We check the sources before publication. <time dateTime={article.published}>{day(article.published)}</time>
         {article.updated === article.published ? null : (
           <>
             , changed on <time dateTime={article.updated}>{day(article.updated)}</time>
