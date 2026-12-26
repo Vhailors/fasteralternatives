@@ -5,6 +5,8 @@ import { marked } from "marked";
 import { parse } from "yaml";
 import { z } from "zod";
 
+import { SISTERS } from "./site";
+
 const Day = z.iso.date();
 
 /** The block between the two `---` lines at the top of an article. AGENTS.md explains each field. */
@@ -28,6 +30,11 @@ export type Article = Omit<z.infer<typeof HeadSchema>, "updated"> & {
 
 const FOLDER = join(process.cwd(), "content/blog");
 
+/** Our own sister sites get no search credit from an article. */
+function withoutCredit(html: string): string {
+  return Object.values(SISTERS).reduce((text, { url }) => text.replaceAll(`<a href="${url}`, `<a rel="nofollow" href="${url}`), html);
+}
+
 function readArticle(file: string): Article {
   const slug = file.replace(/\.md$/, "");
   const [, head, text] = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(readFileSync(join(FOLDER, file), "utf8")) ?? [];
@@ -39,7 +46,7 @@ function readArticle(file: string): Article {
 
   if (!parsed.success) throw new Error(`content/blog/${file}: ${z.prettifyError(parsed.error)}`);
 
-  return { ...parsed.data, slug, updated: parsed.data.updated ?? parsed.data.published, html: marked.parse(text, { async: false }) };
+  return { ...parsed.data, slug, updated: parsed.data.updated ?? parsed.data.published, html: withoutCredit(marked.parse(text, { async: false })) };
 }
 
 /** Every file in content/blog is a published article, newest first. */

@@ -1,6 +1,5 @@
 import Link from "next/link";
 
-import { SisterLink } from "@/components/sister-link";
 import { NOT_AFFILIATED, SISTERS } from "@/lib/site";
 import { PUBLISHER } from "@/lib/structured-data";
 
@@ -11,12 +10,11 @@ export function SiteFooter({ updated }: { updated: string }) {
         <p>
           <b>{NOT_AFFILIATED}</b> “Faster” means faster at one named job, in one dated run, never faster in general. List of {updated}.
         </p>
-        <p>
-          {SISTERS.Blood.says}: <SisterLink to="Blood" />
-        </p>
-        <p>
-          {SISTERS.Rattle.says}: <SisterLink to="Rattle" />
-        </p>
+        {Object.values(SISTERS).map(({ name, live, says }) => (
+          <p key={name}>
+            {says}: {name} {live ? null : <small>(opening soon)</small>}
+          </p>
+        ))}
         <p className="foot-links">
           <a href="/data.json">data.json</a>
           <a href="/data.csv">data.csv</a>

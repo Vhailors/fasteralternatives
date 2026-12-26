@@ -41,6 +41,8 @@ MIT for the code, CC BY 4.0 for the list and our own timings (`data/LICENSE`, `D
 
 Every page and every pair made with Blood or Rattle names builtwithblood.com or madewithrattle.com. `SISTERS` in `src/lib/site.ts` holds both. builtwithblood.com is plain text while `live` is `false`: set it to `true` once that site answers.
 
+The footer names both sites without a link. Every other link to them carries `rel="nofollow"`: `SisterLink` and `src/lib/blog.ts` add it. An article links at most one of them, once.
+
 ## Entries and disputes
 
 The forms on the site are plain links to the public repository's issue forms, with the fields filled in through the address. The `id`s in `.github/ISSUE_TEMPLATE` and the field names in `src/components/dispute-form.tsx` and `src/app/add/page.tsx` must stay the same. The repository needs the labels `dispute` and `new pair`. If it ever stops being public, set `REPO_IS_PUBLIC` in `src/lib/site.ts` to `false`: the buttons then open the contact panel with the text filled in.
