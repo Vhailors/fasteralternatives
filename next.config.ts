@@ -26,6 +26,7 @@ const HEADERS = [
 
 const config: NextConfig = {
   poweredByHeader: false,
+  redirects: async () => [{ source: "/faster-than/rust", destination: "/languages/jobs/related-posts-all-cores", permanent: false }],
   images: { unoptimized: true },
   // A development server needs eval and a socket, so it goes without the policy.
   headers: async () => [

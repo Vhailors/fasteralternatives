@@ -1,4 +1,5 @@
 import { SisterLink } from "@/components/sister-link";
+import { Machine } from "@/components/machine";
 import { day, measured, times } from "@/lib/format";
 import { claimOf, leadOf, type Pair } from "@/lib/schema";
 import { TIMED_BY } from "@/lib/site";
@@ -36,6 +37,14 @@ export function PairFacts({ pair }: { pair: Pair }) {
           <SourceLink source={source} />
         </dd>
       </div>
+      {pair.slug === "eslint-oxlint" ? (
+        <div>
+          <dt>Rule coverage</dt>
+          <dd>
+            <a href="https://eslint.org/docs/latest/rules/no-restricted-syntax">ESLint syntax selectors</a> and <a href="https://oxc.rs/docs/guide/usage/linter/migrate-from-eslint.html">Oxlint’s migration guide</a>
+          </dd>
+        </div>
+      ) : null}
       {claim ? (
         <div>
           <dt>What its maker claims</dt>
@@ -59,7 +68,7 @@ export function PairFacts({ pair }: { pair: Pair }) {
       </div>
       <div>
         <dt>Machine</dt>
-        <dd>{pair.machine}</dd>
+        <dd><Machine machine={pair.machine} url={"url" in source ? source.url : undefined} /></dd>
       </div>
       <div>
         <dt>{pair.dateOf === "run" ? "Run on" : "Published on"}</dt>

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 
 import { Crumbs } from "@/components/crumbs";
 import { SisterLink } from "@/components/sister-link";
+import { Machine } from "@/components/machine";
 import { day, measured, times } from "@/lib/format";
 import { JOBS, NAMES, jobsThat, sourceOf, type Contender } from "@/lib/list";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -95,7 +96,7 @@ export default async function NamePage({ params }: Props) {
       <ul className="sources">
         {sources.map((source) => (
           <li key={source.slug}>
-            <a href={source.url}>{source.name}</a>, {day(source.date)}, {source.machine}. {source.note}
+            <a href={source.url}>{source.name}</a>, {source.dateOf === "published" ? "table published " : null}{day(source.date)}, <Machine machine={source.machine} url={source.url} />. {source.note}
           </li>
         ))}
       </ul>

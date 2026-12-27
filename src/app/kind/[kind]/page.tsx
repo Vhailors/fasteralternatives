@@ -48,7 +48,11 @@ export default async function KindPage({ params }: Props) {
       <Crumbs trail={[{ name: kind.name, path: `/kind/${kind.kind}` }]} />
       <JsonLd graph={[itemList(`Faster ${kind.about}`, pairs.map((pair) => ({ name: `${pair.replaces.name}: ${pair.faster.name}`, path: toolUrl(pair) })))]} />
       <h1>Faster {kind.about}</h1>
-      <p className="answer">What people use now, what outruns it, and at which job.</p>
+      <p className="answer">
+        {kind.kind === "3d"
+          ? "If your script starts Blender for every edit, Baku can save that startup time by keeping the scene open. We moved and resized one object out of 400, then saved the scene. The run tells you nothing about rendering speed or the time you would save if Blender already stays open."
+          : "What people use now, what outruns it, and at which job."}
+      </p>
       <PairList pairs={pairs} />
       {kind.kind === "languages" ? (
         <p className="chain">

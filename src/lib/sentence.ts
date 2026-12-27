@@ -17,11 +17,14 @@ export function pairOrigin(pair: Pair): string {
   return `${BY[pair.timedBy]}${pair.dateOf === "run" ? " on" : ", published on"} ${day(pair.date)}.${claim?.farApart ? ` Its maker claims ${times(claim.lead)}.` : ""}`;
 }
 
+export const jobSource = (source: Source) =>
+  source.dateOf === "published" ? `the ${source.name} table published on ${day(source.date)}` : `the ${source.name} run of ${day(source.date)}`;
+
 /** Who is ahead in one job against Rust, and by how much. */
 export function jobSentence(job: Job, source: Source): string {
   const best = bestOf(job);
   const numbers = `${measured(best.value, job.unit)} against ${measured(job.rust.value, job.unit)}`;
-  const run = `in the ${source.name} run of ${day(source.date)}`;
+  const run = `in ${jobSource(source)}`;
 
   if (best.verdict === "beaten") return `${best.name} is ${times(best.lead)} as fast as the best Rust entry: ${numbers}, ${run}.`;
 

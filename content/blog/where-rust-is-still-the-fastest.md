@@ -2,6 +2,10 @@
 title: Where is Rust still the fastest?
 description: Rust leads 12 of 85 measured jobs by at least 5%, and 11 of them are about answering web requests. Its widest lead is 1.53× at sending JSON over HTTP.
 published: 2026-12-24
+updated: 2026-12-27
+corrections:
+  - date: 2026-12-27
+    text: Added the hardware specification for HttpArena’s 64-core machine.
 answer: Rust leads 12 of the 85 jobs on this list by at least 5%, and 11 of those 12 are web server jobs. Its widest lead is at sending JSON over HTTP, where the Rust framework ntex answered 1.53 times as many requests as the next best entry.
 sources:
   - label: HttpArena, the results we read
@@ -16,7 +20,7 @@ This site lists what is faster than the tools you use, and Rust gets a whole [se
 
 ## Web servers
 
-HttpArena times web frameworks on a machine with 64 cores. In 11 of its 22 jobs the best Rust entry leads by 5% or more, and in every one of them that entry is ntex:
+HttpArena times web frameworks on a [Threadripper PRO 3995WX with 64 physical cores](https://github.com/http-arena/HttpArena/blob/cc45c09a9ef7313c7db405a27626ebf35eca0088/site/content/docs/hardware/_index.md#processor). In 11 of its 22 jobs the best Rust entry leads by 5% or more, and in every one of them that entry is ntex:
 
 - [JSON over HTTP](/languages/jobs/json-over-http): 1.53 times as many requests as the next best
 - [JSON over TLS](/languages/jobs/json-over-tls): 1.32 times

@@ -86,6 +86,7 @@ const Source = z.strictObject({
   /** The page a reader opens to see the run. */
   url: Link,
   date: Day,
+  dateOf: z.enum(["run", "published"]).optional(),
   machine: Text,
   licence: Text,
   note: Text.optional(),

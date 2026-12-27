@@ -27,33 +27,6 @@
       "catch": "Baku runs Blender 5.3 itself. Baku kept the scene open while the other script started Blender for each edit. If you already keep Blender open, this run cannot tell you how much time you would save. It did not measure rendering."
     },
     {
-      "slug": "rust-blood",
-      "kind": "languages",
-      "replaces": {
-        "name": "Rust",
-        "version": "1.100.1"
-      },
-      "faster": {
-        "name": "Blood",
-        "version": "0.0.19",
-        "madeWith": "Blood"
-      },
-      "job": "Match related posts, on all cores",
-      "unit": "ms",
-      "before": 453.18,
-      "after": 364.86,
-      "timedBy": "independent",
-      "machine": "OVHcloud, 8 virtual cores, Ubuntu 26.04",
-      "date": "2026-12-23",
-      "dateOf": "published",
-      "source": {
-        "name": "zupat/related_post_gen",
-        "url": "https://github.com/zupat/related_post_gen/blob/9adcb94fa4c50756446108e24d6a4a26cfe9995a/readme.md?plain=1#L134",
-        "licence": "MIT"
-      },
-      "catch": "On one core Rust is just ahead: 1.43 s against 1.44 s."
-    },
-    {
       "slug": "cargo-build-rattle",
       "kind": "languages",
       "replaces": {
@@ -129,7 +102,7 @@
         "name": "This site's own run",
         "run": "javascript-tools"
       },
-      "catch": "A small project: starting up is part of both times."
+      "catch": "ESLint can ban a syntax pattern with its built-in no-restricted-syntax rule. Oxlint 1.99.0 has no built-in equivalent under that name. Keep ESLint for those checks. Our 20 rules did not include it, and we timed a full pass, not a cached check after one edit."
     },
     {
       "slug": "prettier-oxfmt",
@@ -468,7 +441,7 @@
         "name": "Bun",
         "version": "1.5.0"
       },
-      "job": "Answer plain web requests",
+      "job": "Answer plain HTTP/1.1 requests over 4,096 connections",
       "unit": "requests/s",
       "before": 890397,
       "after": 2190017,
@@ -909,7 +882,7 @@
         "date": "2026-12-23",
         "machine": "Threadripper PRO 3995WX, 64 cores, Ubuntu 24.04",
         "licence": "MIT",
-        "note": "HttpArena shares its owner account with ioxide, a part some of the fastest entries are built on."
+        "note": "We compare standard builds in HttpArena’s flagship and emerging groups, using the fastest Rust framework for each job. A server handling fewer connections may never reach these rates. HttpArena shares its owner account with ioxide, a part some of the fastest entries are built on."
       },
       {
         "slug": "benchmarks-game",
@@ -943,7 +916,9 @@
         "url": "https://github.com/zupat/related_post_gen/blob/9adcb94fa4c50756446108e24d6a4a26cfe9995a/readme.md",
         "date": "2026-12-24",
         "machine": "OVHcloud, 8 virtual cores, Ubuntu 26.04",
-        "licence": "MIT"
+        "licence": "MIT",
+        "dateOf": "published",
+        "note": "Each program finds the five posts with the most tags in common for each post. The table adds processing times for 5,000, 20,000 and 60,000 posts, excluding file I/O. It leaves out special builds that assume a limit on tags. Different tag frequencies change how many matches each program must count."
       }
     ],
     "names": [

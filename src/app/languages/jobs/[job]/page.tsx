@@ -7,10 +7,11 @@ import { Crumbs } from "@/components/crumbs";
 import { DisputeForm } from "@/components/dispute-form";
 import { SisterLink } from "@/components/sister-link";
 import { jobRow } from "@/lib/dispute";
+import { Machine } from "@/components/machine";
 import { day, measured } from "@/lib/format";
 import { JOBS, NAMES, bestOf, sourceOf } from "@/lib/list";
 import { pageMetadata } from "@/lib/page-metadata";
-import { jobSentence } from "@/lib/sentence";
+import { jobSentence, jobSource } from "@/lib/sentence";
 
 export const dynamicParams = false;
 
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const best = bestOf(job);
   const source = sourceOf(job);
-  const description = `${job.name}: Rust ${measured(job.rust.value, job.unit)}, ${best.name} ${measured(best.value, job.unit)}. Compare all entries in the ${source.name} run of ${day(source.date)}.`;
+  const description = `${job.name}: Rust ${measured(job.rust.value, job.unit)}, ${best.name} ${measured(best.value, job.unit)}. Compare entries in ${jobSource(source)}.`;
 
   return pageMetadata({ title: `${job.name}: what is faster than Rust?`, description, path: `/languages/jobs/${job.slug}` });
 }
@@ -54,6 +55,11 @@ export default async function JobPage({ params }: Props) {
       />
       <h1>{job.name}</h1>
       <p className="answer">{jobSentence(job, source)}</p>
+      {source.slug === "related-posts" ? (
+        <p>
+          On 23 December 2026 the project posted <a href={`${source.repository}/commit/7760990288c220291cd98f8d091fd0b1ac2ee5f5`}>Rust results</a> and then updated <a href={`${source.repository}/commit/b777ffa8827abddd7b1dd488096a3c5a7dd74185`}>Blood separately</a>. The <a href={`${source.repository}/pull/625`}>24 December update</a> reran neither. We removed the Rust and Blood pair because the table does not show a joint run.
+        </p>
+      ) : null}
       <div className="pair-in">
         <div>
           <Bars unit={unit} bars={entries.map(({ name, value }) => ({ label: name, value }))} />
@@ -70,14 +76,14 @@ export default async function JobPage({ params }: Props) {
             </dd>
           </div>
           <div>
-            <dt>Date</dt>
+            <dt>{source.dateOf === "published" ? "Table published" : "Run on"}</dt>
             <dd>
               <time dateTime={source.date}>{day(source.date)}</time>
             </dd>
           </div>
           <div>
             <dt>Machine</dt>
-            <dd>{source.machine}</dd>
+            <dd><Machine machine={source.machine} url={source.url} /></dd>
           </div>
           <div>
             <dt>Terms of the source</dt>
@@ -95,6 +101,14 @@ export default async function JobPage({ params }: Props) {
               ))}
             </dd>
           </div>
+          {source.slug === "related-posts" ? (
+            <div className="wide">
+              <dt>Compiler versions</dt>
+              <dd>
+                <a href={`${source.repository}/blob/${source.commit}/dockerfiles/rust.Dockerfile`}>Rust build</a> and <a href={`${source.repository}/blob/${source.commit}/dockerfiles/blood.Dockerfile`}>Blood build</a>
+              </dd>
+            </div>
+          ) : null}
           {rust.entries ? (
             <div className="wide">
               <dt>Rust entries</dt>
