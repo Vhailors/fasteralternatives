@@ -5,6 +5,7 @@ import { SITE_NAME } from "@/lib/site";
 
 const PAGES = [
   { path: "/languages", name: "Languages" },
+  { path: "/claims", name: "Claim board" },
   { path: "/rules", name: "Rules" },
   { path: "/blog", name: "Blog" },
   { path: "/add", name: "Add or dispute" },

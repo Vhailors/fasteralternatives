@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...NAMES.map(({ slug }) => `/languages/${slug}`),
     ...JOBS.map(({ slug }) => `/languages/jobs/${slug}`),
     "/rules",
+    "/claims",
     "/add",
     "/check",
     "/blog",
