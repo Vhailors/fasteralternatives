@@ -26,7 +26,7 @@ export const NOT_AFFILIATED = "Not affiliated with any tool listed.";
 
 /** The two sister sites. A name becomes a link only once its site answers, so set `live` to true that day. */
 export const SISTERS = {
-  Blood: { name: "builtwithblood.com", url: "https://builtwithblood.com", live: false, says: "Tools rewritten in Blood" },
+  Blood: { name: "builtwithblood.com", url: "https://builtwithblood.com", live: true, says: "Tools rewritten in Blood" },
   Rattle: { name: "madewithrattle.com", url: "https://madewithrattle.com", live: true, says: "Apps built with Rattle" },
 } as const;
 
