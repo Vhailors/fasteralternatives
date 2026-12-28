@@ -3,6 +3,7 @@
   "pairs": [
     {
       "slug": "blender-baku",
+      "updated": "2026-12-28",
       "kind": "3d",
       "replaces": {
         "name": "Blender",
@@ -24,10 +25,11 @@
         "name": "This site's own run",
         "run": "blender-baku"
       },
-      "catch": "Baku runs Blender 5.3 itself. Baku kept the scene open while the other script started Blender for each edit. If you already keep Blender open, this run cannot tell you how much time you would save. It did not measure rendering."
+      "catch": "Baku runs Blender 5.3 itself. It kept the scene open while the other script started Blender for each edit. Keep Blender if you already edit an open scene. We found no evidence of a saving there and did not time rendering."
     },
     {
       "slug": "cargo-build-rattle",
+      "updated": "2026-12-28",
       "kind": "languages",
       "replaces": {
         "name": "cargo build",
@@ -55,6 +57,7 @@
     },
     {
       "slug": "lld-mold",
+      "updated": "2026-12-28",
       "kind": "languages",
       "replaces": {
         "name": "lld",
@@ -77,10 +80,11 @@
         "url": "https://github.com/rui314/mold/blob/acfb64d468e62d5bf5a27c24887fb6e4bd67c8e3/README.md?plain=1#L58",
         "licence": "MIT"
       },
-      "catch": "On an Apple M1 Ultra, wild links Clang 21 faster than mold."
+      "catch": "Keep lld if the only delay you need to cut is an incremental link after an edit. We found no lld win here, but this Chromium timing does not measure that case. In a separate test on an Apple M1 Ultra, wild linked Clang 21 faster than mold."
     },
     {
       "slug": "eslint-oxlint",
+      "updated": "2026-12-28",
       "kind": "javascript",
       "replaces": {
         "name": "ESLint",
@@ -106,6 +110,7 @@
     },
     {
       "slug": "prettier-oxfmt",
+      "updated": "2026-12-28",
       "kind": "javascript",
       "replaces": {
         "name": "Prettier",
@@ -127,10 +132,11 @@
         "name": "This site's own run",
         "run": "javascript-tools"
       },
-      "catch": "The two do not print exactly the same code."
+      "catch": "Keep Prettier if a formatting change would obscure a code review. Oxfmt and Prettier can print different code. Check the diff on your own files before switching."
     },
     {
       "slug": "webpack-vite",
+      "updated": "2026-12-28",
       "kind": "javascript",
       "replaces": {
         "name": "webpack",
@@ -153,10 +159,11 @@
         "url": "https://github.com/rstackjs/build-tools-performance/blob/b1e197416d660a85f1e5a5f5531b8c643384f65a/README.md?plain=1#L51",
         "licence": "MIT"
       },
-      "catch": "Rsbuild starts its dev server sooner: 1.6 s against 8.9 s for Vite. The makers of Rsbuild ran this test."
+      "catch": "Keep webpack until you time a rebuild if most of your wait comes after an edit. This clean build does not tell us which rebuild is quicker. The makers of Rsbuild ran the test. Their dev server started in 1.6 s against 8.9 s for Vite."
     },
     {
       "slug": "svgo-fleam",
+      "updated": "2026-12-28",
       "kind": "javascript",
       "replaces": {
         "name": "SVGO",
@@ -180,16 +187,19 @@
         "run": "svgo-fleam"
       },
       "claim": {
+        "date": "2026-12-23",
+        "dateOf": "run",
         "name": "regueiroangel/fleam",
         "url": "https://github.com/regueiroangel/fleam/blob/4f9f3934e5c5cfdafb8add768856b4294eab84e7/docs/benchmarks.md?plain=1#L9",
         "licence": "MIT",
         "before": 12770,
         "after": 800
       },
-      "catch": "Its maker counted 218 pictures that change visibly, as many as with SVGO."
+      "catch": "In the maker’s 23 December 2026 test, fleam and SVGO each changed 218 pictures visibly. That count is not from our smaller collection. Check the rendered pictures before replacing the originals."
     },
     {
       "slug": "playwright-bloodwright",
+      "updated": "2026-12-28",
       "kind": "javascript",
       "replaces": {
         "name": "Playwright",
@@ -217,6 +227,7 @@
     },
     {
       "slug": "react-solid",
+      "updated": "2026-12-25",
       "kind": "browser",
       "replaces": {
         "name": "React",
@@ -242,6 +253,7 @@
     },
     {
       "slug": "react-glory",
+      "updated": "2026-12-25",
       "kind": "browser",
       "replaces": {
         "name": "React",
@@ -267,6 +279,7 @@
     },
     {
       "slug": "vue-solid",
+      "updated": "2026-12-25",
       "kind": "browser",
       "replaces": {
         "name": "Vue",
@@ -292,6 +305,7 @@
     },
     {
       "slug": "vue-glory",
+      "updated": "2026-12-25",
       "kind": "browser",
       "replaces": {
         "name": "Vue",
@@ -317,6 +331,7 @@
     },
     {
       "slug": "svelte-solid",
+      "updated": "2026-12-25",
       "kind": "browser",
       "replaces": {
         "name": "Svelte",
@@ -342,6 +357,7 @@
     },
     {
       "slug": "pip-uv",
+      "updated": "2026-12-28",
       "kind": "python",
       "replaces": {
         "name": "pip",
@@ -364,10 +380,11 @@
         "url": "https://github.com/tryalan-ai/bpip/blob/2c30c4bdbd46b87ab9ab783a5b34944530ccbc42/README.md?plain=1#L74",
         "licence": "MIT"
       },
-      "catch": "With bytecode the lead falls to 6.5 times. The maker of bpip ran this test."
+      "catch": "Keep pip if you install into a fresh environment without a package cache and need evidence of a saving there. This repeat install skips downloads. With bytecode the lead falls to 6.5 times. The maker of bpip ran this test."
     },
     {
       "slug": "uv-bpip",
+      "updated": "2026-12-28",
       "kind": "python",
       "replaces": {
         "name": "uv",
@@ -391,6 +408,8 @@
         "run": "uv-bpip"
       },
       "claim": {
+        "date": "2026-12-23",
+        "dateOf": "published",
         "name": "tryalan-ai/bpip",
         "url": "https://github.com/tryalan-ai/bpip/blob/2c30c4bdbd46b87ab9ab783a5b34944530ccbc42/README.md?plain=1#L74",
         "licence": "MIT",
@@ -401,6 +420,7 @@
     },
     {
       "slug": "pandas-polars",
+      "updated": "2026-12-28",
       "kind": "python",
       "replaces": {
         "name": "pandas",
@@ -423,10 +443,11 @@
         "url": "https://github.com/duckdblabs/db-benchmark/blob/8bcbaa3bd952a14a236b2fe42dc3c3aea486c6fd/time.csv",
         "licence": "MPL-2.0"
       },
-      "catch": "pandas has not run there since this day. The makers of DuckDB run the benchmark."
+      "catch": "Keep pandas if your work is mostly reading small files. These ten groupings on 100 million rows do not measure that wait. DuckDB’s makers ran the test. The table has no newer pandas run than this one for version 2.2.3."
     },
     {
       "slug": "polars-duckdb",
+      "updated": "2026-12-28",
       "kind": "python",
       "replaces": {
         "name": "Polars",
@@ -449,6 +470,8 @@
         "run": "polars-duckdb"
       },
       "claim": {
+        "date": "2026-11-07",
+        "dateOf": "run",
         "name": "duckdblabs/db-benchmark",
         "url": "https://github.com/duckdblabs/db-benchmark/blob/8bcbaa3bd952a14a236b2fe42dc3c3aea486c6fd/time.csv",
         "licence": "MPL-2.0",
@@ -459,6 +482,7 @@
     },
     {
       "slug": "jinja2-btmpl",
+      "updated": "2026-12-28",
       "kind": "python",
       "replaces": {
         "name": "Jinja2",
@@ -486,6 +510,7 @@
     },
     {
       "slug": "nodejs-bun",
+      "updated": "2026-12-28",
       "kind": "servers",
       "replaces": {
         "name": "Node.js",
@@ -513,6 +538,7 @@
     },
     {
       "slug": "express-fastify",
+      "updated": "2026-12-24",
       "kind": "servers",
       "replaces": {
         "name": "Express",
@@ -540,6 +566,7 @@
     },
     {
       "slug": "flask-fastapi",
+      "updated": "2026-12-24",
       "kind": "servers",
       "replaces": {
         "name": "Flask",
@@ -567,6 +594,7 @@
     },
     {
       "slug": "spring-boot-quarkus",
+      "updated": "2026-12-24",
       "kind": "servers",
       "replaces": {
         "name": "Spring Boot",
@@ -594,6 +622,7 @@
     },
     {
       "slug": "grep-ripgrep",
+      "updated": "2026-12-28",
       "kind": "command-line",
       "replaces": {
         "name": "grep",
@@ -616,16 +645,19 @@
         "run": "grep-ripgrep"
       },
       "claim": {
+        "date": "2024-01-03",
+        "dateOf": "published",
         "name": "BurntSushi/ripgrep",
         "url": "https://github.com/BurntSushi/ripgrep/blob/ec5b085980a704c78b66e2bee88bd943c51db6c7/README.md?plain=1#L69-L71",
         "licence": "Unlicense or MIT",
         "before": 674,
         "after": 63
       },
-      "catch": "By its maker’s numbers the lead falls to 2.1 times with a pattern that has no fixed text."
+      "catch": "Keep grep for a script that reads one stream unless you time that case too. We searched a directory tree and checked that both tools printed the same 450 lines. In the maker’s test without fixed text in the pattern, the lead falls to 2.1 times."
     },
     {
       "slug": "find-fd",
+      "updated": "2026-12-28",
       "kind": "command-line",
       "replaces": {
         "name": "find",
@@ -648,6 +680,8 @@
         "run": "find-fd"
       },
       "claim": {
+        "date": "2023-12-19",
+        "dateOf": "published",
         "name": "sharkdp/fd",
         "url": "https://github.com/sharkdp/fd/blob/5c8c8050820e7d52294023dacbf1b93b8be119ca/README.md?plain=1#L367-L377",
         "licence": "MIT or Apache-2.0",
@@ -658,6 +692,7 @@
     },
     {
       "slug": "jq-rjq",
+      "updated": "2026-12-28",
       "kind": "command-line",
       "replaces": {
         "name": "jq",
@@ -681,6 +716,8 @@
         "run": "jq-rjq"
       },
       "claim": {
+        "date": "2026-12-19",
+        "dateOf": "published",
         "name": "AnshulDesai/rjq",
         "url": "https://github.com/AnshulDesai/rjq/blob/a248455f8abeb69638139f10387354e9dd29180a/README.md?plain=1#L150",
         "licence": "MIT",
@@ -691,6 +728,7 @@
     },
     {
       "slug": "gitleaks-gitleaks-blood",
+      "updated": "2026-12-28",
       "kind": "command-line",
       "replaces": {
         "name": "gitleaks",
@@ -714,6 +752,8 @@
         "run": "gitleaks-blood"
       },
       "claim": {
+        "date": "2026-12-23",
+        "dateOf": "published",
         "name": "Siemko/gitleaks-blood",
         "url": "https://github.com/Siemko/gitleaks-blood/blob/5f44f1dea1e26999182e77935ce80d4ac3ac7ae9/README.md?plain=1#L140",
         "licence": "MIT",
@@ -724,6 +764,7 @@
     },
     {
       "slug": "detect-secrets-bloody-secrets",
+      "updated": "2026-12-28",
       "kind": "command-line",
       "replaces": {
         "name": "detect-secrets",
@@ -747,16 +788,19 @@
         "run": "detect-secrets"
       },
       "claim": {
+        "date": "2026-12-24",
+        "dateOf": "published",
         "name": "FuturixAI-and-Quantum-Works/bloody-secrets",
         "url": "https://github.com/FuturixAI-and-Quantum-Works/bloody-secrets/blob/7f97ee48fc3f02f6b6bda26f0f32fa763be6ad0a/README.md?plain=1#L70",
         "licence": "MIT",
         "before": 111600,
         "after": 50
       },
-      "catch": "Tested on Linux only."
+      "catch": "Our run used Linux and one worker. Both tools reported matches in the same 99 files. This timing does not tell you how many secrets either tool would miss in another project."
     },
     {
       "slug": "jmeter-oximeter",
+      "updated": "2026-12-28",
       "kind": "command-line",
       "replaces": {
         "name": "JMeter",
@@ -784,6 +828,7 @@
     },
     {
       "slug": "tree-bloodtree",
+      "updated": "2026-12-28",
       "kind": "command-line",
       "replaces": {
         "name": "tree",
@@ -811,6 +856,7 @@
     },
     {
       "slug": "libdeflate-rattle-zlib",
+      "updated": "2026-12-24",
       "kind": "files-and-data",
       "replaces": {
         "name": "libdeflate",
@@ -838,6 +884,7 @@
     },
     {
       "slug": "gzip-gz",
+      "updated": "2026-12-28",
       "kind": "files-and-data",
       "replaces": {
         "name": "gzip",
@@ -861,16 +908,19 @@
         "run": "gzip-gz"
       },
       "claim": {
+        "date": "2026-12-20",
+        "dateOf": "published",
         "name": "babang1da/rattle-gz",
         "url": "https://github.com/babang1da/rattle-gz/blob/4b127cf4c39483db863986807f01e09c52ed793c/README.md?plain=1#L80",
         "licence": "MIT",
         "before": 1433,
         "after": 642
       },
-      "catch": "By its maker’s numbers libdeflate unpacks a JSON file 19% faster."
+      "catch": "On a different file, 26 MB of GitHub JSON, the maker measured 0.053 s for libdeflate and 0.066 s for gz. That is a win for libdeflate, not a comparison with GNU gzip."
     },
     {
       "slug": "zlib-zstd",
+      "updated": "2026-12-28",
       "kind": "files-and-data",
       "replaces": {
         "name": "zlib",
@@ -893,6 +943,8 @@
         "run": "zlib-zstd"
       },
       "claim": {
+        "date": "2025-02-19",
+        "dateOf": "published",
         "name": "facebook/zstd",
         "url": "https://github.com/facebook/zstd/blob/c9d3af9ed0fa28b674270616c17e732e2ffcd8eb/README.md?plain=1#L44-L46",
         "licence": "BSD or GPL-2.0",
@@ -903,6 +955,7 @@
     },
     {
       "slug": "md5-xxh3",
+      "updated": "2026-12-28",
       "kind": "files-and-data",
       "replaces": {
         "name": "MD5",
@@ -925,6 +978,8 @@
         "run": "md5-xxh3"
       },
       "claim": {
+        "date": "2026-09-18",
+        "dateOf": "published",
         "name": "Cyan4973/xxHash",
         "url": "https://github.com/Cyan4973/xxHash/blob/c1662dea71f54061666d806767b5a7556fbfa20b/README.md?plain=1#L30-L48",
         "licence": "BSD-2-Clause",
@@ -935,6 +990,7 @@
     },
     {
       "slug": "rapidjson-simdjson",
+      "updated": "2026-12-28",
       "kind": "files-and-data",
       "replaces": {
         "name": "RapidJSON",
@@ -957,6 +1013,8 @@
         "run": "rapidjson-simdjson"
       },
       "claim": {
+        "date": "2026-10-04",
+        "dateOf": "published",
         "name": "simdjson/simdjson",
         "url": "https://github.com/simdjson/simdjson/blob/d809a72c15b21f1bea31da08134e5c7f66abf836/README.md?plain=1#L154",
         "licence": "Apache-2.0 or MIT",
@@ -967,6 +1025,7 @@
     },
     {
       "slug": "meilisearch-bsearch",
+      "updated": "2026-12-28",
       "kind": "files-and-data",
       "replaces": {
         "name": "Meilisearch",

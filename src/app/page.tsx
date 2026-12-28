@@ -1,6 +1,9 @@
+import Link from "next/link";
+
 import { Directory } from "@/components/directory";
 import { JsonLd } from "@/components/json-ld";
-import { LIST, NAMES, PAIRS, TOOLS, toolUrl } from "@/lib/list";
+import { day, measured } from "@/lib/format";
+import { LIST, NAMES, PAIRS, TOOLS } from "@/lib/list";
 import { pageMetadata } from "@/lib/page-metadata";
 import { DATA_LICENCE, DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import { PUBLISHER, itemList } from "@/lib/structured-data";
@@ -10,6 +13,8 @@ const TITLE = `${SITE_NAME}: what outruns the tools you use`;
 export const metadata = { ...pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/" }), title: { absolute: TITLE } };
 
 export default function Home() {
+  const example = PAIRS.find(({ slug }) => slug === "find-fd");
+
   return (
     <>
       <JsonLd
@@ -31,7 +36,7 @@ export default function Home() {
           },
           itemList(
             "Tools with a faster alternative",
-            PAIRS.map((pair) => ({ name: `${pair.replaces.name}: ${pair.faster.name}`, path: toolUrl(pair) })),
+            TOOLS.map(({ name, slug }) => ({ name, path: `/faster-than/${slug}` })),
           ),
         ]}
       />
@@ -42,10 +47,10 @@ export default function Home() {
             Faster <br />
             alternatives
           </h1>
-          <p>{TOOLS.length} tools you may use today, and what outruns each one</p>
+          <p>{example ? `${example.faster.name} took ${measured(example.after, example.unit)} and ${example.replaces.name} ${measured(example.before, example.unit)} to ${example.job.toLowerCase()}.` : `What outruns ${TOOLS.length} tools, job by job`}</p>
         </div>
       </div>
-      <p className="wrap scope">Each lead applies to one job. If your work differs, check the run before switching tools. A faster build, for example, says nothing about how fast the program runs.</p>
+      <p className="wrap scope">{example ? <><Link href="/faster-than/find">Search results and setup</Link> ({day(example.date)}). </> : null}Each lead applies to one job. If your work differs, check the run before switching tools. A faster build, for example, says nothing about how fast the program runs.</p>
       <Directory pairs={PAIRS} names={NAMES.map(({ slug, name, wins }) => ({ slug, name, wins: wins.length }))} />
     </>
   );

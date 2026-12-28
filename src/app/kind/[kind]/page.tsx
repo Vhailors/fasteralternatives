@@ -6,8 +6,9 @@ import { Crumbs } from "@/components/crumbs";
 import { JsonLd } from "@/components/json-ld";
 import { PairList } from "@/components/pair-list";
 import { listed } from "@/lib/format";
-import { NAMES, PAIRS, toolUrl } from "@/lib/list";
+import { NAMES, PAIRS, TOOLS, toolUrl } from "@/lib/list";
 import { pageMetadata } from "@/lib/page-metadata";
+import { pairOrigin } from "@/lib/sentence";
 import { KINDS } from "@/lib/site";
 import { itemList } from "@/lib/structured-data";
 
@@ -42,11 +43,12 @@ export default async function KindPage({ params }: Props) {
 
   if (!kind) notFound();
   const pairs = pairsOf(kind.kind);
+  const tools = TOOLS.filter((tool) => tool.kind === kind.kind);
 
   return (
     <article className="page wrap">
       <Crumbs trail={[{ name: kind.name, path: `/kind/${kind.kind}` }]} />
-      <JsonLd graph={[itemList(`Faster ${kind.about}`, pairs.map((pair) => ({ name: `${pair.replaces.name}: ${pair.faster.name}`, path: toolUrl(pair) })))]} />
+      {tools.length > 1 ? <JsonLd graph={[itemList(`Faster ${kind.about}`, tools.map(({ name, slug }) => ({ name, path: `/faster-than/${slug}` })))]} /> : null}
       <h1>Faster {kind.about}</h1>
       <p className="answer">
         {kind.kind === "3d"
@@ -54,6 +56,16 @@ export default async function KindPage({ params }: Props) {
           : "What people use now, what outruns it, and at which job."}
       </p>
       <PairList pairs={pairs} />
+      <section className="text">
+        <h2>When the result may change</h2>
+        <ul>
+          {pairs.map((pair) => (
+            <li key={pair.slug}>
+              <Link href={`${toolUrl(pair)}#${pair.slug}`}>{pair.replaces.name} and {pair.faster.name}</Link>: {pair.catch} {pairOrigin(pair)}
+            </li>
+          ))}
+        </ul>
+      </section>
       {kind.kind === "languages" ? (
         <p className="chain">
           {NAMES.length} languages and frameworks beat Rust in three jobs or more: <Link href="/languages">see which, and at what</Link>.

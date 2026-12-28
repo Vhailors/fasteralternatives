@@ -14,7 +14,7 @@ const BY = { independent: "People who make neither tool timed it", maker: "Its o
 export function pairOrigin(pair: Pair): string {
   const claim = claimOf(pair);
 
-  return `${BY[pair.timedBy]}${pair.dateOf === "run" ? " on" : ", published on"} ${day(pair.date)}.${claim?.farApart ? ` Its maker claims ${times(claim.lead)}.` : ""}`;
+  return `${BY[pair.timedBy]}${pair.dateOf === "run" ? " on" : ", published on"} ${day(pair.date)}.${claim ? ` Maker’s ${claim.farApart ? `claim of ${times(claim.lead)}` : "comparison"}, ${claim.dateOf === "run" ? "timed" : "published"} on ${day(claim.date)}.` : ""}`;
 }
 
 export const jobSource = (source: Source) =>

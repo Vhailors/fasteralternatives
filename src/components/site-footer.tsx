@@ -16,6 +16,7 @@ export function SiteFooter({ updated }: { updated: string }) {
           </p>
         ))}
         <p className="foot-links">
+          <Link href="/dataset">Dataset guide</Link>
           <a href="/data.json">data.json</a>
           <a href="/data.csv">data.csv</a>
           <a href="/feed.xml">Feed</a>

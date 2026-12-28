@@ -16,7 +16,7 @@ export function GET() {
       link: toolUrl(pair),
       title: `${pair.replaces.name}: ${pair.faster.name}, ${times(leadOf(pair))}`,
       summary: `${pairSentence(pair)} ${pairOrigin(pair)}`,
-      date: pair.date,
+      date: pair.updated,
     })),
   ].toSorted((a, b) => b.date.localeCompare(a.date));
 

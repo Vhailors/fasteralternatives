@@ -13,6 +13,7 @@ import { day, listed, measured, slugOf, times } from "@/lib/format";
 import { PAIRS, TOOLS, type Tool } from "@/lib/list";
 import { pageMetadata } from "@/lib/page-metadata";
 import { leadOf, type Pair } from "@/lib/schema";
+import { RUNS } from "@/lib/runs";
 import { pairSentence } from "@/lib/sentence";
 import { KINDS, SITE_URL, TIMED_BY } from "@/lib/site";
 
@@ -39,13 +40,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const alternatives = listed(tool.pairs.map(({ faster }) => faster.name));
   const title = `${tool.name} vs ${alternatives}: benchmark results`;
   const { job, faster, after, before, unit, date, dateOf } = first;
-  const description = `${job}: ${faster.name} ${measured(after, unit)}, ${tool.name} ${measured(before, unit)}. ${dateOf === "run" ? "Timed" : "Published"} on ${day(date)}. See the run and its limits.`;
+  const description = `${job}: ${faster.name} ${measured(after, unit)}, ${tool.name} ${measured(before, unit)}. ${dateOf === "run" ? "Timed" : "Published"} on ${day(date)}. See limits.`;
 
   return pageMetadata({ title, description, path: pathOf(tool) });
 }
 
 function PairSection({ pair, path }: { pair: Pair; path: string }) {
   const { replaces, faster, unit } = pair;
+  const { source } = pair;
+  const run = "run" in source ? RUNS.find(({ slug }) => slug === source.run) : undefined;
   const badge = `[![${faster.name}: ${times(leadOf(pair))} as fast as ${replaces.name}](${SITE_URL}/badge/${pair.slug}.svg)](${SITE_URL}${path})`;
 
   return (
@@ -71,6 +74,16 @@ function PairSection({ pair, path }: { pair: Pair; path: string }) {
           <p>{better(unit)}</p>
           <h3>Where it does not win</h3>
           <p>{pair.catch}</p>
+          {run && pair.kind !== "browser" ? (
+            <>
+              <h3>What went into the timing</h3>
+              <p>{run.job}</p>
+              {run.results.filter(({ tool }) => tool === replaces.name || tool === faster.name).map((result) => (
+                <p key={result.tool}>{result.tool}: {result.all.length} measurements, from {measured(result.lowest, unit)} to {measured(result.highest, unit)}. The bar shows the median.</p>
+              ))}
+              <Link href={`/runs/${run.slug}`}>Read every measurement and the scripts</Link>
+            </>
+          ) : null}
         </div>
         <div>
           <PairFacts pair={pair} />

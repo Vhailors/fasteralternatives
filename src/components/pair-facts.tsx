@@ -37,11 +37,23 @@ export function PairFacts({ pair }: { pair: Pair }) {
           <SourceLink source={source} />
         </dd>
       </div>
+      {pair.slug === "blender-baku" ? (
+        <div>
+          <dt>Blender inside Baku</dt>
+          <dd><a href="https://github.com/anomalyco/baku/blob/v0.7.5/tools/build-blender.sh#L2-L5">Baku 0.7.5 build recipe</a></dd>
+        </div>
+      ) : null}
+      {pair.slug === "prettier-oxfmt" ? (
+        <div>
+          <dt>Output differences</dt>
+          <dd><a href="https://oxc.rs/docs/guide/usage/formatter/migrate-from-prettier.html">Oxfmt’s guide to switching from Prettier</a></dd>
+        </div>
+      ) : null}
       {pair.slug === "eslint-oxlint" ? (
         <div>
           <dt>Rule coverage</dt>
           <dd>
-            <a href="https://eslint.org/docs/latest/rules/no-restricted-syntax">ESLint syntax selectors</a> and <a href="https://oxc.rs/docs/guide/usage/linter/migrate-from-eslint.html">Oxlint’s migration guide</a>
+            <a href="https://eslint.org/docs/latest/rules/no-restricted-syntax">ESLint syntax selectors</a>, <a href="https://oxc.rs/docs/guide/usage/linter/rules.html">Oxlint’s built-in rule list</a> and <a href="https://oxc.rs/docs/guide/usage/linter/migrate-from-eslint.html">migration guide</a>
           </dd>
         </div>
       ) : null}
@@ -54,7 +66,7 @@ export function PairFacts({ pair }: { pair: Pair }) {
                 {times(claim.lead)}, {measured(claim.after, unit)} against {measured(claim.before, unit)}. We measured {times(leadOf(pair))}.{" "}
               </>
             ) : null}
-            <a href={claim.url}>{claim.name}</a>, {claim.licence}
+            <a href={claim.url}>{claim.name}</a>, {claim.licence}. {claim.dateOf === "run" ? "Timed" : "Published"} on <time dateTime={claim.date}>{day(claim.date)}</time>.
           </dd>
         </div>
       ) : null}

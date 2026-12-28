@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { better } from "@/components/bars";
 import { Crumbs } from "@/components/crumbs";
 import { PairList } from "@/components/pair-list";
 import { day, measured } from "@/lib/format";
+import { toolUrl } from "@/lib/list";
 import { pageMetadata } from "@/lib/page-metadata";
 import { RUNS, pairsOfRun, type Run } from "@/lib/runs";
 
@@ -101,6 +103,14 @@ export default async function RunPage({ params }: Props) {
             <li key={note}>{note}</li>
           ))}
         </ul>
+        {pairs.length > 0 && run.slug !== "browser-frameworks" ? (
+          <>
+            <h2>What the comparison leaves out</h2>
+            {pairs.map((pair) => (
+              <p key={pair.slug}><Link href={`${toolUrl(pair)}#${pair.slug}`}>{pair.replaces.name} and {pair.faster.name}</Link>: {pair.catch}{pair.claim ? <> <a href={pair.claim.url}>Maker’s comparison</a>, {pair.claim.dateOf === "run" ? "timed" : "published"} on {day(pair.claim.date)}.</> : null}</p>
+            ))}
+          </>
+        ) : null}
         <h2>Every number</h2>
         <details className="dispute">
           <summary>All of them, in {run.unit}</summary>

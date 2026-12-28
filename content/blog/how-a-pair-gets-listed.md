@@ -2,7 +2,10 @@
 title: How does a pair of tools get on this list?
 description: One job, one dated run on one machine, both versions, a link and a lead of at least 5%. What each rule is for, and how one of them caught our own mistake.
 published: 2026-12-24
-updated: 2026-12-25
+updated: 2026-12-28
+corrections:
+  - date: 2026-12-28
+    text: We said the find and fd row lacked versions and a machine. Our 25 December run records both.
 answer: A pair gets listed when both tools did the same job in the same dated run, on one machine, with a public link, and the faster one led by at least 5%. The row also has to say where the faster tool does not win.
 sources:
   - label: db-benchmark, the file with every timed run
@@ -25,7 +28,7 @@ In the run they share, of 10 February 2025, pandas needed 152 seconds and Polars
 
 ## Versions, a machine and a date
 
-Tools change. A number without a version cannot be repeated, and a number without a date gets old without telling anyone. When a source does not name them, we do not guess: the row reads “not stated”, and you can weigh it accordingly. The row for [find and fd](/faster-than/find) has no versions and no machine, and it says so.
+Tools change. A number without a version cannot be repeated, and a number without a date gets old without telling anyone. When a source does not name them, we do not guess: the row reads “not stated”, and you can weigh it accordingly. For [find and fd](/faster-than/find), our [25 December 2026 run](/runs/find-fd) records find 4.10.0 and fd 10.5.2 on a rented virtual computer with eight Intel Xeon cores.
 
 ## At least 5%
 

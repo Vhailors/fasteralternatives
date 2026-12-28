@@ -5,9 +5,10 @@ import { notFound } from "next/navigation";
 import { Bars, better } from "@/components/bars";
 import { Crumbs } from "@/components/crumbs";
 import { DisputeForm } from "@/components/dispute-form";
+import { JobContext } from "@/components/job-context";
+import { Machine } from "@/components/machine";
 import { SisterLink } from "@/components/sister-link";
 import { jobRow } from "@/lib/dispute";
-import { Machine } from "@/components/machine";
 import { day, measured } from "@/lib/format";
 import { JOBS, NAMES, bestOf, sourceOf } from "@/lib/list";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -126,6 +127,7 @@ export default async function JobPage({ params }: Props) {
         </dl>
       </div>
       {source.note ? <p>{source.note}</p> : null}
+      <JobContext job={job} />
       <DisputeForm id="dispute" about={job.name} row={jobRow(job, source)} />
       <nav className="kinds" aria-label="Names in this job">
         {NAMES.filter(({ name }) => results.some((result) => result.name === name)).map(({ slug, name }) => (

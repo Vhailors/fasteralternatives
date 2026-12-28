@@ -8,7 +8,7 @@ import { SiteStrip } from "@/components/site-strip";
 import { VisitCounter } from "@/components/visit-counter";
 import { day } from "@/lib/format";
 import { LIST } from "@/lib/list";
-import { DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+import { DESCRIPTION, REPO_URL, SITE_NAME, SITE_URL } from "@/lib/site";
 import { PUBLISHER, WEBSITE_ID } from "@/lib/structured-data";
 
 import "./styles.css";
@@ -31,7 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <JsonLd
           graph={[
-            { "@type": "WebSite", "@id": WEBSITE_ID, url: `${SITE_URL}/`, name: SITE_NAME, alternateName: "fasteralternatives.com", description: DESCRIPTION, inLanguage: "en", publisher: { "@id": PUBLISHER["@id"] } },
+            { "@type": "WebSite", "@id": WEBSITE_ID, url: `${SITE_URL}/`, name: SITE_NAME, sameAs: [REPO_URL], alternateName: "fasteralternatives.com", description: DESCRIPTION, inLanguage: "en", publisher: { "@id": PUBLISHER["@id"] } },
             PUBLISHER,
           ]}
         />
