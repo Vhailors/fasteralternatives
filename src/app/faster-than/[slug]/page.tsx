@@ -9,11 +9,14 @@ import { PairFacts } from "@/components/pair-facts";
 import { PairList } from "@/components/pair-list";
 import { PairRace } from "@/components/pair-race";
 import { TimeBack } from "@/components/time-back";
+import { SavePicture } from "@/components/save-picture";
 import { badgeLayout } from "@/lib/badge";
 import { pairRow } from "@/lib/dispute";
 import { day, listed, measured, slugOf, times } from "@/lib/format";
 import { PAIRS, TOOLS, type Tool } from "@/lib/list";
 import { pageMetadata } from "@/lib/page-metadata";
+import { posterFor } from "@/lib/poster";
+import { FORMATS } from "@/lib/draw-poster";
 import { leadOf, type Pair } from "@/lib/schema";
 import { RUNS } from "@/lib/runs";
 import { pairSentence } from "@/lib/sentence";
@@ -44,7 +47,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { job, faster, after, before, unit, date, dateOf } = first;
   const description = `${job}: ${faster.name} ${measured(after, unit)}, ${tool.name} ${measured(before, unit)}. ${dateOf === "run" ? "Timed" : "Published"} on ${day(date)}. See limits.`;
 
-  return pageMetadata({ title, description, path: pathOf(tool) });
+  const { url, alt } = posterFor(first);
+  const { width, height } = FORMATS.Link;
+
+  return pageMetadata({ title, description, path: pathOf(tool), image: { url, alt, width, height } });
 }
 
 function PairSection({ pair, path }: { pair: Pair; path: string }) {
@@ -102,6 +108,7 @@ function PairSection({ pair, path }: { pair: Pair; path: string }) {
           <code className="copy">{badge}</code>
         </div>
       </details>
+      <SavePicture poster={posterFor(pair)} />
     </section>
   );
 }

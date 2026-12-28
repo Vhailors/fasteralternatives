@@ -12,3 +12,4 @@ playwright-report
 next-env.d.ts
 
 /blog-release/
+/public/posters/

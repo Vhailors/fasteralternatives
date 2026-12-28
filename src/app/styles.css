@@ -962,3 +962,37 @@ html:has(.contact[open]) {
     font-size: 21px;
   }
 }
+
+.poster {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: start;
+  gap: 24px;
+  padding: 8px 0 24px;
+}
+
+.poster canvas {
+  width: 100%;
+  height: auto;
+  justify-self: center;
+  border: 3px solid var(--ink);
+}
+
+.poster > div {
+  display: grid;
+  gap: 14px;
+}
+
+.poster button {
+  flex: 1;
+}
+
+@media (max-width: 760px) {
+  .poster {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .poster .order button {
+    padding-inline: 5px;
+  }
+}

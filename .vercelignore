@@ -18,3 +18,4 @@ blog-release/**
 !blog-release/fasteralternatives/*-*-*/files/public/
 !blog-release/fasteralternatives/*-*-*/files/public/art/
 !blog-release/fasteralternatives/*-*-*/files/public/art/**
+public/posters/
