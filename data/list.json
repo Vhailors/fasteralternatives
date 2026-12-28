@@ -855,6 +855,118 @@
       "catch": "With folder sizes or JSON output the lead is only 4%, too close to call."
     },
     {
+      "slug": "apkanalyzer-biopsy",
+      "updated": "2026-12-28",
+      "kind": "command-line",
+      "replaces": {
+        "name": "apkanalyzer",
+        "version": "24.0 on Java 17"
+      },
+      "faster": {
+        "name": "biopsy",
+        "version": "not stated",
+        "madeWith": "Blood"
+      },
+      "job": "Estimate the download size of the 7 MB Aegis APK",
+      "unit": "ms",
+      "before": 718,
+      "after": 78,
+      "timedBy": "maker",
+      "machine": "MacBook, Apple M4 Max, 14 cores",
+      "date": "2026-12-27",
+      "dateOf": "published",
+      "source": {
+        "name": "AhmetSIRIM/biopsy",
+        "url": "https://github.com/AhmetSIRIM/biopsy/blob/927b6ff5fbc9ce34f213fc4b2941d1091d8b182e/README.md?plain=1#L79",
+        "licence": "MIT"
+      },
+      "catch": "Both tools returned the same size. The maker took the median of ten runs after one warmup. biopsy used 3.4 cores on average against 1.8 for apkanalyzer, so expect a smaller gain with fewer cores."
+    },
+    {
+      "slug": "fastfetch-bloodfetch",
+      "updated": "2026-12-28",
+      "kind": "command-line",
+      "replaces": {
+        "name": "Fastfetch",
+        "version": "2.73.1"
+      },
+      "faster": {
+        "name": "BloodFetch",
+        "version": "1.2.0",
+        "madeWith": "Blood"
+      },
+      "job": "Print a Linux system summary without a configuration file",
+      "unit": "ms",
+      "before": 6.18,
+      "after": 1.17,
+      "timedBy": "maker",
+      "machine": "CachyOS, Intel Core i5-11400H, GeForce RTX 3050 Mobile",
+      "date": "2026-12-27",
+      "dateOf": "published",
+      "source": {
+        "name": "MehmetCanWT/bloodfetch",
+        "url": "https://github.com/MehmetCanWT/bloodfetch/blob/da1834ce46c9dfa85a449066443811c8eacceb83/README.md?plain=1#L42",
+        "licence": "MIT"
+      },
+      "catch": "The maker ran each tool 25 times after three warmups. Each tool chose its own default fields. With its cache off, BloodFetch took 3.74 ms."
+    },
+    {
+      "slug": "remotion-scar",
+      "updated": "2026-12-28",
+      "kind": "command-line",
+      "replaces": {
+        "name": "Remotion",
+        "version": "4.0.550, tuned"
+      },
+      "faster": {
+        "name": "Scar",
+        "version": "not stated",
+        "madeWith": "Blood"
+      },
+      "job": "Render ten seconds of 1,200 moving dots in H.264",
+      "unit": "ms",
+      "before": 5450,
+      "after": 2490,
+      "timedBy": "maker",
+      "machine": "AMD EPYC, 8 cores, 16 GB of memory",
+      "date": "2026-12-23",
+      "dateOf": "run",
+      "source": {
+        "name": "OxFrancesco/scar",
+        "url": "https://github.com/OxFrancesco/scar/blob/0ceb18a1d53da0a4cc0bb6bebe21515fe48d23ac/bench/duel/results/8-cores/report.md?plain=1#L12",
+        "licence": "MIT"
+      },
+      "catch": "The maker timed Scar under its old name, Blotion. These medians exclude building Scar and bundling Remotion. The pictures were close, not identical (SSIM 0.9947). Scar runs no scripts in HTML layers."
+    },
+    {
+      "slug": "sqlglot-flowscope",
+      "updated": "2026-12-28",
+      "kind": "files-and-data",
+      "replaces": {
+        "name": "SQLGlot",
+        "version": "30.41.0 with the C extension"
+      },
+      "faster": {
+        "name": "FlowScope",
+        "version": "commit be8a208",
+        "madeWith": "Blood"
+      },
+      "job": "Parse 121 PostgreSQL statements from 108 files in memory",
+      "unit": "ms",
+      "before": 31.25,
+      "after": 4.93,
+      "timedBy": "maker",
+      "machine": "Linux, AMD Ryzen AI Max+ 395, CPython 3.13.11",
+      "date": "2026-12-28",
+      "dateOf": "run",
+      "source": {
+        "name": "pondpilot/flowscope",
+        "url": "https://github.com/pondpilot/flowscope/blob/79ac84cf5d4c6e1a38ec734b3c14758f8e18e421/README.md?plain=1#L218",
+        "licence": "Apache-2.0"
+      },
+      "catch": "The maker took the median of seven runs after one warmup, excluding startup and file reads. The parsers build different syntax trees. Code that expects SQLGlot nodes needs changes."
+    },
+    {
       "slug": "libdeflate-rattle-zlib",
       "updated": "2026-12-24",
       "kind": "files-and-data",
