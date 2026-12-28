@@ -1,0 +1,52 @@
+.race {
+  container-type: inline-size;
+  margin: 0;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.race figcaption { font-size: 20px; }
+.race > em { font-size: clamp(25px, 3.6cqw, 36px); line-height: 1.05; }
+.board { border: 3px solid; background: var(--lit); }
+.lane { padding: 10px 12px 0; border-bottom: 3px solid; }
+.label { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-weight: 700; }
+.label em { font-size: 27px; line-height: 1.1; }
+.track { position: relative; height: clamp(78px, 11cqw, 104px); margin-right: 14px; }
+.track::after {
+  content: "";
+  position: absolute;
+  inset: 0 -14px 0 auto;
+  width: 14px;
+  background: conic-gradient(var(--ink) 25%, white 0 50%, var(--ink) 0 75%, white 0) 0 0 / 14px 14px;
+  border-left: var(--rule);
+}
+.track img { position: absolute; bottom: 9px; width: clamp(92px, 17cqw, 168px); height: auto; }
+.lane:first-child img { width: clamp(130px, 27cqw, 268px); }
+.track div { position: absolute; bottom: 0; height: 9px; background: var(--ink); width: 100%; transform-origin: left; }
+.board[data-bars="true"] .track { height: 46px; }
+.board[data-bars="true"] img { display: none; }
+.board[data-bars="true"] .track div { height: 34px; bottom: 6px; }
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 16px;
+  padding: 10px 12px;
+}
+.footer em { font-size: 42px; line-height: 1; min-width: 2.8em; font-variant-numeric: tabular-nums; }
+.footer button { font-weight: 700; padding: 9px 12px; }
+.footer > button, .options button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.footer > button { font-size: 19px; padding: 12px 16px; min-width: 136px; }
+.footer > button:disabled { opacity: 0.55; cursor: default; }
+.options { display: flex; flex-wrap: wrap; border: 3px solid; background: var(--paper); }
+.options button { flex: 1 0 auto; }
+.options button:hover { text-decoration: underline; }
+.tally { display: flex; flex-wrap: wrap; gap: 6px 9px; font-size: 26px; }
+.tally svg { stroke: currentColor; stroke-width: 5; fill: none; overflow: visible; }
+
+@media (scripting: none) {
+  .footer > button, .options { display: none; }
+}

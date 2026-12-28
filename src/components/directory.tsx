@@ -107,6 +107,7 @@ export function Directory({ pairs, names }: Props) {
             A to Z
           </button>
         </div>
+        <Link className="look-add" href="/check">Project check</Link>
         <Link className="look-add" href="/add">
           Add a pair
         </Link>

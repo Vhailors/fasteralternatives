@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { TOOL_NAMES } from "./tool-names.ts";
 
 // The shape of data/list.json. `pnpm build` and `pnpm check-list` stop at an entry that does not fit:
 // one without a version, a date, a machine or a source, or one whose lead is under the margin.
@@ -60,6 +61,7 @@ const Pair = z
     /** The public entry of an open dispute. The row says so until it is settled. */
     dispute: Link.optional(),
   })
+  .refine((pair) => TOOL_NAMES.has(pair.replaces.name), { error: "Add the file and command names for Project check", path: ["replaces", "name"] })
   .refine((pair) => leadOf(pair) >= MARGIN, { error: `The lead is under ${MARGIN}, so it is too close to call`, path: ["after"] })
   .refine((pair) => !pair.claim || pair.timedBy === "us", { error: "A maker's claim stands beside a run of our own only", path: ["claim"] });
 

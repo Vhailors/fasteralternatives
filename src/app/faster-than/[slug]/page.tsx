@@ -7,6 +7,7 @@ import { Crumbs } from "@/components/crumbs";
 import { DisputeForm } from "@/components/dispute-form";
 import { PairFacts } from "@/components/pair-facts";
 import { PairList } from "@/components/pair-list";
+import { PairRace } from "@/components/pair-race";
 import { TimeBack } from "@/components/time-back";
 import { badgeLayout } from "@/lib/badge";
 import { pairRow } from "@/lib/dispute";
@@ -62,6 +63,7 @@ function PairSection({ pair, path }: { pair: Pair; path: string }) {
           Somebody disputes this row. <a href={pair.dispute}>Read the dispute</a>
         </p>
       ) : null}
+      <PairRace pair={pair} />
       <div className="pair-in">
         <div>
           <p className="answer">{pairSentence(pair)}</p>
