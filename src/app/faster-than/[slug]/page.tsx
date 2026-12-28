@@ -7,6 +7,7 @@ import { Crumbs } from "@/components/crumbs";
 import { DisputeForm } from "@/components/dispute-form";
 import { PairFacts } from "@/components/pair-facts";
 import { PairList } from "@/components/pair-list";
+import { TimeBack } from "@/components/time-back";
 import { badgeLayout } from "@/lib/badge";
 import { pairRow } from "@/lib/dispute";
 import { day, listed, measured, slugOf, times } from "@/lib/format";
@@ -90,6 +91,7 @@ function PairSection({ pair, path }: { pair: Pair; path: string }) {
           <p className="who">{TIMED_BY[pair.timedBy].long}</p>
         </div>
       </div>
+      {unit === "ms" ? <TimeBack pair={pair} /> : null}
       <DisputeForm id={`dispute-${pair.slug}`} about={`${replaces.name} to ${faster.name}`} row={pairRow(pair)} />
       <details className="dispute">
         <summary>Show this lead in a README</summary>
