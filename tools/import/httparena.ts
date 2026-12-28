@@ -31,7 +31,7 @@ const JOBS = new Map([
 /** Each entry's shown name and version. The version is the one its build file under frameworks/ pins at this commit. */
 const ENTRIES = new Map([
   ["genhttp-ioxide", { name: "GenHTTP on ioxide", version: ".NET 11, ioxide 0.37.764" }],
-  ["genhttp", { name: "GenHTTP", version: "11.3.0, .NET 11" }],
+  ["genhttp", { name: "GenHTTP", version: "11.4.0, .NET 11" }],
   ["genhttp-kestrel", { name: "GenHTTP on Kestrel", version: ".NET 11" }],
   ["boring", { name: "GenHTTP on boring", version: ".NET 11" }],
   ["aspnet-minimal + nginx", { name: "ASP.NET Core", version: ".NET 11, behind nginx" }],
@@ -49,7 +49,7 @@ const ENTRIES = new Map([
   ["ntex", { name: "ntex", version: "4.13" }],
   ["mq-bridge", { name: "mq-bridge", version: "2.1.0" }],
   ["rama", { name: "rama", version: "0.5" }],
-  ["tako", { name: "tako", version: "2.7.1" }],
+  ["tako", { name: "tako", version: "2.8.1" }],
   ["trillium", { name: "trillium", version: "1" }],
 ]);
 

@@ -11,6 +11,9 @@ const VERSIONS = new Map([
 
 const RUST = "rustc 1.100.1";
 
+/** The project times this as a baseline and leaves it out of its own fastest times. */
+const BASELINE = "x86-64 Assembly";
+
 /** "Blood Concurrent" and "C# Concurrent (JIT)" are builds of Blood and C#. */
 const languageOf = (label: string) => label.replace(/ Concurrent/, "").replace(/ \(.*/, "");
 
@@ -43,7 +46,7 @@ export async function relatedPosts(source: Source): Promise<Omit<Job, "slug">[]>
   const readme = await read(source, source.path);
 
   return TABLES.map(({ name, heading }) => {
-    const times = table(readme, heading);
+    const times = table(readme, heading).filter((row) => row.label !== BASELINE);
 
     const rust = need(
       times.find((row) => languageOf(row.label) === "Rust"),
