@@ -95,7 +95,7 @@ export default function Rules() {
           ))}
         </ul>
         <p>
-          Some projects publish timings without terms that allow reuse. Their numbers are not copied here. The list was last read against its sources on {day(LIST.updated)}, and all of it is open to download as <a href="/data.json">data.json</a> or <a href="/data.csv">data.csv</a>. Reuse it with a link to this site, under <a href={DATA_LICENCE.url}>{DATA_LICENCE.name}</a>.
+          Some projects publish timings without terms that allow reuse. Their numbers are not copied here. The list last changed on {day(LIST.updated)}, and all of it is open to download as <a href="/data.json">data.json</a> or <a href="/data.csv">data.csv</a>. Reuse it with a link to this site, under <a href={DATA_LICENCE.url}>{DATA_LICENCE.name}</a>.
         </p>
 
         <h2>Names and pictures</h2>

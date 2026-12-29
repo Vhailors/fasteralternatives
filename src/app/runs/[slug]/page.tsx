@@ -117,6 +117,10 @@ export default async function RunPage({ params }: Props) {
           <pre>{run.results.map(({ tool, version, part, all }) => `${[part, tool, version].filter(Boolean).join(", ")}: ${all.join(" ")}`).join("\n")}</pre>
         </details>
         <h2>Repeat it</h2>
+        <p>To repeat this job alone, choose an empty work folder and run these commands from the repository root on a machine with Docker:</p>
+        <pre>{`data/runs/all.sh setup WORK ${run.slug}\ndata/runs/all.sh run WORK ${run.slug}`}</pre>
+        <p>Replace WORK with the same folder in both commands. Setup downloads the versions in {run.slug}/setup.sh. The second command runs {run.slug}/run.py in that container and writes the measurements under WORK/results. Leave the machine idle. The script stops if other work uses more than 5% of the processor during its initial check.</p>
+        <p>Compare the middle values first. The lowest and highest values show how far individual attempts varied. Expand the list under “Every number” to check whether a single unusual attempt accounts for an extreme.</p>
         {run.files.map(({ name, text }) => (
           <details key={name} className="dispute">
             <summary>{name}</summary>

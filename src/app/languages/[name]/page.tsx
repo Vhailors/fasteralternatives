@@ -45,6 +45,7 @@ export default async function NamePage({ params }: Props) {
 
   if (!contender) notFound();
   const { slug, name, kind, language, wins } = contender;
+  const closest = wins.at(-1);
   const sources = [...new Set(wins.map(({ job }) => sourceOf(job)))];
 
   return (
@@ -92,6 +93,13 @@ export default async function NamePage({ params }: Props) {
           </tbody>
         </table>
       </div>
+      {closest ? (
+        <section className="text">
+          <h2>Which win was closest?</h2>
+          <p>Among these wins, the smallest lead was {times(closest.lead)} at <Link href={`/languages/jobs/${closest.job.slug}`}>{closest.job.name}</Link>. {name} recorded {measured(closest.value, closest.job.unit)} against {measured(closest.job.rust.value, closest.job.unit)} for Rust. {closest.job.unit === "ms" ? "Divide the Rust time by the shorter time to check the ratio." : "Divide the higher request rate by the Rust rate to check the ratio."} We use the original values before rounding the display.</p>
+          <p>Open the job to see which other entries finished ahead of Rust. A win here means beating Rust by at least 5%, not necessarily finishing first in the source table.</p>
+        </section>
+      ) : null}
       <h2 className="bar-title">Who timed it</h2>
       <ul className="sources">
         {sources.map((source) => (

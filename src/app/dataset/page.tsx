@@ -19,7 +19,8 @@ export default function Dataset() {
       <h1>Free software benchmark dataset</h1>
       <p className="answer">Download <Link href="/data.csv" prefetch={false} download>{PAIRS.length} tool pairs as CSV</Link> or <Link href="/data.json" prefetch={false} download>the full list as JSON</Link>, including {JOBS.length} jobs against Rust. Both files are free, with no sign-in. List of {day(LIST.updated)}.</p>
       <div className="text">
-        <h2>Which benchmark directory fits your question?</h2>
+        <h2>What does this download cover?</h2>
+        <p><Link href="/software-benchmark-directory">Compare benchmark directories</Link> if you need more than the winning pairs.</p>
         <p>Use {SITE_NAME} to find a replacement for a tool you already use. Each CSV row puts two measurements from one run on the same machine side by side. We only list leads of at least 5%, so you cannot use the file to calculate how often a tool wins.</p>
         <p>For results beyond those wins, start with the original tables. Our <Link href="/languages">Rust comparisons</Link> keep the best alternative and entries ahead of Rust. They do not include every slower program.</p>
         <ul>

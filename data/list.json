@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "pairs": [
     {
       "slug": "blender-baku",
-      "updated": "2026-12-28",
+      "updated": "2026-12-29",
       "kind": "3d",
       "replaces": {
         "name": "Blender",
@@ -25,7 +25,13 @@
         "name": "This site's own run",
         "run": "blender-baku"
       },
-      "catch": "Baku runs Blender 5.3 itself. It kept the scene open while the other script started Blender for each edit. Keep Blender if you already edit an open scene. We found no evidence of a saving there and did not time rendering."
+      "catch": "Blender can run an existing Python edit script directly. Baku’s scripting language does not accept arbitrary Python, so the same edit needs a rewrite. Baku keeps Blender 5.3 open between edits. We timed a fresh Blender launch for each change, not interactive editing or rendering.",
+      "references": [
+        {
+          "name": "Baku scripting limits",
+          "url": "https://github.com/anomalyco/baku/blob/v0.7.5/README.md"
+        }
+      ]
     },
     {
       "slug": "cargo-build-rattle",
@@ -57,7 +63,7 @@
     },
     {
       "slug": "lld-mold",
-      "updated": "2026-12-28",
+      "updated": "2026-12-29",
       "kind": "languages",
       "replaces": {
         "name": "lld",
@@ -80,7 +86,17 @@
         "url": "https://github.com/rui314/mold/blob/acfb64d468e62d5bf5a27c24887fb6e4bd67c8e3/README.md?plain=1#L58",
         "licence": "MIT"
       },
-      "catch": "Keep lld if the only delay you need to cut is an incremental link after an edit. We found no lld win here, but this Chromium timing does not measure that case. In a separate test on an Apple M1 Ultra, wild linked Clang 21 faster than mold."
+      "catch": "For Windows builds, lld has a complete PE/COFF linker with PDB debug information support. mold still labels its Windows linker beta. The Chromium timing does not measure Windows debug builds.",
+      "references": [
+        {
+          "name": "LLVM linker support",
+          "url": "https://lld.llvm.org/"
+        },
+        {
+          "name": "mold platform status",
+          "url": "https://github.com/rui314/mold/blob/acfb64d468e62d5bf5a27c24887fb6e4bd67c8e3/README.md"
+        }
+      ]
     },
     {
       "slug": "eslint-oxlint",
@@ -136,7 +152,7 @@
     },
     {
       "slug": "webpack-vite",
-      "updated": "2026-12-28",
+      "updated": "2026-12-29",
       "kind": "javascript",
       "replaces": {
         "name": "webpack",
@@ -159,7 +175,13 @@
         "url": "https://github.com/rstackjs/build-tools-performance/blob/b1e197416d660a85f1e5a5f5531b8c643384f65a/README.md?plain=1#L51",
         "licence": "MIT"
       },
-      "catch": "Keep webpack until you time a rebuild if most of your wait comes after an edit. This clean build does not tell us which rebuild is quicker. The makers of Rsbuild ran the test. Their dev server started in 1.6 s against 8.9 s for Vite."
+      "catch": "webpack used less peak memory for the dashboard’s development server without a cache: 880.6 MiB against 1,469.9 MiB for Vite. That advantage reversed for the clean production build. The makers of Rsbuild measured both.",
+      "references": [
+        {
+          "name": "Development and build memory",
+          "url": "https://github.com/rstackjs/build-tools-performance/blob/b1e197416d660a85f1e5a5f5531b8c643384f65a/README.md?plain=1#L55-L75"
+        }
+      ]
     },
     {
       "slug": "svgo-fleam",
@@ -357,7 +379,7 @@
     },
     {
       "slug": "pip-uv",
-      "updated": "2026-12-28",
+      "updated": "2026-12-29",
       "kind": "python",
       "replaces": {
         "name": "pip",
@@ -380,7 +402,17 @@
         "url": "https://github.com/tryalan-ai/bpip/blob/2c30c4bdbd46b87ab9ab783a5b34944530ccbc42/README.md?plain=1#L74",
         "licence": "MIT"
       },
-      "catch": "Keep pip if you install into a fresh environment without a package cache and need evidence of a saving there. This repeat install skips downloads. With bytecode the lead falls to 6.5 times. The maker of bpip ran this test."
+      "catch": "pip can install packages into your user site with --user when Python allows it. uv does not support that flag. The maker of bpip timed repeat installs from cache, not downloads or a switch to a virtual environment.",
+      "references": [
+        {
+          "name": "pip user installs",
+          "url": "https://github.com/pypa/pip/blob/main/docs/html/user_guide.rst#user-installs"
+        },
+        {
+          "name": "uv compatibility with pip",
+          "url": "https://github.com/astral-sh/uv/blob/main/docs/pip/compatibility.md#--user-and-the-user-install-scheme"
+        }
+      ]
     },
     {
       "slug": "uv-bpip",
@@ -420,7 +452,7 @@
     },
     {
       "slug": "pandas-polars",
-      "updated": "2026-12-28",
+      "updated": "2026-12-29",
       "kind": "python",
       "replaces": {
         "name": "pandas",
@@ -443,7 +475,17 @@
         "url": "https://github.com/duckdblabs/db-benchmark/blob/8bcbaa3bd952a14a236b2fe42dc3c3aea486c6fd/time.csv",
         "licence": "MPL-2.0"
       },
-      "catch": "Keep pandas if your work is mostly reading small files. These ten groupings on 100 million rows do not measure that wait. DuckDB’s makers ran the test. The table has no newer pandas run than this one for version 2.2.3."
+      "catch": "pandas can group rows directly by a level of a MultiIndex. If your region is an index level, for example, you can group by region without turning it into a column. Polars has no row index. DuckDB’s makers timed the groupings, not the work of converting an indexed table.",
+      "references": [
+        {
+          "name": "pandas groupby level",
+          "url": "https://pandas.pydata.org/pandas-docs/version/2.2/reference/api/pandas.DataFrame.groupby.html"
+        },
+        {
+          "name": "Polars guide for pandas users",
+          "url": "https://github.com/pola-rs/polars/blob/main/docs/source/user-guide/migration/pandas.md"
+        }
+      ]
     },
     {
       "slug": "polars-duckdb",
@@ -622,7 +664,7 @@
     },
     {
       "slug": "grep-ripgrep",
-      "updated": "2026-12-28",
+      "updated": "2026-12-29",
       "kind": "command-line",
       "replaces": {
         "name": "grep",
@@ -653,7 +695,17 @@
         "before": 674,
         "after": 63
       },
-      "catch": "Keep grep for a script that reads one stream unless you time that case too. We searched a directory tree and checked that both tools printed the same 450 lines. In the maker’s test without fixed text in the pattern, the lead falls to 2.1 times."
+      "catch": "GNU grep -E can match a repeated word with a backreference. The default ripgrep engine cannot; use a build with PCRE2 and the -P flag. Our kernel search needed no backreference. Both tools printed the same 450 lines.",
+      "references": [
+        {
+          "name": "GNU grep patterns",
+          "url": "https://man7.org/linux/man-pages/man1/grep.1.html"
+        },
+        {
+          "name": "ripgrep engine options",
+          "url": "https://github.com/BurntSushi/ripgrep/blob/16.0.0/README.md"
+        }
+      ]
     },
     {
       "slug": "find-fd",
@@ -800,7 +852,7 @@
     },
     {
       "slug": "jmeter-oximeter",
-      "updated": "2026-12-28",
+      "updated": "2026-12-29",
       "kind": "command-line",
       "replaces": {
         "name": "JMeter",
@@ -824,7 +876,13 @@
         "url": "https://github.com/QAInsights/oximeter/blob/760ef0fb7f55ad0a6a0e3e0987a5fdd18b848649/results/BENCHMARK_RESULTS.md?plain=1#L16-L18",
         "licence": "MIT"
       },
-      "catch": "A proof of concept that runs only part of what a JMeter plan can hold. Over HTTPS the lead falls to 2.2 times, and k6 is ahead of both."
+      "catch": "A proof of concept that runs only part of what a JMeter plan can hold. Over HTTPS the lead falls to 2.2 times, and k6 is ahead of both.",
+      "references": [
+        {
+          "name": "Oximeter status and supported test plans",
+          "url": "https://github.com/QAInsights/oximeter/blob/760ef0fb7f55ad0a6a0e3e0987a5fdd18b848649/README.md"
+        }
+      ]
     },
     {
       "slug": "tree-bloodtree",
@@ -912,7 +970,7 @@
     },
     {
       "slug": "remotion-scar",
-      "updated": "2026-12-28",
+      "updated": "2026-12-29",
       "kind": "command-line",
       "replaces": {
         "name": "Remotion",
@@ -928,7 +986,7 @@
       "before": 5450,
       "after": 2490,
       "timedBy": "maker",
-      "machine": "AMD EPYC, 8 cores, 16 GB of memory",
+      "machine": "AMD EPYC, 16 GB of memory. The report lists 8 CPUs for the run; setup lists 16.",
       "date": "2026-12-23",
       "dateOf": "run",
       "source": {
@@ -936,7 +994,21 @@
         "url": "https://github.com/OxFrancesco/scar/blob/0ceb18a1d53da0a4cc0bb6bebe21515fe48d23ac/bench/duel/results/8-cores/report.md?plain=1#L12",
         "licence": "MIT"
       },
-      "catch": "The maker timed Scar under its old name, Blotion. These medians exclude building Scar and bundling Remotion. The pictures were close, not identical (SSIM 0.9947). Scar runs no scripts in HTML layers."
+      "catch": "The maker timed Scar under its old name, Blotion. These medians exclude building Scar and bundling Remotion. The pictures were close, not identical (SSIM 0.9947). Scar runs no scripts in HTML layers.",
+      "references": [
+        {
+          "name": "Remotion version, date and Scar HTML limits",
+          "url": "https://github.com/OxFrancesco/scar/blob/0ceb18a1d53da0a4cc0bb6bebe21515fe48d23ac/README.md"
+        },
+        {
+          "name": "Scenes and timing method",
+          "url": "https://github.com/OxFrancesco/scar/blob/0ceb18a1d53da0a4cc0bb6bebe21515fe48d23ac/bench/duel/README.md"
+        },
+        {
+          "name": "Processor and setup times",
+          "url": "https://github.com/OxFrancesco/scar/blob/0ceb18a1d53da0a4cc0bb6bebe21515fe48d23ac/bench/duel/results/8-cores/setup.txt"
+        }
+      ]
     },
     {
       "slug": "sqlglot-flowscope",

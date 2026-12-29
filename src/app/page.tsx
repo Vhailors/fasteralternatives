@@ -47,10 +47,13 @@ export default function Home() {
             Faster <br />
             alternatives
           </h1>
-          <p>{example ? `${example.faster.name} took ${measured(example.after, example.unit)} and ${example.replaces.name} ${measured(example.before, example.unit)} to ${example.job.toLowerCase()}.` : `What outruns ${TOOLS.length} tools, job by job`}</p>
+          <p>A software benchmark directory comparing two tools on the same job, in one run on the same machine.</p>
         </div>
       </div>
-      <p className="wrap scope">{example ? <><Link href="/faster-than/find">Search results and setup</Link> ({day(example.date)}). </> : null}Each lead applies to one job. If your work differs, check the run before switching tools. A faster build, for example, says nothing about how fast the program runs.</p>
+      <p className="wrap scope">
+        {example ? <>{example.faster.name} took {measured(example.after, example.unit)} and {example.replaces.name} {measured(example.before, example.unit)} to {example.job.toLowerCase()}. <Link href="/faster-than/find">See the run from {day(example.date)}</Link>. </> : null}
+        Each lead applies to one job. <Link href="/software-benchmark-directory">Which benchmark directory fits your question?</Link>
+      </p>
       <Directory pairs={PAIRS} names={NAMES.map(({ slug, name, wins }) => ({ slug, name, wins: wins.length }))} />
     </>
   );

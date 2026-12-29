@@ -37,6 +37,12 @@ export function PairFacts({ pair }: { pair: Pair }) {
           <SourceLink source={source} />
         </dd>
       </div>
+      {pair.references?.map(({ name, url }) => (
+        <div key={url}>
+          <dt>Supporting source</dt>
+          <dd><a href={url}>{name}</a></dd>
+        </div>
+      ))}
       {pair.slug === "blender-baku" ? (
         <div>
           <dt>Blender inside Baku</dt>

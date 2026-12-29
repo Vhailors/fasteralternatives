@@ -56,6 +56,8 @@ const Pair = z
     ]),
     /** What the maker measured, once we timed the job ourselves. The row keeps the link, and both leads when they lie far apart. */
     claim: z.strictObject({ date: Day, dateOf: z.enum(["run", "published"]), name: Text, url: Link, licence: Text, before: z.number().positive(), after: z.number().positive() }).optional(),
+    /** Evidence for the setup and tradeoffs beyond the timing table. */
+    references: z.array(z.strictObject({ name: Text, url: Link })).optional(),
     /** Where it does not win. */
     catch: Text,
     /** The public entry of an open dispute. The row says so until it is settled. */
