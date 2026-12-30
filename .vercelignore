@@ -8,14 +8,22 @@ playwright-report
 *.tsbuildinfo
 # Only the publisher's disposable source tree contains these inputs.
 blog-release/**
-!blog-release/fasteralternatives/
-!blog-release/fasteralternatives/*-*-*/
-!blog-release/fasteralternatives/*-*-*/manifest.json
-!blog-release/fasteralternatives/*-*-*/files/
-!blog-release/fasteralternatives/*-*-*/files/content/
-!blog-release/fasteralternatives/*-*-*/files/content/blog/
-!blog-release/fasteralternatives/*-*-*/files/content/blog/*.md
-!blog-release/fasteralternatives/*-*-*/files/public/
-!blog-release/fasteralternatives/*-*-*/files/public/art/
-!blog-release/fasteralternatives/*-*-*/files/public/art/**
+# The CLI matches directory names without a trailing slash.
+!blog-release/fasteralternatives
+!blog-release/fasteralternatives/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]
+!blog-release/fasteralternatives/*/manifest.json
+!blog-release/fasteralternatives/*/files
+!blog-release/fasteralternatives/*/files/content
+!blog-release/fasteralternatives/*/files/content/blog
+!blog-release/fasteralternatives/*/files/content/blog/*.md
+!blog-release/fasteralternatives/*/files/public
+!blog-release/fasteralternatives/*/files/public/art
+# Nested art folders have no dots. The hook rejects extra files, including extensionless ones.
+!blog-release/fasteralternatives/*/files/public/art/**/[a-z0-9-]*
+blog-release/fasteralternatives/*/files/public/art/**/*.*
+!blog-release/fasteralternatives/*/files/public/art/**/*.png
+!blog-release/fasteralternatives/*/files/public/art/**/*.jpg
+!blog-release/fasteralternatives/*/files/public/art/**/*.jpeg
+!blog-release/fasteralternatives/*/files/public/art/**/*.webp
+!blog-release/fasteralternatives/*/files/public/art/**/*.avif
 public/posters/
