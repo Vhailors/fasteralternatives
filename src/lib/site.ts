@@ -7,7 +7,7 @@ export const SITE_URL = "https://fasteralternatives.com";
 /** The addresses that count visits. raijuna.com's list holds the same ones, and a preview is on neither. */
 export const LIVE_HOSTS: readonly string[] = ["fasteralternatives.com", "fasteralternatives.vercel.app"];
 
-export const HOME_TITLE = `${SITE_NAME}: software benchmark directory for developers`;
+export const HOME_TITLE = `${SITE_NAME}: software benchmark directory`;
 
 export const DESCRIPTION = "A software benchmark directory for developers. Compare two tools on one job, in one run on the same machine.";
 
