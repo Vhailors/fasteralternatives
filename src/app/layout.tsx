@@ -8,7 +8,7 @@ import { SiteStrip } from "@/components/site-strip";
 import { VisitCounter } from "@/components/visit-counter";
 import { day } from "@/lib/format";
 import { LIST } from "@/lib/list";
-import { DESCRIPTION, REPO_URL, SITE_NAME, SITE_URL } from "@/lib/site";
+import { DESCRIPTION, HOME_TITLE, REPO_URL, SITE_NAME, SITE_URL } from "@/lib/site";
 import { PUBLISHER, WEBSITE_ID } from "@/lib/structured-data";
 
 import "./styles.css";
@@ -19,7 +19,7 @@ const text = localFont({ src: "../fonts/archivo-narrow-var.woff2", weight: "400 
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: `${SITE_NAME}: what outruns the tools you use`, template: `%s | ${SITE_NAME}` },
+  title: { default: HOME_TITLE, template: `%s | ${SITE_NAME}` },
   description: DESCRIPTION,
 };
 

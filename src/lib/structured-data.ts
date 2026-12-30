@@ -11,7 +11,7 @@ export const PUBLISHER = {
   "@id": "https://www.raijuna.com/#organization",
   name: "Raijuna",
   url: "https://www.raijuna.com",
-  sameAs: ["https://bsky.app/profile/raijuna.bsky.social"],
+  sameAs: ["https://x.com/vhailors", "https://www.linkedin.com/in/dominik-raijuna-61549539b/", "https://bsky.app/profile/raijuna.bsky.social"],
 } satisfies SchemaNode;
 
 export const WEBSITE_ID = `${SITE_URL}/#website`;

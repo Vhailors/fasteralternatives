@@ -14,7 +14,7 @@ You can also change [`data/list.json`](data/list.json) in a pull request. `pnpm 
 pnpm install
 pnpm dev         # http://localhost:3131
 pnpm check-list  # is every entry complete?
-pnpm import-jobs # read the five sources of the languages section again
+pnpm import-jobs # read the sources of the languages section again
 pnpm gate        # every check
 ```
 

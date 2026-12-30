@@ -11,7 +11,7 @@ export function GET() {
     "",
     `> ${DESCRIPTION}`,
     "",
-    `“Faster” means faster at one named job, in one dated run, never faster in general. A pair needs a lead of at least 5%. ${NOT_AFFILIATED} Last read against its sources on ${LIST.updated}.`,
+    `“Faster” means faster at one named job, in one dated run, never faster in general. A pair needs a lead of at least 5%. ${NOT_AFFILIATED} List updated on ${LIST.updated}.`,
     "",
     `- [Rules and sources](${SITE_URL}/rules)`,
     `- [Free benchmark dataset and source comparison](${SITE_URL}/dataset)`,

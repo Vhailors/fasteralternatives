@@ -2,7 +2,7 @@ import { Machine } from "@/components/machine";
 import { day } from "@/lib/format";
 import { JOBS, SOURCES } from "@/lib/list";
 
-/** The five sources of the languages section, with what a reader should know about each. */
+/** The sources of the languages section, with what a reader should know about each. */
 export function SourceList() {
   return (
     <ul className="sources">

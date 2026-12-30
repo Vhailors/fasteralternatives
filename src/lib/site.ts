@@ -7,7 +7,9 @@ export const SITE_URL = "https://fasteralternatives.com";
 /** The addresses that count visits. raijuna.com's list holds the same ones, and a preview is on neither. */
 export const LIVE_HOSTS: readonly string[] = ["fasteralternatives.com", "fasteralternatives.vercel.app"];
 
-export const DESCRIPTION = "Look up a language, framework or tool you use and see what outruns it: one named job, both times, who timed it, and a link to the run.";
+export const HOME_TITLE = `${SITE_NAME}: software benchmark directory for developers`;
+
+export const DESCRIPTION = "A software benchmark directory for developers. Compare two tools on one job, in one run on the same machine.";
 
 /** Where people add pairs and dispute rows. */
 export const REPO_URL = "https://github.com/Vhailors/fasteralternatives";
@@ -39,7 +41,6 @@ export const KINDS: readonly { kind: Kind; name: string; about: string }[] = [
   { kind: "javascript", name: "JavaScript", about: "JavaScript tools" },
   { kind: "browser", name: "Browser frameworks", about: "browser frameworks" },
   { kind: "python", name: "Python", about: "Python tools" },
-  { kind: "servers", name: "Servers", about: "web servers and frameworks" },
   { kind: "command-line", name: "Command line", about: "command-line tools" },
   { kind: "files-and-data", name: "Files and data", about: "file formats and data libraries" },
 ];

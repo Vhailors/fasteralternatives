@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "pairs": [
     {
       "slug": "blender-baku",
@@ -63,7 +63,7 @@
     },
     {
       "slug": "lld-mold",
-      "updated": "2026-12-29",
+      "updated": "2026-12-30",
       "kind": "languages",
       "replaces": {
         "name": "lld",
@@ -86,11 +86,11 @@
         "url": "https://github.com/rui314/mold/blob/acfb64d468e62d5bf5a27c24887fb6e4bd67c8e3/README.md?plain=1#L58",
         "licence": "MIT"
       },
-      "catch": "For Windows builds, lld has a complete PE/COFF linker with PDB debug information support. mold still labels its Windows linker beta. The Chromium timing does not measure Windows debug builds.",
+      "catch": "On 30 December 2026, LLVM listed PDB generation as supported in lld for Windows, while mold described its Windows linker as beta. The Chromium timing does not measure Windows debug builds.",
       "references": [
         {
           "name": "LLVM linker support",
-          "url": "https://lld.llvm.org/"
+          "url": "https://lld.llvm.org/windows_support.html"
         },
         {
           "name": "mold platform status",
@@ -379,7 +379,7 @@
     },
     {
       "slug": "pip-uv",
-      "updated": "2026-12-29",
+      "updated": "2026-12-30",
       "kind": "python",
       "replaces": {
         "name": "pip",
@@ -402,7 +402,7 @@
         "url": "https://github.com/tryalan-ai/bpip/blob/2c30c4bdbd46b87ab9ab783a5b34944530ccbc42/README.md?plain=1#L74",
         "licence": "MIT"
       },
-      "catch": "pip can install packages into your user site with --user when Python allows it. uv does not support that flag. The maker of bpip timed repeat installs from cache, not downloads or a switch to a virtual environment.",
+      "catch": "pip 26.1.2 can install packages into your user site with --user when Python allows it. uv 0.14.0 does not support that flag. The maker of bpip timed repeat installs from cache, not downloads or a switch to a virtual environment.",
       "references": [
         {
           "name": "pip user installs",
@@ -452,7 +452,7 @@
     },
     {
       "slug": "pandas-polars",
-      "updated": "2026-12-29",
+      "updated": "2026-12-30",
       "kind": "python",
       "replaces": {
         "name": "pandas",
@@ -475,7 +475,7 @@
         "url": "https://github.com/duckdblabs/db-benchmark/blob/8bcbaa3bd952a14a236b2fe42dc3c3aea486c6fd/time.csv",
         "licence": "MPL-2.0"
       },
-      "catch": "pandas can group rows directly by a level of a MultiIndex. If your region is an index level, for example, you can group by region without turning it into a column. Polars has no row index. DuckDB’s makers timed the groupings, not the work of converting an indexed table.",
+      "catch": "pandas 2.2.3 can group rows directly by a level of a MultiIndex. If your region is an index level, for example, you can group by region without turning it into a column. Polars 1.22.0 has no row index. DuckDB’s makers timed the groupings, not the work of converting an indexed table.",
       "references": [
         {
           "name": "pandas groupby level",
@@ -551,120 +551,8 @@
       "catch": "btmpl is a library for Blood programs, so a Python program cannot simply swap it in. On a single large table the lead is 8.3 times."
     },
     {
-      "slug": "nodejs-bun",
-      "updated": "2026-12-28",
-      "kind": "servers",
-      "replaces": {
-        "name": "Node.js",
-        "version": "26"
-      },
-      "faster": {
-        "name": "Bun",
-        "version": "1.5.0"
-      },
-      "job": "Answer plain HTTP/1.1 requests over 4,096 connections",
-      "unit": "requests/s",
-      "before": 890397,
-      "after": 2190017,
-      "timedBy": "independent",
-      "machine": "Threadripper PRO 3995WX, 64 cores",
-      "date": "2026-12-23",
-      "dateOf": "published",
-      "source": {
-        "name": "http-arena/HttpArena",
-        "url": "https://github.com/http-arena/HttpArena/blob/cc45c09a9ef7313c7db405a27626ebf35eca0088/site/data/results/bun.json",
-        "also": "https://github.com/http-arena/HttpArena/blob/cc45c09a9ef7313c7db405a27626ebf35eca0088/site/data/results/node.json",
-        "licence": "MIT"
-      },
-      "catch": "At a steady 10,000 requests a second both keep up."
-    },
-    {
-      "slug": "express-fastify",
-      "updated": "2026-12-24",
-      "kind": "servers",
-      "replaces": {
-        "name": "Express",
-        "version": "5.x, on Node.js 26"
-      },
-      "faster": {
-        "name": "Fastify",
-        "version": "5.x, on Node.js 26"
-      },
-      "job": "Answer plain web requests",
-      "unit": "requests/s",
-      "before": 525879,
-      "after": 737611,
-      "timedBy": "independent",
-      "machine": "Threadripper PRO 3995WX, 64 cores",
-      "date": "2026-12-23",
-      "dateOf": "published",
-      "source": {
-        "name": "http-arena/HttpArena",
-        "url": "https://github.com/http-arena/HttpArena/blob/cc45c09a9ef7313c7db405a27626ebf35eca0088/site/data/results/fastify.json",
-        "also": "https://github.com/http-arena/HttpArena/blob/cc45c09a9ef7313c7db405a27626ebf35eca0088/site/data/results/express.json",
-        "licence": "MIT"
-      },
-      "catch": "With compressed JSON Express is ahead: 51,498 against 49,030 a second."
-    },
-    {
-      "slug": "flask-fastapi",
-      "updated": "2026-12-24",
-      "kind": "servers",
-      "replaces": {
-        "name": "Flask",
-        "version": "3.1.3, on Python 3.13"
-      },
-      "faster": {
-        "name": "FastAPI",
-        "version": "0.136.0, on Python 3.13"
-      },
-      "job": "Answer plain web requests",
-      "unit": "requests/s",
-      "before": 77319,
-      "after": 298664,
-      "timedBy": "independent",
-      "machine": "Threadripper PRO 3995WX, 64 cores",
-      "date": "2026-12-23",
-      "dateOf": "published",
-      "source": {
-        "name": "http-arena/HttpArena",
-        "url": "https://github.com/http-arena/HttpArena/blob/cc45c09a9ef7313c7db405a27626ebf35eca0088/site/data/results/fastapi.json",
-        "also": "https://github.com/http-arena/HttpArena/blob/cc45c09a9ef7313c7db405a27626ebf35eca0088/site/data/results/flask.json",
-        "licence": "MIT"
-      },
-      "catch": "With compressed JSON the lead falls to 1.5 times."
-    },
-    {
-      "slug": "spring-boot-quarkus",
-      "updated": "2026-12-24",
-      "kind": "servers",
-      "replaces": {
-        "name": "Spring Boot",
-        "version": "4.0.5, on Java 25"
-      },
-      "faster": {
-        "name": "Quarkus",
-        "version": "4.0.1, on Java 25"
-      },
-      "job": "Answer plain web requests",
-      "unit": "requests/s",
-      "before": 259473,
-      "after": 1823824,
-      "timedBy": "independent",
-      "machine": "Threadripper PRO 3995WX, 64 cores",
-      "date": "2026-12-23",
-      "dateOf": "published",
-      "source": {
-        "name": "http-arena/HttpArena",
-        "url": "https://github.com/http-arena/HttpArena/blob/cc45c09a9ef7313c7db405a27626ebf35eca0088/site/data/results/quarkus-jvm.json",
-        "also": "https://github.com/http-arena/HttpArena/blob/cc45c09a9ef7313c7db405a27626ebf35eca0088/site/data/results/spring-boot.json",
-        "licence": "MIT"
-      },
-      "catch": "With compressed JSON the lead falls to 1.7 times."
-    },
-    {
       "slug": "grep-ripgrep",
-      "updated": "2026-12-29",
+      "updated": "2026-12-30",
       "kind": "command-line",
       "replaces": {
         "name": "grep",
@@ -695,7 +583,7 @@
         "before": 674,
         "after": 63
       },
-      "catch": "GNU grep -E can match a repeated word with a backreference. The default ripgrep engine cannot; use a build with PCRE2 and the -P flag. Our kernel search needed no backreference. Both tools printed the same 450 lines.",
+      "catch": "GNU grep 3.12 with -E can match a repeated word with a backreference. The default engine in ripgrep 16.0.0 cannot; use a build with PCRE2 and the -P flag. Our kernel search needed no backreference. Both tools printed the same 450 lines.",
       "references": [
         {
           "name": "GNU grep patterns",
@@ -1251,30 +1139,6 @@
         "note": "One person's project, run on one machine. It gives 50 of the jobs here."
       },
       {
-        "slug": "httparena",
-        "name": "HttpArena",
-        "repository": "https://github.com/http-arena/HttpArena",
-        "commit": "3ac680ccf916007f59b6ac64cdb870aef9d76641",
-        "path": "site/data/results",
-        "url": "https://github.com/http-arena/HttpArena/tree/3ac680ccf916007f59b6ac64cdb870aef9d76641/site/data/results",
-        "date": "2026-12-26",
-        "machine": "Threadripper PRO 3995WX, 64 cores, Ubuntu 24.04",
-        "licence": "MIT",
-        "note": "We compare standard builds in HttpArena’s flagship and emerging groups, using the fastest Rust framework for each job. A server handling fewer connections may never reach these rates. HttpArena shares its owner account with ioxide, a part some of the fastest entries are built on."
-      },
-      {
-        "slug": "benchmarks-game",
-        "name": "The Benchmarks Game",
-        "repository": "https://salsa.debian.org/benchmarksgame-team/benchmarksgame",
-        "commit": "28fe5cdc7e00df1702654a5a8aea6027bb3ce5f5",
-        "path": "public/data/data.csv",
-        "url": "https://benchmarksgame-team.pages.debian.net/benchmarksgame/",
-        "date": "2025-03-05",
-        "machine": "Intel i5-3330, 4 cores, Ubuntu 24.04",
-        "licence": "BSD 3-clause",
-        "note": "People send in the programs, so a job compares the best program someone wrote, not only the language."
-      },
-      {
         "slug": "speed-comparison",
         "name": "speed-comparison",
         "repository": "https://github.com/niklas-heer/speed-comparison",
@@ -1284,19 +1148,6 @@
         "date": "2026-12-21",
         "machine": "AMD EPYC virtual machine, 4 cores",
         "licence": "MIT"
-      },
-      {
-        "slug": "related-posts",
-        "name": "related_post_gen",
-        "repository": "https://github.com/zupat/related_post_gen",
-        "commit": "9adcb94fa4c50756446108e24d6a4a26cfe9995a",
-        "path": "readme.md",
-        "url": "https://github.com/zupat/related_post_gen/blob/9adcb94fa4c50756446108e24d6a4a26cfe9995a/readme.md",
-        "date": "2026-12-24",
-        "dateOf": "published",
-        "machine": "OVHcloud, 8 virtual cores, Ubuntu 26.04",
-        "licence": "MIT",
-        "note": "Each program finds the five posts with the most tags in common for each post. The table adds processing times for 5,000, 20,000 and 60,000 posts, excluding file I/O. It leaves out special builds that assume a limit on tags. Different tag frequencies change how many matches each program must count."
       }
     ],
     "names": [
@@ -1455,96 +1306,6 @@
         "name": "Zig",
         "kind": "language",
         "language": "Zig"
-      },
-      {
-        "slug": "araara",
-        "name": "araara",
-        "kind": "framework",
-        "language": "OCaml"
-      },
-      {
-        "slug": "asp-net-core",
-        "name": "ASP.NET Core",
-        "kind": "framework",
-        "language": "C#"
-      },
-      {
-        "slug": "bun-server",
-        "name": "Bun server",
-        "kind": "framework",
-        "language": "TypeScript"
-      },
-      {
-        "slug": "dusty",
-        "name": "dusty",
-        "kind": "framework",
-        "language": "Zig"
-      },
-      {
-        "slug": "flare",
-        "name": "Flare",
-        "kind": "framework",
-        "language": "Mojo"
-      },
-      {
-        "slug": "fulmine-js",
-        "name": "fulmine.js",
-        "kind": "framework",
-        "language": "JavaScript"
-      },
-      {
-        "slug": "genhttp",
-        "name": "GenHTTP",
-        "kind": "framework",
-        "language": "C#"
-      },
-      {
-        "slug": "genhttp-on-boring",
-        "name": "GenHTTP on boring",
-        "kind": "framework",
-        "language": "C#"
-      },
-      {
-        "slug": "genhttp-on-ioxide",
-        "name": "GenHTTP on ioxide",
-        "kind": "framework",
-        "language": "C#"
-      },
-      {
-        "slug": "genhttp-on-kestrel",
-        "name": "GenHTTP on Kestrel",
-        "kind": "framework",
-        "language": "C#"
-      },
-      {
-        "slug": "libuvcpp",
-        "name": "libuvcpp",
-        "kind": "framework",
-        "language": "C++"
-      },
-      {
-        "slug": "morojs",
-        "name": "MoroJS",
-        "kind": "framework",
-        "language": "JavaScript"
-      },
-      {
-        "slug": "paozhu",
-        "name": "paozhu",
-        "kind": "framework",
-        "language": "C++"
-      },
-      {
-        "slug": "php-fpm",
-        "name": "PHP-FPM",
-        "kind": "framework",
-        "language": "PHP"
-      },
-      {
-        "slug": "roadrunner",
-        "name": "Roadrunner",
-        "kind": "framework",
-        "language": "Erlang"
       }
     ],
     "jobs": [
@@ -3810,672 +3571,6 @@
         ]
       },
       {
-        "slug": "html-page-from-a-database",
-        "name": "HTML page from a database",
-        "source": "httparena",
-        "unit": "requests/s",
-        "rust": {
-          "version": "ntex 4.13",
-          "value": 206555,
-          "entries": 4
-        },
-        "results": [
-          {
-            "name": "dusty",
-            "version": "Zig 0.17.0",
-            "value": 210860
-          }
-        ]
-      },
-      {
-        "slug": "static-files-over-tls",
-        "name": "Static files over TLS",
-        "source": "httparena",
-        "unit": "requests/s",
-        "rust": {
-          "version": "tako 2.8.1",
-          "value": 1045049,
-          "entries": 6
-        },
-        "results": [
-          {
-            "name": "GenHTTP on ioxide",
-            "version": ".NET 11, ioxide 0.37.764",
-            "value": 972529
-          }
-        ]
-      },
-      {
-        "slug": "uneven-load-64-000-connections",
-        "name": "Uneven load, 64,000 connections",
-        "source": "httparena",
-        "unit": "requests/s",
-        "rust": {
-          "version": "mq-bridge 2.1.0",
-          "value": 1229451,
-          "entries": 5
-        },
-        "results": [
-          {
-            "name": "GenHTTP on ioxide",
-            "version": ".NET 11, ioxide 0.37.764",
-            "value": 3578682
-          },
-          {
-            "name": "MoroJS",
-            "version": "1.9, Node 26.13",
-            "value": 3345803
-          },
-          {
-            "name": "GenHTTP on boring",
-            "version": ".NET 11",
-            "value": 2881647
-          },
-          {
-            "name": "GenHTTP",
-            "version": "11.4.0, .NET 11",
-            "value": 2343489
-          },
-          {
-            "name": "ASP.NET Core",
-            "version": ".NET 11",
-            "value": 1459037
-          },
-          {
-            "name": "GenHTTP on Kestrel",
-            "version": ".NET 11",
-            "value": 1433422
-          }
-        ]
-      },
-      {
-        "slug": "http-3-requests",
-        "name": "HTTP/3 requests",
-        "source": "httparena",
-        "unit": "requests/s",
-        "rust": {
-          "version": "tako 2.8.1",
-          "value": 3748912,
-          "entries": 3
-        },
-        "results": [
-          {
-            "name": "MoroJS",
-            "version": "1.9, Node 26.13",
-            "value": 6993909
-          },
-          {
-            "name": "Flare",
-            "version": "0.13.0",
-            "value": 5040889
-          },
-          {
-            "name": "Bun server",
-            "version": "Bun 1.5.0",
-            "value": 3846083
-          }
-        ]
-      },
-      {
-        "slug": "gateway-over-http-2",
-        "name": "Gateway over HTTP/2",
-        "source": "httparena",
-        "unit": "requests/s",
-        "rust": {
-          "version": "tako 2.8.1",
-          "value": 70030,
-          "entries": 3
-        },
-        "results": [
-          {
-            "name": "MoroJS",
-            "version": "1.9, Node 26.13",
-            "value": 363193
-          },
-          {
-            "name": "ASP.NET Core",
-            "version": ".NET 11, behind nginx",
-            "value": 298657
-          },
-          {
-            "name": "libuvcpp",
-            "version": "1.15.0",
-            "value": 265313
-          },
-          {
-            "name": "fulmine.js",
-            "version": "5.34, Node 26",
-            "value": 261610
-          },
-          {
-            "name": "Roadrunner",
-            "version": "0.16.2, Erlang 29",
-            "value": 151935
-          }
-        ]
-      },
-      {
-        "slug": "gateway-over-http-3",
-        "name": "Gateway over HTTP/3",
-        "source": "httparena",
-        "unit": "requests/s",
-        "rust": {
-          "version": "trillium 1",
-          "value": 58576,
-          "entries": 3
-        },
-        "results": [
-          {
-            "name": "MoroJS",
-            "version": "1.9, Node 26.13",
-            "value": 201519
-          },
-          {
-            "name": "fulmine.js",
-            "version": "5.34, Node 26",
-            "value": 195946
-          },
-          {
-            "name": "libuvcpp",
-            "version": "1.15.0",
-            "value": 61193
-          }
-        ]
-      },
-      {
-        "slug": "production-stack",
-        "name": "Production stack",
-        "source": "httparena",
-        "unit": "requests/s",
-        "rust": {
-          "version": "tako 2.8.1",
-          "value": 47003,
-          "entries": 3
-        },
-        "results": [
-          {
-            "name": "MoroJS",
-            "version": "1.9, Node 26.13",
-            "value": 256156
-          },
-          {
-            "name": "fulmine.js",
-            "version": "5.34, Node 26",
-            "value": 256062
-          },
-          {
-            "name": "libuvcpp",
-            "version": "1.15.0",
-            "value": 215900
-          },
-          {
-            "name": "ASP.NET Core",
-            "version": ".NET 11, behind nginx",
-            "value": 195233
-          },
-          {
-            "name": "Roadrunner",
-            "version": "0.16.2, Erlang 29",
-            "value": 191735
-          }
-        ]
-      },
-      {
-        "slug": "static-files-over-http-3",
-        "name": "Static files over HTTP/3",
-        "source": "httparena",
-        "unit": "requests/s",
-        "rust": {
-          "version": "tako 2.8.1",
-          "value": 654006,
-          "entries": 3
-        },
-        "results": [
-          {
-            "name": "MoroJS",
-            "version": "1.9, Node 26.13",
-            "value": 751940
-          }
-        ]
-      },
-      {
-        "slug": "slow-replies-32-000-connections",
-        "name": "Slow replies, 32,000 connections",
-        "source": "httparena",
-        "unit": "requests/s",
-        "rust": {
-          "version": "ntex 4.13",
-          "value": 2656442,
-          "entries": 9
-        },
-        "results": [
-          {
-            "name": "MoroJS",
-            "version": "1.9, Node 26.13",
-            "value": 2478070
-          }
-        ]
-      },
-      {
-        "slug": "database-queries",
-        "name": "Database queries",
-        "source": "httparena",
-        "unit": "requests/s",
-        "rust": {
-          "version": "ntex 4.13",
-          "value": 344379,
-          "entries": 5
-        },
-        "results": [
-          {
-            "name": "paozhu",
-            "version": "commit 2c0384f",
-            "value": 337493
-          }
-        ]
-      },
-      {
-        "slug": "http-1-1-requests",
-        "name": "HTTP/1.1 requests",
-        "source": "httparena",
-        "unit": "requests/s",
-        "rust": {
-          "version": "ntex 4.13",
-          "value": 3802264,
-          "entries": 9
-        },
-        "results": [
-          {
-            "name": "GenHTTP on ioxide",
-            "version": ".NET 11, ioxide 0.37.764",
-            "value": 3553848
-          }
-        ]
-      },
-      {
-        "slug": "http-2-requests-over-tls",
-        "name": "HTTP/2 requests over TLS",
-        "source": "httparena",
-        "unit": "requests/s",
-        "rust": {
-          "version": "ntex 4.13",
-          "value": 13261897,
-          "entries": 7
-        },
-        "results": [
-          {
-            "name": "MoroJS",
-            "version": "1.9, Node 26.13",
-            "value": 13034328
-          }
-        ]
-      },
-      {
-        "slug": "http-2-requests-no-tls",
-        "name": "HTTP/2 requests, no TLS",
-        "source": "httparena",
-        "unit": "requests/s",
-        "rust": {
-          "version": "ntex 4.13",
-          "value": 13171827,
-          "entries": 7
-        },
-        "results": [
-          {
-            "name": "MoroJS",
-            "version": "1.9, Node 26.13",
-            "value": 12815677
-          }
-        ]
-      },
-      {
-        "slug": "json-over-http",
-        "name": "JSON over HTTP",
-        "source": "httparena",
-        "unit": "requests/s",
-        "rust": {
-          "version": "ntex 4.13",
-          "value": 273033,
-          "entries": 4
-        },
-        "results": [
-          {
-            "name": "paozhu",
-            "version": "commit 2c0384f",
-            "value": 178549
-          }
-        ]
-      },
-      {
-        "slug": "compressed-json",
-        "name": "Compressed JSON",
-        "source": "httparena",
-        "unit": "requests/s",
-        "rust": {
-          "version": "ntex 4.13",
-          "value": 937678,
-          "entries": 9
-        },
-        "results": [
-          {
-            "name": "MoroJS",
-            "version": "1.9, Node 26.13",
-            "value": 764833
-          }
-        ]
-      },
-      {
-        "slug": "json-over-http-2-no-tls",
-        "name": "JSON over HTTP/2, no TLS",
-        "source": "httparena",
-        "unit": "requests/s",
-        "rust": {
-          "version": "ntex 4.13",
-          "value": 3611371,
-          "entries": 7
-        },
-        "results": [
-          {
-            "name": "MoroJS",
-            "version": "1.9, Node 26.13",
-            "value": 2979266
-          }
-        ]
-      },
-      {
-        "slug": "json-over-tls",
-        "name": "JSON over TLS",
-        "source": "httparena",
-        "unit": "requests/s",
-        "rust": {
-          "version": "ntex 4.13",
-          "value": 1783809,
-          "entries": 9
-        },
-        "results": [
-          {
-            "name": "MoroJS",
-            "version": "1.9, Node 26.13",
-            "value": 1458164
-          }
-        ]
-      },
-      {
-        "slug": "static-files-over-http-2",
-        "name": "Static files over HTTP/2",
-        "source": "httparena",
-        "unit": "requests/s",
-        "rust": {
-          "version": "tako 2.8.1",
-          "value": 1085462,
-          "entries": 6
-        },
-        "results": [
-          {
-            "name": "MoroJS",
-            "version": "1.9, Node 26.13",
-            "value": 922969
-          }
-        ]
-      },
-      {
-        "slug": "websocket-echo",
-        "name": "WebSocket echo",
-        "source": "httparena",
-        "unit": "requests/s",
-        "rust": {
-          "version": "ntex 4.13",
-          "value": 4026809,
-          "entries": 7
-        },
-        "results": [
-          {
-            "name": "Flare",
-            "version": "0.13.0",
-            "value": 3950042
-          }
-        ]
-      },
-      {
-        "slug": "websocket-echo-pipelined",
-        "name": "WebSocket echo, pipelined",
-        "source": "httparena",
-        "unit": "requests/s",
-        "rust": {
-          "version": "ntex 4.13",
-          "value": 58320454,
-          "entries": 7
-        },
-        "results": [
-          {
-            "name": "MoroJS",
-            "version": "1.9, Node 26.13",
-            "value": 50171888
-          }
-        ]
-      },
-      {
-        "slug": "grpc-calls",
-        "name": "gRPC calls",
-        "source": "httparena",
-        "unit": "requests/s",
-        "rust": {
-          "version": "ntex 4.13",
-          "value": 7090099,
-          "entries": 6
-        },
-        "results": [
-          {
-            "name": "araara",
-            "version": "hcs 0.35.1, OCaml 5.4",
-            "value": 6447707
-          }
-        ]
-      },
-      {
-        "slug": "grpc-calls-over-tls",
-        "name": "gRPC calls over TLS",
-        "source": "httparena",
-        "unit": "requests/s",
-        "rust": {
-          "version": "ntex 4.13",
-          "value": 6947154,
-          "entries": 6
-        },
-        "results": [
-          {
-            "name": "araara",
-            "version": "hcs 0.35.1, OCaml 5.4",
-            "value": 6164011
-          }
-        ]
-      },
-      {
-        "slug": "binary-trees",
-        "name": "Binary trees",
-        "source": "benchmarks-game",
-        "unit": "ms",
-        "rust": {
-          "version": "rustc 1.84.1, program 5",
-          "value": 1065
-        },
-        "results": [
-          {
-            "name": "C++",
-            "version": "GCC 14.2.0, program 7",
-            "value": 1007
-          }
-        ]
-      },
-      {
-        "slug": "fannkuch-benchmarks-game",
-        "name": "Fannkuch, Benchmarks Game",
-        "source": "benchmarks-game",
-        "unit": "ms",
-        "rust": {
-          "version": "rustc 1.84.1, program 6",
-          "value": 3807
-        },
-        "results": [
-          {
-            "name": "C",
-            "version": "GCC 14.2.0, program 6",
-            "value": 2137
-          },
-          {
-            "name": "C#",
-            "version": ".NET 9.0.100, compiled ahead, program 5",
-            "value": 2164
-          },
-          {
-            "name": "C++",
-            "version": "GCC 14.2.0, program 6",
-            "value": 3327
-          }
-        ]
-      },
-      {
-        "slug": "dna-sequence-counting",
-        "name": "DNA sequence counting",
-        "source": "benchmarks-game",
-        "unit": "ms",
-        "rust": {
-          "version": "rustc 1.84.1, program 7",
-          "value": 2568
-        },
-        "results": [
-          {
-            "name": "C++",
-            "version": "GCC 14.2.0, program 2",
-            "value": 2020
-          }
-        ]
-      },
-      {
-        "slug": "mandelbrot-benchmarks-game",
-        "name": "Mandelbrot, Benchmarks Game",
-        "source": "benchmarks-game",
-        "unit": "ms",
-        "rust": {
-          "version": "rustc 1.84.1, program 4",
-          "value": 954
-        },
-        "results": [
-          {
-            "name": "C++",
-            "version": "GCC 14.2.0, program 4",
-            "value": 893
-          }
-        ]
-      },
-      {
-        "slug": "n-body-benchmarks-game",
-        "name": "N-body, Benchmarks Game",
-        "source": "benchmarks-game",
-        "unit": "ms",
-        "rust": {
-          "version": "rustc 1.84.1, program 9",
-          "value": 2192
-        },
-        "results": [
-          {
-            "name": "C",
-            "version": "Intel icx, number not stated, program 9",
-            "value": 2037
-          },
-          {
-            "name": "C++",
-            "version": "GCC 14.2.0, program 0",
-            "value": 2151
-          }
-        ]
-      },
-      {
-        "slug": "dna-reverse-complement",
-        "name": "DNA reverse complement",
-        "source": "benchmarks-game",
-        "unit": "ms",
-        "rust": {
-          "version": "rustc 1.84.1, program 1",
-          "value": 549
-        },
-        "results": [
-          {
-            "name": "C",
-            "version": "GCC 14.2.0, program 7",
-            "value": 440
-          }
-        ]
-      },
-      {
-        "slug": "spectral-norm-benchmarks-game",
-        "name": "Spectral norm, Benchmarks Game",
-        "source": "benchmarks-game",
-        "unit": "ms",
-        "rust": {
-          "version": "rustc 1.84.1, program 6",
-          "value": 718
-        },
-        "results": [
-          {
-            "name": "C",
-            "version": "Clang 19.1.1, program 6",
-            "value": 391
-          }
-        ]
-      },
-      {
-        "slug": "dna-sequence-writing",
-        "name": "DNA sequence writing",
-        "source": "benchmarks-game",
-        "unit": "ms",
-        "rust": {
-          "version": "rustc 1.84.1, program 7",
-          "value": 778
-        },
-        "results": [
-          {
-            "name": "C++",
-            "version": "GCC 14.2.0, program 9",
-            "value": 784
-          }
-        ]
-      },
-      {
-        "slug": "digits-of-pi",
-        "name": "Digits of pi",
-        "source": "benchmarks-game",
-        "unit": "ms",
-        "rust": {
-          "version": "rustc 1.84.1, program 4",
-          "value": 714
-        },
-        "results": [
-          {
-            "name": "C++",
-            "version": "GCC 14.2.0, program 4",
-            "value": 718
-          }
-        ]
-      },
-      {
-        "slug": "dna-regex-matching",
-        "name": "DNA regex matching",
-        "source": "benchmarks-game",
-        "unit": "ms",
-        "rust": {
-          "version": "rustc 1.84.1, program 7",
-          "value": 784
-        },
-        "results": [
-          {
-            "name": "C",
-            "version": "GCC 14.2.0, program 5",
-            "value": 813
-          }
-        ]
-      },
-      {
         "slug": "digits-of-pi-by-series",
         "name": "Digits of pi by series",
         "source": "speed-comparison",
@@ -4499,50 +3594,6 @@
             "name": "C",
             "version": "22.1.8",
             "value": 140.68
-          }
-        ]
-      },
-      {
-        "slug": "related-posts-one-core",
-        "name": "Related posts, one core",
-        "source": "related-posts",
-        "unit": "ms",
-        "rust": {
-          "version": "rustc 1.100.1",
-          "value": 1430
-        },
-        "results": [
-          {
-            "name": "D",
-            "version": "LDC 1.43.0",
-            "value": 1360
-          },
-          {
-            "name": "Fortran",
-            "version": "GFortran, number not stated",
-            "value": 1390
-          }
-        ]
-      },
-      {
-        "slug": "related-posts-all-cores",
-        "name": "Related posts, all cores",
-        "source": "related-posts",
-        "unit": "ms",
-        "rust": {
-          "version": "rustc 1.100.1",
-          "value": 453.18
-        },
-        "results": [
-          {
-            "name": "Blood",
-            "version": "0.0.19",
-            "value": 364.86
-          },
-          {
-            "name": "C#",
-            "version": ".NET SDK 10.0.405",
-            "value": 412.09
           }
         ]
       }

@@ -27,8 +27,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${SITE_URL}/`, lastModified: lastEdit("2026-12-29", [LIST, ...LIST.pairs]) },
     { url: `${SITE_URL}/dataset`, lastModified: lastEdit("2026-12-29", [LIST]) },
-    { url: `${SITE_URL}/software-benchmark-directory`, lastModified: "2026-12-29" },
-    ...NAMES.map(({ slug }) => ({ url: `${SITE_URL}/languages/${slug}`, lastModified: "2026-12-29" })),
+    { url: `${SITE_URL}/software-benchmark-directory`, lastModified: "2026-12-30" },
+    ...NAMES.map(({ slug }) => ({ url: `${SITE_URL}/languages/${slug}`, lastModified: "2026-12-30" })),
     ...listed.map((path) => ({ url: `${SITE_URL}${path}` })),
     ...TOOLS.map(({ slug, pairs }) => ({ url: `${SITE_URL}/faster-than/${slug}`, lastModified: lastEdit("2026-12-28", pairs) })),
     ...RUNS.map(({ slug }) => ({ url: `${SITE_URL}/runs/${slug}`, lastModified: lastEdit("2026-12-29", pairsOfRun(slug)) })),

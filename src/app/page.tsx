@@ -5,12 +5,10 @@ import { JsonLd } from "@/components/json-ld";
 import { day, measured } from "@/lib/format";
 import { LIST, NAMES, PAIRS, TOOLS } from "@/lib/list";
 import { pageMetadata } from "@/lib/page-metadata";
-import { DATA_LICENCE, DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+import { DATA_LICENCE, DESCRIPTION, HOME_TITLE, SITE_NAME, SITE_URL } from "@/lib/site";
 import { PUBLISHER, itemList } from "@/lib/structured-data";
 
-const TITLE = `${SITE_NAME}: what outruns the tools you use`;
-
-export const metadata = { ...pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/" }), title: { absolute: TITLE } };
+export const metadata = { ...pageMetadata({ title: HOME_TITLE, description: DESCRIPTION, path: "/" }), title: { absolute: HOME_TITLE } };
 
 export default function Home() {
   const example = PAIRS.find(({ slug }) => slug === "find-fd");
@@ -23,7 +21,7 @@ export default function Home() {
             "@type": "Dataset",
             "@id": `${SITE_URL}/#dataset`,
             name: `${SITE_NAME}: measured leads`,
-            description: "Pairs of tools with both measured times, who timed them, versions, machine, date and source, and jobs in which languages and frameworks were timed against Rust.",
+            description: DESCRIPTION,
             url: `${SITE_URL}/`,
             dateModified: LIST.updated,
             isAccessibleForFree: true,
@@ -47,7 +45,7 @@ export default function Home() {
             Faster <br />
             alternatives
           </h1>
-          <p>A software benchmark directory comparing two tools on the same job, in one run on the same machine.</p>
+          <p>{DESCRIPTION}</p>
         </div>
       </div>
       <p className="wrap scope">

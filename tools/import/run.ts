@@ -1,10 +1,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 
 import { ListSchema, MARGIN, leadOf, type Job, type Source } from "../../src/lib/schema.ts";
-import { benchmarksGame } from "./benchmarksgame.ts";
-import { httparena } from "./httparena.ts";
 import { langarena } from "./langarena.ts";
-import { relatedPosts } from "./related-posts.ts";
 import { speedComparison } from "./speed-comparison.ts";
 
 // Reads every source again at the commit data/list.json names and writes the jobs back.
@@ -14,10 +11,7 @@ const FILE = new URL("../../data/list.json", import.meta.url);
 
 const SCRIPTS = new Map([
   ["langarena", langarena],
-  ["benchmarks-game", benchmarksGame],
   ["speed-comparison", speedComparison],
-  ["httparena", httparena],
-  ["related-posts", relatedPosts],
 ]);
 
 const slugOf = (name: string) =>

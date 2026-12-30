@@ -56,11 +56,6 @@ export default async function JobPage({ params }: Props) {
       />
       <h1>{job.name}</h1>
       <p className="answer">{jobSentence(job, source)}</p>
-      {source.slug === "related-posts" ? (
-        <p>
-          On 23 December 2026 the project posted <a href={`${source.repository}/commit/7760990288c220291cd98f8d091fd0b1ac2ee5f5`}>Rust results</a> and then updated <a href={`${source.repository}/commit/b777ffa8827abddd7b1dd488096a3c5a7dd74185`}>Blood separately</a>. The <a href={`${source.repository}/pull/625`}>24 December update</a> reran neither. We removed the Rust and Blood pair because the table does not show a joint run.
-        </p>
-      ) : null}
       <div className="pair-in">
         <div>
           <Bars unit={unit} bars={entries.map(({ name, value }) => ({ label: name, value }))} />
@@ -102,14 +97,6 @@ export default async function JobPage({ params }: Props) {
               ))}
             </dd>
           </div>
-          {source.slug === "related-posts" ? (
-            <div className="wide">
-              <dt>Compiler versions</dt>
-              <dd>
-                <a href={`${source.repository}/blob/${source.commit}/dockerfiles/rust.Dockerfile`}>Rust build</a> and <a href={`${source.repository}/blob/${source.commit}/dockerfiles/blood.Dockerfile`}>Blood build</a>
-              </dd>
-            </div>
-          ) : null}
           {rust.entries ? (
             <div className="wide">
               <dt>Rust entries</dt>

@@ -7,7 +7,7 @@ import { TOOL_NAMES } from "./tool-names.ts";
 /** The smallest lead that counts. Anything closer is too close to call. */
 export const MARGIN = 1.05;
 
-export const KINDS = ["3d", "languages", "javascript", "browser", "python", "servers", "command-line", "files-and-data"] as const;
+export const KINDS = ["3d", "languages", "javascript", "browser", "python", "command-line", "files-and-data"] as const;
 
 export const UNITS = ["ms", "requests/s", "MB/s", "MiB/s", "GB/s"] as const;
 

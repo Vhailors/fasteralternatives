@@ -75,6 +75,14 @@ export default function Rules() {
           ))}
         </ul>
 
+        <h2 id="withdrawn">Why did these comparisons disappear?</h2>
+        <p>
+          We withdrew Node.js and Bun, Express and Fastify, Flask and FastAPI, and Spring Boot and Quarkus. <a href="https://github.com/http-arena/HttpArena/tree/3ac680ccf916007f59b6ac64cdb870aef9d76641/site/data/results">HttpArena’s files</a> give rates for individual frameworks, but no shared run date or identifier. The date of the repository snapshot was not the publication date of both numbers.
+        </p>
+        <p>
+          The same problem rules out 22 HttpArena jobs against Rust. We also dropped two related-post jobs because the project updated <a href="https://github.com/zupat/related_post_gen/commit/7760990288c220291cd98f8d091fd0b1ac2ee5f5">Rust</a> and <a href="https://github.com/zupat/related_post_gen/commit/b777ffa8827abddd7b1dd488096a3c5a7dd74185">Blood</a> separately. The <a href="https://salsa.debian.org/benchmarksgame-team/benchmarksgame/-/commit/28fe5cdc7e00df1702654a5a8aea6027bb3ce5f5">Benchmarks Game update</a> changed only some entries in a running table. It cannot date a joint run for the ten jobs we listed.
+        </p>
+
         <h2>Disputes</h2>
         <p>
           Anyone can <Link href="/add">dispute a row</Link>. {REPO_IS_PUBLIC ? "The row then says so and links to the public dispute until it is settled. " : null}A wrong number is corrected or taken out, and nobody can pay to be listed, moved or removed.
