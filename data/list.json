@@ -1062,7 +1062,7 @@
     },
     {
       "slug": "rapidjson-simdjson",
-      "updated": "2026-12-28",
+      "updated": "2026-12-30",
       "kind": "files-and-data",
       "replaces": {
         "name": "RapidJSON",
@@ -1093,7 +1093,7 @@
         "before": 0.85,
         "after": 5.11
       },
-      "catch": "By its maker’s numbers the lead over Rust’s Serde is 2.8 times."
+      "catch": "We timed only twitter.json (632 kB) and did not test larger files."
     },
     {
       "slug": "meilisearch-bsearch",

@@ -2,10 +2,12 @@
 title: How does a pair of tools get on this list?
 description: One job, one dated run on one machine, both versions, a link and a lead of at least 5%. What each rule is for, and how one of them caught our own mistake.
 published: 2026-12-24
-updated: 2026-12-28
+updated: 2026-12-30
 corrections:
   - date: 2026-12-28
     text: We said the find and fd row lacked versions and a machine. Our 25 December run records both.
+  - date: 2026-12-30
+    text: The old count included a withdrawn pair and missed newer claims. We now count only claims on the list that day.
 answer: A pair gets listed when both tools did the same job in the same dated run, on one machine, with a public link, and the faster one led by at least 5%. The row also has to say where the faster tool does not win.
 sources:
   - label: db-benchmark, the file with every timed run
@@ -36,7 +38,9 @@ Run the same program twice and you get two different times. A lead of 2% can be 
 
 ## Who held the stopwatch
 
-Every row says who timed it: an independent run, the maker of the faster tool, or this site. A maker’s number is not a wrong number, but they chose the job. In December 2026 we repeated 13 of the 14 makers’ claims on this list. Twelve tools still led, some by much less than claimed. One, bit against git, did not, and it [left the list](/runs/git-bit). If you repeat one yourself, send it in.
+Every row says who timed it: an independent run, the maker of the faster tool, or this site. A maker’s number is not a wrong number, but they chose the job. “Its own maker” means we have not repeated the test.
+
+By 30 December 2026, we had repeated 12 of the 22 makers’ claims then on the list. All 12 tools still led, some by much less than claimed. We also tested bit against git, but bit [lost its place](/runs/git-bit) and does not count towards the 22. If you repeat one yourself, send it in.
 
 ## Where it does not win
 

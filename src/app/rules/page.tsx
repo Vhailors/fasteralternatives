@@ -63,7 +63,10 @@ export default function Rules() {
 
         <h2>Our own runs</h2>
         <p>
-          We time what makers claim about their own tools. Our numbers then stand on the row, with a link to the claim, and the row shows both when the two leads differ by more than a quarter. A lead that does not hold leaves the list, and its run stays here. <Link href="/blog/do-faster-than-claims-hold-up">What came out</Link> is an article of its own.
+          By 30 December 2026, we had repeated 12 of the 22 makers’ claims then on the list. On the other 10 rows, “Its own maker” means we have not repeated the test.
+        </p>
+        <p>
+          When we repeat a test, our numbers replace the maker’s on the row, with a link to the claim, and the row shows both when the two leads differ by more than a quarter. A lead that does not hold leaves the list, and its run stays here. <Link href="/blog/do-faster-than-claims-hold-up">What came out</Link> is an article of its own.
           {" "}Compare both leads on the <Link href="/claims">claim board</Link>.
         </p>
         <ul>

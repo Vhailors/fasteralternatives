@@ -1,6 +1,6 @@
 # Faster Alternatives
 
-What outruns the tools you use: one named job, both times, who timed it, and a link to the run. The site is fasteralternatives.com.
+A software benchmark directory for developers. Compare two tools on one job, in one run on the same machine. Each pair shows both times, who timed them and a link to the run. The site is [fasteralternatives.com](https://fasteralternatives.com).
 
 ## Add a pair or dispute one
 
